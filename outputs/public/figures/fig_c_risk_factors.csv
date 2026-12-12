@@ -1,0 +1,27 @@
+indicator,label,sex,value,lower,upper,unit,step,source_note,panel,risk,source,pct,pct_lo,pct_hi,best,lo,hi
+current_smoking,Current smoking,Both,47.7,41.5,54,percent,1,,A,,,,,,,,
+current_smoking,Current smoking,Male,64.7,,,percent,1,lower CI as printed (5.1); likely a typo in the fact sheet,A,,,,,,,,
+current_smoking,Current smoking,Female,33.4,28.2,38.6,percent,1,,A,,,,,,,,
+current_drinking,Alcohol in past 30 days,Both,11.6,7.6,15.6,percent,1,,A,,,,,,,,
+current_drinking,Alcohol in past 30 days,Male,19.7,13.1,26.3,percent,1,,A,,,,,,,,
+current_drinking,Alcohol in past 30 days,Female,4.8,2.7,7,percent,1,,A,,,,,,,,
+heavy_episodic_drinking,Heavy episodic drinking,Both,9.8,5.5,14,percent,1,,A,,,,,,,,
+heavy_episodic_drinking,Heavy episodic drinking,Male,17.6,10,25.2,percent,1,,A,,,,,,,,
+heavy_episodic_drinking,Heavy episodic drinking,Female,3.3,1.6,5,percent,1,,A,,,,,,,,
+obese,Obesity (BMI 30 or more),Both,45.6,40.6,50.2,percent,2,,A,,,,,,,,
+obese,Obesity (BMI 30 or more),Male,32.1,23.6,40.6,percent,2,,A,,,,,,,,
+obese,Obesity (BMI 30 or more),Female,55.6,51.4,59.9,percent,2,,A,,,,,,,,
+raised_glucose,"Diabetes (raised fasting glucose
+or on medication)",Both,12.2,9.01,15.3,percent,3,,A,,,,,,,,
+raised_glucose,"Diabetes (raised fasting glucose
+or on medication)",Male,7.3,4.4,10.2,percent,3,,A,,,,,,,,
+raised_glucose,"Diabetes (raised fasting glucose
+or on medication)",Female,16.2,11.5,20.9,percent,3,,A,,,,,,,,
+,,,,,,,,,B,Diabetes,"WHO 2025 report: % of incident TB, 2024",10.24064726369417,5.886881020176294,15.779883067565464,133.1284144280242,76.52945326229182,205.13847987835103
+,,,,,,,,,B,Alcohol use,"WHO 2025 report: % of incident TB, 2024",7.000000000000001,1.9230769230769231,15.461538461538463,91,25,201
+,,,,,,,,,B,Smoking,"WHO 2025 report: % of incident TB, 2024",11.846153846153847,2.230769230769231,29.153846153846153,154,29,379
+,,,,,,,,,B,Undernutrition,"WHO 2025 report: % of incident TB, 2024",1.0371163703506299,0.37504882004969314,2.0299615431085942,13.48251281455819,4.875634660646011,26.389500060411724
+,,,,,,,,,B,Alcohol use,"GBD 2023: % of TB deaths, 2023",2.0045598211771787,0.37331667459166,3.866219415463376,,,
+,,,,,,,,,B,Diabetes,"GBD 2023: % of TB deaths, 2023",13.924024369754346,9.50205492712283,19.535451712986056,,,
+,,,,,,,,,B,High BMI,"GBD 2023: % of TB deaths, 2023",16.417095679564305,4.948428369577731,33.03715903807771,,,
+,,,,,,,,,B,Smoking,"GBD 2023: % of TB deaths, 2023",20.66064378575968,16.0119828699992,27.28744460260647,,,

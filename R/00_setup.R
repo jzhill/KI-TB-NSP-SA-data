@@ -5,7 +5,7 @@
 # ---- Packages ---------------------------------------------------------------
 pkgs <- c(
   "dplyr", "tidyr", "readr", "stringr", "purrr", "tibble", "forcats",
-  "ggplot2", "scales", "readxl", "here", "knitr"
+  "ggplot2", "scales", "readxl", "here", "knitr", "patchwork"
 )
 missing_pkgs <- pkgs[!vapply(pkgs, requireNamespace, logical(1), quietly = TRUE)]
 if (length(missing_pkgs) > 0) {

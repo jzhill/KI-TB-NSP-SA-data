@@ -10,7 +10,8 @@ Integrated data analysis for the situation analysis (SA) of the Kiribati Tubercu
    install.packages("renv")
    renv::init(bare = TRUE)
    renv::install(c("dplyr", "tidyr", "readr", "stringr", "purrr", "tibble",
-                   "forcats", "ggplot2", "scales", "readxl", "here", "knitr"))
+                   "forcats", "ggplot2", "scales", "readxl", "here", "knitr",
+                   "patchwork"))
    renv::snapshot()   # writes renv.lock: commit it
    ```
    After that, `renv::restore()` on any other machine.
@@ -47,6 +48,7 @@ R/
   make_dummy_register.R    rebuilds data/dummy/register/
   check_register_schema.R  run locally: prints the real tables' column names and labels (no numbers)
   fig_a_incidence.R        F-a
+  fig_c_risk_factors.R     F-c
   annex_c_landscape.R      Annex C
 data/
   raw/                     committed public files (route b)
@@ -63,7 +65,7 @@ run_all.R
 |---|---|---|---|---|
 | F-a | 5 | Notified TB vs WHO (2026 and 2025 rounds) and GBD 2023 estimated incidence, 95% UI, PEARL ACF period shaded | WHO, GBD | Done (`outputs/public/figures/fig_a_*`) |
 | F-b | 5 | Subnational CNR against census crowding and HIES poverty | Register, census, HIES | To do |
-| F-c | 5 | STEPS diabetes and smoking prevalence beside GBD and WHO attributable fractions | STEPS, GBD, WHO | To do |
+| F-c | 5 | STEPS 2015-16 risk factor prevalence beside WHO (2025 report, % of incident TB) and GBD 2023 (% of TB deaths) attributable fractions | STEPS (D114), GBD, WHO | Done (`outputs/public/figures/fig_c_*`); STEPS values to verify against D113 |
 | F-d | 5, 9 | Child TB share and bacteriological confirmation, South Tarawa vs outer islands, over time | Register | To do |
 | Annex C | Annex | Data landscape table | `data/landscape/data_landscape.csv` | First draft |
 
