@@ -20,7 +20,8 @@ source(here("R", "03_output_functions.R"))
 
 sa_tidy <- qs_read(here("data-processed", "sa_tidy.qs2"))
 
-dated_ref   <- paste0(format(Sys.Date(), "%y%m%d"), "_", sa_tidy$register_ref)
+# the epirev run name already starts with its own date, so drop that here
+dated_ref   <- paste0(format(Sys.Date(), "%y%m%d"), "_", sub("^[0-9]{6}_", "", sa_tidy$register_ref))
 outputs_dir <- here("outputs", dated_ref)
 tables_dir  <- file.path(outputs_dir, "tables")
 unlink(outputs_dir, recursive = TRUE)

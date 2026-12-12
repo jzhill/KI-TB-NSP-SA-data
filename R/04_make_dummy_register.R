@@ -79,8 +79,8 @@ by_age_sex_year <- age_oi_st %>%
   summarise(numerator = sum(numerator), .groups = "drop") %>%
   mutate(geo_level = "national", geo = "kiribati", sex = "total",
          child_0_14 = age_group %in% c("0-4", "5-14"),
-         measure = "notifications", denominator = NA_real_, value = numerator,
-         notes = dummy_note) %>%
+         measure = "notifications", value = numerator, numerator = NA_real_,
+         denominator = NA_real_, notes = dummy_note) %>%
   select(year, geo_level, geo, sex, age_group, child_0_14, measure, numerator, denominator, value, notes)
 
 # plot_trend_* tables: year, n, total, prop (0-1), geo, geo_label

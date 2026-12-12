@@ -126,7 +126,8 @@ division_cnr <- island_counts %>%
 # KI-TB-epirev plot_trend_* tables: national, ST and OI; prop is a 0-1 fraction of
 # all notifications that year (ST/OI: those with classified geography).
 # The ST/OI child table is ages 0-9, so the national 0-14 share is added from
-# by_age_sex_year for comparison with the WHO 0-14 estimate.
+# by_age_sex_year for comparison with the WHO 0-14 estimate (its "notifications"
+# rows carry the count in value, with numerator empty).
 
 trend_share <- function(d) {
   d %>%
@@ -139,7 +140,7 @@ child_share <- bind_rows(
   sa_inputs$reg_age_sex %>%
     filter(sex == "total", measure == "notifications", year >= year_min_register) %>%
     group_by(year) %>%
-    summarise(denominator = sum(numerator), numerator = sum(numerator[child_0_14 %in% TRUE]),
+    summarise(denominator = sum(value), numerator = sum(value[child_0_14 %in% TRUE]),
               .groups = "drop") %>%
     mutate(geo = "National", age = "0-14", pct = numerator / denominator * 100)
 )
