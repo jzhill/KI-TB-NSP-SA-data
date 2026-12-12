@@ -2,7 +2,7 @@
 
 - **What:** TB estimates for Kiribati and Pacific comparators, and TB burden attributable to risk factors. Four zips, exactly as downloaded (not unzipped or edited). Code reads the CSV inside each zip directly (`R/02_gbd.R`).
 - **Source:** IHME GBD Results tool, https://vizhub.healthdata.org/gbd-results/ (free login). Downloaded by Jeremy Hill, 2026-12-11. `gbd-tb-risks-individual-kiribati.zip` was supplied by IHME after a data request (2026-12-11).
-- **Copied from:** Dropbox `31.2608-ki-tb-nsp/04-data/raw/ihme-gbd/` (full README there, with headline figures and caveats).
+- **Copied from:** the consultancy's project files (raw data folder), where the full extract note is kept.
 - **Terms:** IHME free-of-charge non-commercial user agreement; cite as in `citation.txt`.
 - **Citation:** Global Burden of Disease Collaborative Network. Global Burden of Disease Study 2023 (GBD 2023) Results. Seattle, United States: Institute for Health Metrics and Evaluation (IHME); 2024.
 

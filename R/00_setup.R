@@ -49,7 +49,7 @@ who_repo_raw      <- sprintf(
 )
 
 # Active case finding period to mark on time-series figures (PEARL ACF).
-# Check and adjust: Jeremy, set the exact years here.
+# Check and adjust the exact years here.
 acf_period <- c(start = 2023, end = 2024)
 acf_label  <- "PEARL active case finding"
 

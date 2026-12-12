@@ -17,7 +17,7 @@ Integrated data analysis for the situation analysis (SA) of the Kiribati Tubercu
    After that, `renv::restore()` on any other machine.
 3. To use the real register tables, create a file called `.Renviron` in the project folder (it is gitignored) with one line, then restart R:
    ```
-   KI_TB_REGISTER_TABLES=C:/Users/jerem/gitR/KI-TB-epirev/outputs/261212_tb_register_mc_21_2025_rec_250403/tables
+   KI_TB_REGISTER_TABLES=<path to your local KI-TB-epirev outputs>/<run>/tables
    ```
    Without it, the code uses dummy register data.
 4. `source("run_all.R")`.
@@ -72,7 +72,7 @@ run_all.R
 ## Related
 
 - Register analysis pipeline (restricted): `jzhill/KI-TB-epirev`.
-- Project files, document register and provenance of every source: Dropbox `31.2608-ki-tb-nsp/` (`04-data/`, `03-document-review/document-review-register.csv`).
+- Document register and full provenance of every source: the consultancy's project files (not in this repo).
 
 ## Licence
 
