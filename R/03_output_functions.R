@@ -15,6 +15,7 @@ library(here)
 library(tidyverse)
 library(scales)
 library(patchwork)
+library(ggrepel)
 library(knitr)
 
 # Themes and Styling ---------------------------------------------------
@@ -122,7 +123,8 @@ plot_subnational <- function(island_cnr, division_cnr, cnr_years, min_island_pop
 
   p_island <- ggplot(island_cnr, aes(persons_per_household, cnr)) +
     geom_point(aes(size = population, colour = oi_st, shape = census_flag), stroke = 0.8, alpha = 0.85) +
-    geom_text(aes(label = island), size = 2.4, vjust = -1.1, check_overlap = TRUE, colour = "grey25") +
+    geom_text_repel(aes(label = island), size = 2.4, colour = "grey25", seed = 1,
+                    min.segment.length = 0.2, segment.colour = "grey70", max.overlaps = Inf) +
     scale_colour_manual(values = c("South Tarawa" = pal_sa[["st"]], "Outer Islands" = pal_sa[["oi"]])) +
     scale_shape_manual(values = c("Census value" = 16, "Census value to check" = 1)) +
     scale_size_area(max_size = 9, labels = label_comma(), breaks = c(2000, 10000, 40000)) +
@@ -137,7 +139,8 @@ plot_subnational <- function(island_cnr, division_cnr, cnr_years, min_island_pop
 
   p_division <- ggplot(division_cnr, aes(median_monthly_pc_expenditure_aud, cnr)) +
     geom_point(aes(size = population_2019_est), colour = pal_sa[["who"]], alpha = 0.85) +
-    geom_text(aes(label = division_hies), size = 2.6, vjust = -1.3, colour = "grey25") +
+    geom_text_repel(aes(label = division_hies), size = 2.6, colour = "grey25", seed = 1,
+                    nudge_y = 30, point.padding = 0.8, min.segment.length = Inf) +
     scale_size_area(max_size = 9, guide = "none") +
     scale_x_continuous(labels = label_dollar(prefix = "A$"), expand = expansion(mult = 0.15)) +
     scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, 0.15))) +
@@ -244,10 +247,15 @@ plot_child_bact <- function(child_share, bact_share, who_child_share, caption_re
     geom_line(linewidth = 0.7) +
     geom_point(size = 1.1) +
     scale_colour_manual(values = cols) +
-    scale_linetype_manual(values = c("0-9" = "solid", "0-14" = "42"), name = "Age group") +
+    scale_linetype_manual(values = c("0-9" = "solid", "0-14" = "42"), guide = "none") +
+    geom_text(data = child_share %>% filter(age == "0-14", year == max(year)),
+              aes(label = "National\n0-14"), hjust = -0.15, size = 2.5, lineheight = 0.9,
+              show.legend = FALSE) +
     scale_y_continuous(limits = c(0, NA), labels = function(x) paste0(x, "%"),
                        expand = expansion(mult = c(0, 0.02))) +
-    labs(title = "Children, % of notifications", x = NULL, y = NULL, colour = NULL) +
+    labs(title = "Children, % of notifications",
+         subtitle = "Solid lines: aged 0-9 by area. Dashed line: national, aged 0-14",
+         x = NULL, y = NULL, colour = NULL) +
     theme_sa(9)
 
   p_bact <- ggplot(bact_share, aes(year, pct, colour = geo)) +
