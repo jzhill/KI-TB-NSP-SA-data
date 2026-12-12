@@ -1,0 +1,7 @@
+label,indicator
+Population (Census),population
+"Land area, km2",land_km2
+"Population density, people per km2",density_per_km2
+Number of private households,households
+Number of persons in private households,persons_in_households
+Average household size,avg_household_size
