@@ -52,9 +52,9 @@ data-processed/, outputs/, figures/, reports/   generated, gitignored
 | ID | SA section | Output | Data | Status |
 |---|---|---|---|---|
 | F-a | 5 | Notified TB vs WHO (2026 and 2025 rounds) and GBD 2023 estimated incidence, 95% UI; Nanikai pilot (Q4 2022) and PEARL ACF (from April 2023) marked | WHO, GBD | Done |
-| F-b | 5 | Island CNR vs census crowding; division CNR vs HIES median expenditure | Register, census, HIES | Code done; needs real register labels checked |
+| F-b | 5 | Island CNR vs census crowding; division CNR vs HIES median expenditure | Register, census, HIES | Code aligned to real tables (register "south tarawa" includes Betio, so census Betio is merged into it) |
 | F-c | 5 | STEPS 2015-16 risk factor prevalence beside WHO (% of incident TB) and GBD 2023 (% of TB deaths) attributable fractions | STEPS, GBD, WHO | Done; STEPS values to verify against the full report |
-| F-d | 5, 9 | Child (0-14) share and bacteriological confirmation, South Tarawa vs outer islands, with WHO expected child share | Register, WHO | Code done; real tables need an ST/OI stratum for age (falls back to national) |
+| F-d | 5, 9 | Child share (0-9 by South Tarawa and outer islands; national 0-14 vs WHO expected child share) and bacteriological confirmation | Register (plot_trend_child, plot_trend_bc, by_age_sex_year), WHO | Code aligned to real tables |
 | Annex C | Annex | Data landscape table | `data-raw/landscape/data_landscape.csv` | First draft |
 
 ## Related

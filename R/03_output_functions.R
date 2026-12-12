@@ -230,23 +230,24 @@ plot_risk_factors <- function(risk_prevalence, risk_attributable) {
 
 plot_child_bact <- function(child_share, bact_share, who_child_share, caption_register) {
   cols <- c("South Tarawa" = pal_sa[["st"]], "Outer Islands" = pal_sa[["oi"]],
-            "Kiribati (national)" = pal_sa[["notified"]])
+            "National" = pal_sa[["notified"]])
   # shade to the year after the last register year: ACF is ongoing
   x_max <- max(child_share$year) + 1
   x_min <- min(child_share$year)
 
-  p_child <- ggplot(child_share, aes(year, pct, colour = geo)) +
+  p_child <- ggplot(child_share, aes(year, pct, colour = geo, linetype = age)) +
     geom_acf_period(x_max, max(child_share$pct, who_child_share$pct) * 1.25) +
     geom_hline(yintercept = who_child_share$pct, linetype = "22", colour = pal_sa[["who"]]) +
     annotate("text", x = x_min, y = 1, vjust = 0, hjust = 0, size = 2.5, colour = pal_sa[["who"]],
-             label = sprintf("Dashed line: WHO estimated child share of incidence, %d (%.0f%%)",
+             label = sprintf("Blue line: WHO estimated child share of incidence, %d (%.0f%%)",
                              who_child_share$year, who_child_share$pct)) +
     geom_line(linewidth = 0.7) +
     geom_point(size = 1.1) +
     scale_colour_manual(values = cols) +
+    scale_linetype_manual(values = c("0-9" = "solid", "0-14" = "42"), name = "Age group") +
     scale_y_continuous(limits = c(0, NA), labels = function(x) paste0(x, "%"),
                        expand = expansion(mult = c(0, 0.02))) +
-    labs(title = "Children aged 0-14, % of notifications", x = NULL, y = NULL) +
+    labs(title = "Children, % of notifications", x = NULL, y = NULL, colour = NULL) +
     theme_sa(9)
 
   p_bact <- ggplot(bact_share, aes(year, pct, colour = geo)) +
@@ -256,7 +257,7 @@ plot_child_bact <- function(child_share, bact_share, who_child_share, caption_re
     scale_colour_manual(values = cols) +
     scale_y_continuous(limits = c(0, 100), labels = function(x) paste0(x, "%"),
                        expand = expansion(mult = c(0, 0.02))) +
-    labs(title = "Bacteriologically confirmed, % of notifications", x = NULL, y = NULL) +
+    labs(title = "Bacteriologically confirmed, % of notifications", x = NULL, y = NULL, colour = NULL) +
     theme_sa(9)
 
   wrap_plots(p_child, p_bact, nrow = 1, guides = "collect") +
@@ -264,8 +265,9 @@ plot_child_bact <- function(child_share, bact_share, who_child_share, caption_re
       title = "Child TB and bacteriological confirmation, South Tarawa and outer islands",
       caption = paste0(
         caption_register, "\n",
-        "Confirmation denominator is all notifications (not recorded counted as not confirmed). ",
-        "WHO child share = estimated incidence 0-14 / all ages.\n",
+        "Denominators are all notifications that year (South Tarawa and outer islands: those with classified geography); ",
+        "not recorded counted as not confirmed.\n",
+        "Children 0-9 by area; national 0-14 (dashed) is comparable with the WHO estimated child share of incidence (0-14 / all ages).\n",
         "Sources: NTP TB register (aggregate tables); WHO Global TB database (", who_report_year, " release)."
       ),
       theme = theme_sa() + theme(plot.title = element_text(face = "bold", size = 12))

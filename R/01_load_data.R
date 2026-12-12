@@ -36,7 +36,8 @@ sa_inputs <- list(
   landscape          = read_csv(here("data-raw", "landscape", "data_landscape.csv"), show_col_types = FALSE),
   reg_geography      = read_register("by_geography_year"),
   reg_age_sex        = read_register("by_age_sex_year"),
-  reg_bact_site      = read_register("by_bact_site_year")
+  reg_trend_child    = read_register("plot_trend_child"),
+  reg_trend_bc       = read_register("plot_trend_bc")
 )
 
 # Checks ------------------------------------------------------------------

@@ -21,13 +21,16 @@ set.seed(20261212)
 out_dir    <- here("data-raw", "dummy-register")
 years      <- 1998:2024
 dummy_note <- "DUMMY: made-up values"
-urban      <- c("South Tarawa", "Betio")
+urban      <- "south tarawa"
 
 # Islands and 2020 populations -------------------------------------
 
+# Register island "south tarawa" includes Betio; labels are lower case
 islands <- load_census_islands() %>%
   filter(indicator == "population", year == 2020) %>%
-  select(geo = island, pop2020 = value)
+  mutate(geo = str_to_lower(if_else(island == "Betio", "South Tarawa", island))) %>%
+  group_by(geo) %>%
+  summarise(pop2020 = sum(value), .groups = "drop")
 
 # Island notifications and population -------------------------------
 
@@ -42,7 +45,7 @@ geo_island <- islands %>%
   )
 
 geo_oi_st <- geo_island %>%
-  mutate(geo = if_else(geo %in% urban, "South Tarawa", "Outer Islands"), geo_level = "oi_st") %>%
+  mutate(geo = if_else(geo %in% urban, "st", "oi"), geo_level = "oi_st") %>%
   group_by(year, geo_level, geo) %>%
   summarise(numerator = sum(numerator), denominator = sum(denominator), .groups = "drop")
 
@@ -59,39 +62,54 @@ by_geography_year <- bind_rows(
   select(year, geo_level, geo, sex, age_group, measure, numerator, denominator, value, notes) %>%
   arrange(geo_level, geo, year, measure)
 
-# by_age_sex_year (with the ST/OI stratum F-d needs) -----------------
+# by_age_sex_year (national) and plot_trend_child (ages 0-9, national/ST/OI) ----
 
 age_groups <- c("0-4", "5-14", "15-24", "25-34", "35-44", "45-54", "55-64", "65+")
 age_wt     <- c(0.09, 0.15, 0.20, 0.17, 0.13, 0.11, 0.09, 0.06)
 
-by_age_sex_year <- geo_oi_st %>%
+age_oi_st <- geo_oi_st %>%
   expand_grid(age_group = age_groups) %>%
   mutate(wt = age_wt[match(age_group, age_groups)]) %>%
   group_by(year, geo) %>%
   mutate(numerator = as.numeric(rmultinom(1, first(numerator), wt)[, 1])) %>%
-  ungroup() %>%
-  mutate(geo_level = "oi_st", sex = "total",
+  ungroup()
+
+by_age_sex_year <- age_oi_st %>%
+  group_by(year, age_group) %>%
+  summarise(numerator = sum(numerator), .groups = "drop") %>%
+  mutate(geo_level = "national", geo = "kiribati", sex = "total",
          child_0_14 = age_group %in% c("0-4", "5-14"),
          measure = "notifications", denominator = NA_real_, value = numerator,
          notes = dummy_note) %>%
   select(year, geo_level, geo, sex, age_group, child_0_14, measure, numerator, denominator, value, notes)
 
-# by_bact_site_year (ST/OI) --------------------------------------------
+# plot_trend_* tables: year, n, total, prop (0-1), geo, geo_label
+geo_labels <- c(national = "National", oi = "Outer Islands", st = "South Tarawa")
 
-by_bact_site_year <- geo_oi_st %>%
-  mutate(p_bc = plogis(-0.6 + 0.05 * (year - 1998) + if_else(geo == "Outer Islands", 0.3, 0) +
-                         rnorm(n(), 0, 0.2)),
-         bc = rbinom(n(), numerator, p_bc)) %>%
-  transmute(year, geo, all = numerator, bc, cd = numerator - bc) %>%
-  pivot_longer(c(bc, cd), names_to = "bact_status", values_to = "numerator") %>%
-  mutate(geo_level = "oi_st", sex = "total", age_group = "all", site = "all",
-         measure = "pct_of_notifications", denominator = all,
-         value = round(numerator / denominator * 100, 1), notes = dummy_note) %>%
-  select(year, geo_level, geo, sex, age_group, bact_status, site, measure, numerator, denominator, value, notes)
+add_national <- function(d) {
+  bind_rows(d, d %>% group_by(year) %>% summarise(n = sum(n), total = sum(total)) %>% mutate(geo = "national")) %>%
+    mutate(prop = n / total, geo_label = geo_labels[geo]) %>%
+    select(year, n, total, prop, geo, geo_label) %>%
+    arrange(geo, year)
+}
+
+# 0-9 taken as all of 0-4 plus about half of 5-14
+plot_trend_child <- age_oi_st %>%
+  group_by(year, geo) %>%
+  summarise(n = sum(numerator[age_group == "0-4"]) + round(sum(numerator[age_group == "5-14"]) / 2),
+            total = sum(numerator), .groups = "drop") %>%
+  add_national()
+
+plot_trend_bc <- geo_oi_st %>%
+  mutate(p_bc = plogis(-0.6 + 0.05 * (year - 1998) + if_else(geo == "oi", 0.3, 0) +
+                         rnorm(n(), 0, 0.2))) %>%
+  transmute(year, geo, n = rbinom(n(), numerator, p_bc), total = numerator) %>%
+  add_national()
 
 # Write --------------------------------------------------------------------
 
 write_csv(by_geography_year, file.path(out_dir, "by_geography_year.csv"), na = "")
 write_csv(by_age_sex_year, file.path(out_dir, "by_age_sex_year.csv"), na = "")
-write_csv(by_bact_site_year, file.path(out_dir, "by_bact_site_year.csv"), na = "")
+write_csv(plot_trend_child, file.path(out_dir, "plot_trend_child.csv"), na = "")
+write_csv(plot_trend_bc, file.path(out_dir, "plot_trend_bc.csv"), na = "")
 message("Dummy register tables written to data-raw/dummy-register/")
