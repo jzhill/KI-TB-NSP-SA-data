@@ -6,7 +6,7 @@
 # environment variable KI_TB_REGISTER_TABLES, e.g. in a project-level
 # .Renviron file (gitignored):
 #
-#   KI_TB_REGISTER_TABLES=C:/Users/jerem/gitR/KI-TB-epirev/outputs/261212_tb_register_mc_21_2025_rec_250403/tables
+#   KI_TB_REGISTER_TABLES=<path to your local KI-TB-epirev outputs>/<run>/tables
 #
 # If the variable is unset, or the folder does not exist, the code uses the
 # DUMMY tables in data/dummy/register/ instead. They have the same structure

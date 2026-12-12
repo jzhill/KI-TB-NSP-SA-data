@@ -1,0 +1,9 @@
+risk,source,pct,pct_lo,pct_hi,best,lo,hi
+Diabetes,"WHO 2025 report: % of incident TB, 2024",10.2,5.9,15.8,133.1284144280242,76.52945326229182,205.13847987835103
+Alcohol use,"WHO 2025 report: % of incident TB, 2024",7,1.9,15.5,91,25,201
+Smoking,"WHO 2025 report: % of incident TB, 2024",11.8,2.2,29.2,154,29,379
+Undernutrition,"WHO 2025 report: % of incident TB, 2024",1,0.4,2,13.48251281455819,4.875634660646011,26.389500060411724
+Alcohol use,"GBD 2023: % of TB deaths, 2023",2,0.4,3.9,,,
+Diabetes,"GBD 2023: % of TB deaths, 2023",13.9,9.5,19.5,,,
+High BMI,"GBD 2023: % of TB deaths, 2023",16.4,4.9,33,,,
+Smoking,"GBD 2023: % of TB deaths, 2023",20.7,16,27.3,,,

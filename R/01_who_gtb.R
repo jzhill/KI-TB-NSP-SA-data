@@ -73,3 +73,26 @@ who_notified <- function(iso3 = "KIR") {
                     "new_ep", "ret_rel_labconf", "ret_rel_clindx", "ret_rel_ep",
                     "c_new_014")))
 }
+
+#' WHO estimates of TB incidence attributable to five risk factors.
+#' The 2026 round's attributable estimates are not yet public on GitHub
+#' (inc_mort/analysis is withheld), so this reads the 2025 round (year 2024)
+#' from GTB-TME/gtbreport2025, inc_mort/analysis/rf.rda (route a, cached).
+#' Returns attributable incident cases (best, lo, hi) by risk factor.
+who_attributable <- function(iso3 = "KIR", refresh = FALSE) {
+  url  <- "https://raw.githubusercontent.com/GTB-TME/gtbreport2025/main/inc_mort/analysis/rf.rda"
+  dest <- file.path(path_cache, "who-gtb-2025", "rf.rda")
+  dir.create(dirname(dest), recursive = TRUE, showWarnings = FALSE)
+  if (refresh || !file.exists(dest)) {
+    message("Downloading ", url)
+    old <- options(timeout = max(300, getOption("timeout"))); on.exit(options(old))
+    utils::download.file(url, dest, mode = "wb", quiet = TRUE)
+  }
+  e <- new.env()
+  load(dest, envir = e)
+  as.data.frame(e$rf) |>
+    filter(.data$iso3 %in% !!iso3, measure == "inc", unit == "num",
+           !grepl("old$", risk.factor), sex == "a") |>
+    transmute(iso3, year, risk_factor = risk.factor, age, best, lo, hi,
+              source = "WHO 2025 report")
+}

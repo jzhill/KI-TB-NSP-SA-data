@@ -5,7 +5,7 @@
 # ---- Packages ---------------------------------------------------------------
 pkgs <- c(
   "dplyr", "tidyr", "readr", "stringr", "purrr", "tibble", "forcats",
-  "ggplot2", "scales", "readxl", "here", "knitr"
+  "ggplot2", "scales", "readxl", "here", "knitr", "patchwork"
 )
 missing_pkgs <- pkgs[!vapply(pkgs, requireNamespace, logical(1), quietly = TRUE)]
 if (length(missing_pkgs) > 0) {
@@ -49,7 +49,7 @@ who_repo_raw      <- sprintf(
 )
 
 # Active case finding period to mark on time-series figures (PEARL ACF).
-# Check and adjust: Jeremy, set the exact years here.
+# Check and adjust the exact years here.
 acf_period <- c(start = 2023, end = 2024)
 acf_label  <- "PEARL active case finding"
 

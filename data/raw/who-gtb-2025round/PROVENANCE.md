@@ -3,7 +3,7 @@
 - **What:** `estimates_2025round_extranet_2026-12-11.csv`, WHO TB burden estimates for all countries as published with the Global TB Report 2025 (data to 2024). Unedited.
 - **Why committed:** WHO re-estimates the whole series each round, and the 2025 round is no longer on GitHub as CSV. Keeping it shows how the Kiribati estimates changed between rounds (for example 2022 incidence: 588 per 100,000 in the 2025 round, 797 in the 2026 round).
 - **Source:** WHO extranet endpoint `https://extranet.who.int/tme/generateCSV.asp?ds=estimates`, downloaded 2026-12-11 by Claude (thread "Find WHO and global TB data for Kiribati"). This endpoint will move to the 2026 round, so do not re-download over this file.
-- **Copied from:** Dropbox `31.2608-ki-tb-nsp/04-data/raw/who-gtb/extranet_legacy_2026-12-11/estimates.csv`.
+- **Copied from:** the consultancy's project files (raw data folder), where the full extract note is kept.
 - **Terms:** WHO data policy (public data), https://www.who.int/about/policies/publishing/data-policy
 - **SHA-256:** `6849d50d…`
 
