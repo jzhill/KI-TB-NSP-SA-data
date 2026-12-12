@@ -1,0 +1,1405 @@
+year,geo_level,geo,sex,age_group,measure,numerator,denominator,value,notes
+1998,island,Abaiang,total,all,cnr_per_100k,10,3927,254.6,DUMMY: made-up values
+1998,island,Abaiang,total,all,notifications,10,,10,DUMMY: made-up values
+1999,island,Abaiang,total,all,cnr_per_100k,12,3998,300.2,DUMMY: made-up values
+1999,island,Abaiang,total,all,notifications,12,,12,DUMMY: made-up values
+2000,island,Abaiang,total,all,cnr_per_100k,8,4070,196.6,DUMMY: made-up values
+2000,island,Abaiang,total,all,notifications,8,,8,DUMMY: made-up values
+2001,island,Abaiang,total,all,cnr_per_100k,13,4143,313.8,DUMMY: made-up values
+2001,island,Abaiang,total,all,notifications,13,,13,DUMMY: made-up values
+2002,island,Abaiang,total,all,cnr_per_100k,8,4218,189.7,DUMMY: made-up values
+2002,island,Abaiang,total,all,notifications,8,,8,DUMMY: made-up values
+2003,island,Abaiang,total,all,cnr_per_100k,13,4294,302.7,DUMMY: made-up values
+2003,island,Abaiang,total,all,notifications,13,,13,DUMMY: made-up values
+2004,island,Abaiang,total,all,cnr_per_100k,9,4371,205.9,DUMMY: made-up values
+2004,island,Abaiang,total,all,notifications,9,,9,DUMMY: made-up values
+2005,island,Abaiang,total,all,cnr_per_100k,11,4450,247.2,DUMMY: made-up values
+2005,island,Abaiang,total,all,notifications,11,,11,DUMMY: made-up values
+2006,island,Abaiang,total,all,cnr_per_100k,12,4530,264.9,DUMMY: made-up values
+2006,island,Abaiang,total,all,notifications,12,,12,DUMMY: made-up values
+2007,island,Abaiang,total,all,cnr_per_100k,11,4611,238.6,DUMMY: made-up values
+2007,island,Abaiang,total,all,notifications,11,,11,DUMMY: made-up values
+2008,island,Abaiang,total,all,cnr_per_100k,11,4694,234.3,DUMMY: made-up values
+2008,island,Abaiang,total,all,notifications,11,,11,DUMMY: made-up values
+2009,island,Abaiang,total,all,cnr_per_100k,15,4779,313.9,DUMMY: made-up values
+2009,island,Abaiang,total,all,notifications,15,,15,DUMMY: made-up values
+2010,island,Abaiang,total,all,cnr_per_100k,15,4865,308.3,DUMMY: made-up values
+2010,island,Abaiang,total,all,notifications,15,,15,DUMMY: made-up values
+2011,island,Abaiang,total,all,cnr_per_100k,8,4952,161.6,DUMMY: made-up values
+2011,island,Abaiang,total,all,notifications,8,,8,DUMMY: made-up values
+2012,island,Abaiang,total,all,cnr_per_100k,6,5042,119,DUMMY: made-up values
+2012,island,Abaiang,total,all,notifications,6,,6,DUMMY: made-up values
+2013,island,Abaiang,total,all,cnr_per_100k,7,5132,136.4,DUMMY: made-up values
+2013,island,Abaiang,total,all,notifications,7,,7,DUMMY: made-up values
+2014,island,Abaiang,total,all,cnr_per_100k,14,5225,267.9,DUMMY: made-up values
+2014,island,Abaiang,total,all,notifications,14,,14,DUMMY: made-up values
+2015,island,Abaiang,total,all,cnr_per_100k,7,5319,131.6,DUMMY: made-up values
+2015,island,Abaiang,total,all,notifications,7,,7,DUMMY: made-up values
+2016,island,Abaiang,total,all,cnr_per_100k,10,5415,184.7,DUMMY: made-up values
+2016,island,Abaiang,total,all,notifications,10,,10,DUMMY: made-up values
+2017,island,Abaiang,total,all,cnr_per_100k,14,5512,254,DUMMY: made-up values
+2017,island,Abaiang,total,all,notifications,14,,14,DUMMY: made-up values
+2018,island,Abaiang,total,all,cnr_per_100k,10,5611,178.2,DUMMY: made-up values
+2018,island,Abaiang,total,all,notifications,10,,10,DUMMY: made-up values
+2019,island,Abaiang,total,all,cnr_per_100k,17,5712,297.6,DUMMY: made-up values
+2019,island,Abaiang,total,all,notifications,17,,17,DUMMY: made-up values
+2020,island,Abaiang,total,all,cnr_per_100k,9,5815,154.8,DUMMY: made-up values
+2020,island,Abaiang,total,all,notifications,9,,9,DUMMY: made-up values
+2021,island,Abaiang,total,all,cnr_per_100k,20,5920,337.8,DUMMY: made-up values
+2021,island,Abaiang,total,all,notifications,20,,20,DUMMY: made-up values
+2022,island,Abaiang,total,all,cnr_per_100k,13,6026,215.7,DUMMY: made-up values
+2022,island,Abaiang,total,all,notifications,13,,13,DUMMY: made-up values
+2023,island,Abaiang,total,all,cnr_per_100k,18,6135,293.4,DUMMY: made-up values
+2023,island,Abaiang,total,all,notifications,18,,18,DUMMY: made-up values
+2024,island,Abaiang,total,all,cnr_per_100k,22,6245,352.3,DUMMY: made-up values
+2024,island,Abaiang,total,all,notifications,22,,22,DUMMY: made-up values
+1998,island,Abemama,total,all,cnr_per_100k,5,2198,227.5,DUMMY: made-up values
+1998,island,Abemama,total,all,notifications,5,,5,DUMMY: made-up values
+1999,island,Abemama,total,all,cnr_per_100k,5,2238,223.4,DUMMY: made-up values
+1999,island,Abemama,total,all,notifications,5,,5,DUMMY: made-up values
+2000,island,Abemama,total,all,cnr_per_100k,6,2278,263.4,DUMMY: made-up values
+2000,island,Abemama,total,all,notifications,6,,6,DUMMY: made-up values
+2001,island,Abemama,total,all,cnr_per_100k,7,2319,301.9,DUMMY: made-up values
+2001,island,Abemama,total,all,notifications,7,,7,DUMMY: made-up values
+2002,island,Abemama,total,all,cnr_per_100k,5,2361,211.8,DUMMY: made-up values
+2002,island,Abemama,total,all,notifications,5,,5,DUMMY: made-up values
+2003,island,Abemama,total,all,cnr_per_100k,5,2403,208.1,DUMMY: made-up values
+2003,island,Abemama,total,all,notifications,5,,5,DUMMY: made-up values
+2004,island,Abemama,total,all,cnr_per_100k,4,2447,163.5,DUMMY: made-up values
+2004,island,Abemama,total,all,notifications,4,,4,DUMMY: made-up values
+2005,island,Abemama,total,all,cnr_per_100k,3,2491,120.4,DUMMY: made-up values
+2005,island,Abemama,total,all,notifications,3,,3,DUMMY: made-up values
+2006,island,Abemama,total,all,cnr_per_100k,9,2536,354.9,DUMMY: made-up values
+2006,island,Abemama,total,all,notifications,9,,9,DUMMY: made-up values
+2007,island,Abemama,total,all,cnr_per_100k,3,2581,116.2,DUMMY: made-up values
+2007,island,Abemama,total,all,notifications,3,,3,DUMMY: made-up values
+2008,island,Abemama,total,all,cnr_per_100k,7,2628,266.4,DUMMY: made-up values
+2008,island,Abemama,total,all,notifications,7,,7,DUMMY: made-up values
+2009,island,Abemama,total,all,cnr_per_100k,4,2675,149.5,DUMMY: made-up values
+2009,island,Abemama,total,all,notifications,4,,4,DUMMY: made-up values
+2010,island,Abemama,total,all,cnr_per_100k,6,2723,220.3,DUMMY: made-up values
+2010,island,Abemama,total,all,notifications,6,,6,DUMMY: made-up values
+2011,island,Abemama,total,all,cnr_per_100k,8,2772,288.6,DUMMY: made-up values
+2011,island,Abemama,total,all,notifications,8,,8,DUMMY: made-up values
+2012,island,Abemama,total,all,cnr_per_100k,8,2822,283.5,DUMMY: made-up values
+2012,island,Abemama,total,all,notifications,8,,8,DUMMY: made-up values
+2013,island,Abemama,total,all,cnr_per_100k,5,2873,174,DUMMY: made-up values
+2013,island,Abemama,total,all,notifications,5,,5,DUMMY: made-up values
+2014,island,Abemama,total,all,cnr_per_100k,4,2925,136.8,DUMMY: made-up values
+2014,island,Abemama,total,all,notifications,4,,4,DUMMY: made-up values
+2015,island,Abemama,total,all,cnr_per_100k,15,2977,503.9,DUMMY: made-up values
+2015,island,Abemama,total,all,notifications,15,,15,DUMMY: made-up values
+2016,island,Abemama,total,all,cnr_per_100k,10,3031,329.9,DUMMY: made-up values
+2016,island,Abemama,total,all,notifications,10,,10,DUMMY: made-up values
+2017,island,Abemama,total,all,cnr_per_100k,15,3085,486.2,DUMMY: made-up values
+2017,island,Abemama,total,all,notifications,15,,15,DUMMY: made-up values
+2018,island,Abemama,total,all,cnr_per_100k,12,3141,382,DUMMY: made-up values
+2018,island,Abemama,total,all,notifications,12,,12,DUMMY: made-up values
+2019,island,Abemama,total,all,cnr_per_100k,16,3197,500.5,DUMMY: made-up values
+2019,island,Abemama,total,all,notifications,16,,16,DUMMY: made-up values
+2020,island,Abemama,total,all,cnr_per_100k,12,3255,368.7,DUMMY: made-up values
+2020,island,Abemama,total,all,notifications,12,,12,DUMMY: made-up values
+2021,island,Abemama,total,all,cnr_per_100k,8,3314,241.4,DUMMY: made-up values
+2021,island,Abemama,total,all,notifications,8,,8,DUMMY: made-up values
+2022,island,Abemama,total,all,cnr_per_100k,16,3373,474.4,DUMMY: made-up values
+2022,island,Abemama,total,all,notifications,16,,16,DUMMY: made-up values
+2023,island,Abemama,total,all,cnr_per_100k,15,3434,436.8,DUMMY: made-up values
+2023,island,Abemama,total,all,notifications,15,,15,DUMMY: made-up values
+2024,island,Abemama,total,all,cnr_per_100k,11,3496,314.6,DUMMY: made-up values
+2024,island,Abemama,total,all,notifications,11,,11,DUMMY: made-up values
+1998,island,Aranuka,total,all,cnr_per_100k,4,825,484.8,DUMMY: made-up values
+1998,island,Aranuka,total,all,notifications,4,,4,DUMMY: made-up values
+1999,island,Aranuka,total,all,cnr_per_100k,1,839,119.2,DUMMY: made-up values
+1999,island,Aranuka,total,all,notifications,1,,1,DUMMY: made-up values
+2000,island,Aranuka,total,all,cnr_per_100k,0,855,0,DUMMY: made-up values
+2000,island,Aranuka,total,all,notifications,0,,0,DUMMY: made-up values
+2001,island,Aranuka,total,all,cnr_per_100k,3,870,344.8,DUMMY: made-up values
+2001,island,Aranuka,total,all,notifications,3,,3,DUMMY: made-up values
+2002,island,Aranuka,total,all,cnr_per_100k,5,886,564.3,DUMMY: made-up values
+2002,island,Aranuka,total,all,notifications,5,,5,DUMMY: made-up values
+2003,island,Aranuka,total,all,cnr_per_100k,1,902,110.9,DUMMY: made-up values
+2003,island,Aranuka,total,all,notifications,1,,1,DUMMY: made-up values
+2004,island,Aranuka,total,all,cnr_per_100k,3,918,326.8,DUMMY: made-up values
+2004,island,Aranuka,total,all,notifications,3,,3,DUMMY: made-up values
+2005,island,Aranuka,total,all,cnr_per_100k,3,934,321.2,DUMMY: made-up values
+2005,island,Aranuka,total,all,notifications,3,,3,DUMMY: made-up values
+2006,island,Aranuka,total,all,cnr_per_100k,0,951,0,DUMMY: made-up values
+2006,island,Aranuka,total,all,notifications,0,,0,DUMMY: made-up values
+2007,island,Aranuka,total,all,cnr_per_100k,3,968,309.9,DUMMY: made-up values
+2007,island,Aranuka,total,all,notifications,3,,3,DUMMY: made-up values
+2008,island,Aranuka,total,all,cnr_per_100k,1,986,101.4,DUMMY: made-up values
+2008,island,Aranuka,total,all,notifications,1,,1,DUMMY: made-up values
+2009,island,Aranuka,total,all,cnr_per_100k,4,1003,398.8,DUMMY: made-up values
+2009,island,Aranuka,total,all,notifications,4,,4,DUMMY: made-up values
+2010,island,Aranuka,total,all,cnr_per_100k,1,1021,97.9,DUMMY: made-up values
+2010,island,Aranuka,total,all,notifications,1,,1,DUMMY: made-up values
+2011,island,Aranuka,total,all,cnr_per_100k,0,1040,0,DUMMY: made-up values
+2011,island,Aranuka,total,all,notifications,0,,0,DUMMY: made-up values
+2012,island,Aranuka,total,all,cnr_per_100k,3,1059,283.3,DUMMY: made-up values
+2012,island,Aranuka,total,all,notifications,3,,3,DUMMY: made-up values
+2013,island,Aranuka,total,all,cnr_per_100k,2,1078,185.5,DUMMY: made-up values
+2013,island,Aranuka,total,all,notifications,2,,2,DUMMY: made-up values
+2014,island,Aranuka,total,all,cnr_per_100k,3,1097,273.5,DUMMY: made-up values
+2014,island,Aranuka,total,all,notifications,3,,3,DUMMY: made-up values
+2015,island,Aranuka,total,all,cnr_per_100k,3,1117,268.6,DUMMY: made-up values
+2015,island,Aranuka,total,all,notifications,3,,3,DUMMY: made-up values
+2016,island,Aranuka,total,all,cnr_per_100k,2,1137,175.9,DUMMY: made-up values
+2016,island,Aranuka,total,all,notifications,2,,2,DUMMY: made-up values
+2017,island,Aranuka,total,all,cnr_per_100k,2,1157,172.9,DUMMY: made-up values
+2017,island,Aranuka,total,all,notifications,2,,2,DUMMY: made-up values
+2018,island,Aranuka,total,all,cnr_per_100k,4,1178,339.6,DUMMY: made-up values
+2018,island,Aranuka,total,all,notifications,4,,4,DUMMY: made-up values
+2019,island,Aranuka,total,all,cnr_per_100k,2,1199,166.8,DUMMY: made-up values
+2019,island,Aranuka,total,all,notifications,2,,2,DUMMY: made-up values
+2020,island,Aranuka,total,all,cnr_per_100k,1,1221,81.9,DUMMY: made-up values
+2020,island,Aranuka,total,all,notifications,1,,1,DUMMY: made-up values
+2021,island,Aranuka,total,all,cnr_per_100k,4,1243,321.8,DUMMY: made-up values
+2021,island,Aranuka,total,all,notifications,4,,4,DUMMY: made-up values
+2022,island,Aranuka,total,all,cnr_per_100k,3,1265,237.2,DUMMY: made-up values
+2022,island,Aranuka,total,all,notifications,3,,3,DUMMY: made-up values
+2023,island,Aranuka,total,all,cnr_per_100k,1,1288,77.6,DUMMY: made-up values
+2023,island,Aranuka,total,all,notifications,1,,1,DUMMY: made-up values
+2024,island,Aranuka,total,all,cnr_per_100k,1,1311,76.3,DUMMY: made-up values
+2024,island,Aranuka,total,all,notifications,1,,1,DUMMY: made-up values
+1998,island,Arorae,total,all,cnr_per_100k,2,671,298.1,DUMMY: made-up values
+1998,island,Arorae,total,all,notifications,2,,2,DUMMY: made-up values
+1999,island,Arorae,total,all,cnr_per_100k,2,683,292.8,DUMMY: made-up values
+1999,island,Arorae,total,all,notifications,2,,2,DUMMY: made-up values
+2000,island,Arorae,total,all,cnr_per_100k,2,696,287.4,DUMMY: made-up values
+2000,island,Arorae,total,all,notifications,2,,2,DUMMY: made-up values
+2001,island,Arorae,total,all,cnr_per_100k,3,708,423.7,DUMMY: made-up values
+2001,island,Arorae,total,all,notifications,3,,3,DUMMY: made-up values
+2002,island,Arorae,total,all,cnr_per_100k,2,721,277.4,DUMMY: made-up values
+2002,island,Arorae,total,all,notifications,2,,2,DUMMY: made-up values
+2003,island,Arorae,total,all,cnr_per_100k,1,734,136.2,DUMMY: made-up values
+2003,island,Arorae,total,all,notifications,1,,1,DUMMY: made-up values
+2004,island,Arorae,total,all,cnr_per_100k,3,747,401.6,DUMMY: made-up values
+2004,island,Arorae,total,all,notifications,3,,3,DUMMY: made-up values
+2005,island,Arorae,total,all,cnr_per_100k,0,761,0,DUMMY: made-up values
+2005,island,Arorae,total,all,notifications,0,,0,DUMMY: made-up values
+2006,island,Arorae,total,all,cnr_per_100k,3,774,387.6,DUMMY: made-up values
+2006,island,Arorae,total,all,notifications,3,,3,DUMMY: made-up values
+2007,island,Arorae,total,all,cnr_per_100k,6,788,761.4,DUMMY: made-up values
+2007,island,Arorae,total,all,notifications,6,,6,DUMMY: made-up values
+2008,island,Arorae,total,all,cnr_per_100k,1,802,124.7,DUMMY: made-up values
+2008,island,Arorae,total,all,notifications,1,,1,DUMMY: made-up values
+2009,island,Arorae,total,all,cnr_per_100k,0,817,0,DUMMY: made-up values
+2009,island,Arorae,total,all,notifications,0,,0,DUMMY: made-up values
+2010,island,Arorae,total,all,cnr_per_100k,0,832,0,DUMMY: made-up values
+2010,island,Arorae,total,all,notifications,0,,0,DUMMY: made-up values
+2011,island,Arorae,total,all,cnr_per_100k,0,847,0,DUMMY: made-up values
+2011,island,Arorae,total,all,notifications,0,,0,DUMMY: made-up values
+2012,island,Arorae,total,all,cnr_per_100k,2,862,232,DUMMY: made-up values
+2012,island,Arorae,total,all,notifications,2,,2,DUMMY: made-up values
+2013,island,Arorae,total,all,cnr_per_100k,3,877,342.1,DUMMY: made-up values
+2013,island,Arorae,total,all,notifications,3,,3,DUMMY: made-up values
+2014,island,Arorae,total,all,cnr_per_100k,4,893,447.9,DUMMY: made-up values
+2014,island,Arorae,total,all,notifications,4,,4,DUMMY: made-up values
+2015,island,Arorae,total,all,cnr_per_100k,4,909,440,DUMMY: made-up values
+2015,island,Arorae,total,all,notifications,4,,4,DUMMY: made-up values
+2016,island,Arorae,total,all,cnr_per_100k,1,926,108,DUMMY: made-up values
+2016,island,Arorae,total,all,notifications,1,,1,DUMMY: made-up values
+2017,island,Arorae,total,all,cnr_per_100k,4,942,424.6,DUMMY: made-up values
+2017,island,Arorae,total,all,notifications,4,,4,DUMMY: made-up values
+2018,island,Arorae,total,all,cnr_per_100k,4,959,417.1,DUMMY: made-up values
+2018,island,Arorae,total,all,notifications,4,,4,DUMMY: made-up values
+2019,island,Arorae,total,all,cnr_per_100k,7,976,717.2,DUMMY: made-up values
+2019,island,Arorae,total,all,notifications,7,,7,DUMMY: made-up values
+2020,island,Arorae,total,all,cnr_per_100k,2,994,201.2,DUMMY: made-up values
+2020,island,Arorae,total,all,notifications,2,,2,DUMMY: made-up values
+2021,island,Arorae,total,all,cnr_per_100k,2,1012,197.6,DUMMY: made-up values
+2021,island,Arorae,total,all,notifications,2,,2,DUMMY: made-up values
+2022,island,Arorae,total,all,cnr_per_100k,2,1030,194.2,DUMMY: made-up values
+2022,island,Arorae,total,all,notifications,2,,2,DUMMY: made-up values
+2023,island,Arorae,total,all,cnr_per_100k,6,1049,572,DUMMY: made-up values
+2023,island,Arorae,total,all,notifications,6,,6,DUMMY: made-up values
+2024,island,Arorae,total,all,cnr_per_100k,5,1068,468.2,DUMMY: made-up values
+2024,island,Arorae,total,all,notifications,5,,5,DUMMY: made-up values
+1998,island,Banaba,total,all,cnr_per_100k,0,225,0,DUMMY: made-up values
+1998,island,Banaba,total,all,notifications,0,,0,DUMMY: made-up values
+1999,island,Banaba,total,all,cnr_per_100k,0,229,0,DUMMY: made-up values
+1999,island,Banaba,total,all,notifications,0,,0,DUMMY: made-up values
+2000,island,Banaba,total,all,cnr_per_100k,0,233,0,DUMMY: made-up values
+2000,island,Banaba,total,all,notifications,0,,0,DUMMY: made-up values
+2001,island,Banaba,total,all,cnr_per_100k,0,237,0,DUMMY: made-up values
+2001,island,Banaba,total,all,notifications,0,,0,DUMMY: made-up values
+2002,island,Banaba,total,all,cnr_per_100k,0,242,0,DUMMY: made-up values
+2002,island,Banaba,total,all,notifications,0,,0,DUMMY: made-up values
+2003,island,Banaba,total,all,cnr_per_100k,0,246,0,DUMMY: made-up values
+2003,island,Banaba,total,all,notifications,0,,0,DUMMY: made-up values
+2004,island,Banaba,total,all,cnr_per_100k,0,250,0,DUMMY: made-up values
+2004,island,Banaba,total,all,notifications,0,,0,DUMMY: made-up values
+2005,island,Banaba,total,all,cnr_per_100k,2,255,784.3,DUMMY: made-up values
+2005,island,Banaba,total,all,notifications,2,,2,DUMMY: made-up values
+2006,island,Banaba,total,all,cnr_per_100k,2,259,772.2,DUMMY: made-up values
+2006,island,Banaba,total,all,notifications,2,,2,DUMMY: made-up values
+2007,island,Banaba,total,all,cnr_per_100k,0,264,0,DUMMY: made-up values
+2007,island,Banaba,total,all,notifications,0,,0,DUMMY: made-up values
+2008,island,Banaba,total,all,cnr_per_100k,1,269,371.7,DUMMY: made-up values
+2008,island,Banaba,total,all,notifications,1,,1,DUMMY: made-up values
+2009,island,Banaba,total,all,cnr_per_100k,0,274,0,DUMMY: made-up values
+2009,island,Banaba,total,all,notifications,0,,0,DUMMY: made-up values
+2010,island,Banaba,total,all,cnr_per_100k,1,279,358.4,DUMMY: made-up values
+2010,island,Banaba,total,all,notifications,1,,1,DUMMY: made-up values
+2011,island,Banaba,total,all,cnr_per_100k,2,284,704.2,DUMMY: made-up values
+2011,island,Banaba,total,all,notifications,2,,2,DUMMY: made-up values
+2012,island,Banaba,total,all,cnr_per_100k,0,289,0,DUMMY: made-up values
+2012,island,Banaba,total,all,notifications,0,,0,DUMMY: made-up values
+2013,island,Banaba,total,all,cnr_per_100k,0,294,0,DUMMY: made-up values
+2013,island,Banaba,total,all,notifications,0,,0,DUMMY: made-up values
+2014,island,Banaba,total,all,cnr_per_100k,0,299,0,DUMMY: made-up values
+2014,island,Banaba,total,all,notifications,0,,0,DUMMY: made-up values
+2015,island,Banaba,total,all,cnr_per_100k,0,305,0,DUMMY: made-up values
+2015,island,Banaba,total,all,notifications,0,,0,DUMMY: made-up values
+2016,island,Banaba,total,all,cnr_per_100k,3,310,967.7,DUMMY: made-up values
+2016,island,Banaba,total,all,notifications,3,,3,DUMMY: made-up values
+2017,island,Banaba,total,all,cnr_per_100k,2,316,632.9,DUMMY: made-up values
+2017,island,Banaba,total,all,notifications,2,,2,DUMMY: made-up values
+2018,island,Banaba,total,all,cnr_per_100k,1,321,311.5,DUMMY: made-up values
+2018,island,Banaba,total,all,notifications,1,,1,DUMMY: made-up values
+2019,island,Banaba,total,all,cnr_per_100k,0,327,0,DUMMY: made-up values
+2019,island,Banaba,total,all,notifications,0,,0,DUMMY: made-up values
+2020,island,Banaba,total,all,cnr_per_100k,1,333,300.3,DUMMY: made-up values
+2020,island,Banaba,total,all,notifications,1,,1,DUMMY: made-up values
+2021,island,Banaba,total,all,cnr_per_100k,0,339,0,DUMMY: made-up values
+2021,island,Banaba,total,all,notifications,0,,0,DUMMY: made-up values
+2022,island,Banaba,total,all,cnr_per_100k,0,345,0,DUMMY: made-up values
+2022,island,Banaba,total,all,notifications,0,,0,DUMMY: made-up values
+2023,island,Banaba,total,all,cnr_per_100k,3,351,854.7,DUMMY: made-up values
+2023,island,Banaba,total,all,notifications,3,,3,DUMMY: made-up values
+2024,island,Banaba,total,all,cnr_per_100k,0,358,0,DUMMY: made-up values
+2024,island,Banaba,total,all,notifications,0,,0,DUMMY: made-up values
+1998,island,Beru,total,all,cnr_per_100k,3,1495,200.7,DUMMY: made-up values
+1998,island,Beru,total,all,notifications,3,,3,DUMMY: made-up values
+1999,island,Beru,total,all,cnr_per_100k,2,1522,131.4,DUMMY: made-up values
+1999,island,Beru,total,all,notifications,2,,2,DUMMY: made-up values
+2000,island,Beru,total,all,cnr_per_100k,4,1550,258.1,DUMMY: made-up values
+2000,island,Beru,total,all,notifications,4,,4,DUMMY: made-up values
+2001,island,Beru,total,all,cnr_per_100k,5,1578,316.9,DUMMY: made-up values
+2001,island,Beru,total,all,notifications,5,,5,DUMMY: made-up values
+2002,island,Beru,total,all,cnr_per_100k,4,1606,249.1,DUMMY: made-up values
+2002,island,Beru,total,all,notifications,4,,4,DUMMY: made-up values
+2003,island,Beru,total,all,cnr_per_100k,3,1635,183.5,DUMMY: made-up values
+2003,island,Beru,total,all,notifications,3,,3,DUMMY: made-up values
+2004,island,Beru,total,all,cnr_per_100k,5,1664,300.5,DUMMY: made-up values
+2004,island,Beru,total,all,notifications,5,,5,DUMMY: made-up values
+2005,island,Beru,total,all,cnr_per_100k,6,1694,354.2,DUMMY: made-up values
+2005,island,Beru,total,all,notifications,6,,6,DUMMY: made-up values
+2006,island,Beru,total,all,cnr_per_100k,2,1725,115.9,DUMMY: made-up values
+2006,island,Beru,total,all,notifications,2,,2,DUMMY: made-up values
+2007,island,Beru,total,all,cnr_per_100k,3,1756,170.8,DUMMY: made-up values
+2007,island,Beru,total,all,notifications,3,,3,DUMMY: made-up values
+2008,island,Beru,total,all,cnr_per_100k,7,1787,391.7,DUMMY: made-up values
+2008,island,Beru,total,all,notifications,7,,7,DUMMY: made-up values
+2009,island,Beru,total,all,cnr_per_100k,4,1819,219.9,DUMMY: made-up values
+2009,island,Beru,total,all,notifications,4,,4,DUMMY: made-up values
+2010,island,Beru,total,all,cnr_per_100k,4,1852,216,DUMMY: made-up values
+2010,island,Beru,total,all,notifications,4,,4,DUMMY: made-up values
+2011,island,Beru,total,all,cnr_per_100k,4,1886,212.1,DUMMY: made-up values
+2011,island,Beru,total,all,notifications,4,,4,DUMMY: made-up values
+2012,island,Beru,total,all,cnr_per_100k,6,1920,312.5,DUMMY: made-up values
+2012,island,Beru,total,all,notifications,6,,6,DUMMY: made-up values
+2013,island,Beru,total,all,cnr_per_100k,8,1954,409.4,DUMMY: made-up values
+2013,island,Beru,total,all,notifications,8,,8,DUMMY: made-up values
+2014,island,Beru,total,all,cnr_per_100k,4,1989,201.1,DUMMY: made-up values
+2014,island,Beru,total,all,notifications,4,,4,DUMMY: made-up values
+2015,island,Beru,total,all,cnr_per_100k,5,2025,246.9,DUMMY: made-up values
+2015,island,Beru,total,all,notifications,5,,5,DUMMY: made-up values
+2016,island,Beru,total,all,cnr_per_100k,6,2062,291,DUMMY: made-up values
+2016,island,Beru,total,all,notifications,6,,6,DUMMY: made-up values
+2017,island,Beru,total,all,cnr_per_100k,4,2099,190.6,DUMMY: made-up values
+2017,island,Beru,total,all,notifications,4,,4,DUMMY: made-up values
+2018,island,Beru,total,all,cnr_per_100k,4,2136,187.3,DUMMY: made-up values
+2018,island,Beru,total,all,notifications,4,,4,DUMMY: made-up values
+2019,island,Beru,total,all,cnr_per_100k,11,2175,505.7,DUMMY: made-up values
+2019,island,Beru,total,all,notifications,11,,11,DUMMY: made-up values
+2020,island,Beru,total,all,cnr_per_100k,5,2214,225.8,DUMMY: made-up values
+2020,island,Beru,total,all,notifications,5,,5,DUMMY: made-up values
+2021,island,Beru,total,all,cnr_per_100k,7,2254,310.6,DUMMY: made-up values
+2021,island,Beru,total,all,notifications,7,,7,DUMMY: made-up values
+2022,island,Beru,total,all,cnr_per_100k,7,2294,305.1,DUMMY: made-up values
+2022,island,Beru,total,all,notifications,7,,7,DUMMY: made-up values
+2023,island,Beru,total,all,cnr_per_100k,10,2336,428.1,DUMMY: made-up values
+2023,island,Beru,total,all,notifications,10,,10,DUMMY: made-up values
+2024,island,Beru,total,all,cnr_per_100k,14,2378,588.7,DUMMY: made-up values
+2024,island,Beru,total,all,notifications,14,,14,DUMMY: made-up values
+1998,island,Betio,total,all,cnr_per_100k,76,12447,610.6,DUMMY: made-up values
+1998,island,Betio,total,all,notifications,76,,76,DUMMY: made-up values
+1999,island,Betio,total,all,cnr_per_100k,51,12671,402.5,DUMMY: made-up values
+1999,island,Betio,total,all,notifications,51,,51,DUMMY: made-up values
+2000,island,Betio,total,all,cnr_per_100k,84,12899,651.2,DUMMY: made-up values
+2000,island,Betio,total,all,notifications,84,,84,DUMMY: made-up values
+2001,island,Betio,total,all,cnr_per_100k,47,13131,357.9,DUMMY: made-up values
+2001,island,Betio,total,all,notifications,47,,47,DUMMY: made-up values
+2002,island,Betio,total,all,cnr_per_100k,62,13367,463.8,DUMMY: made-up values
+2002,island,Betio,total,all,notifications,62,,62,DUMMY: made-up values
+2003,island,Betio,total,all,cnr_per_100k,58,13608,426.2,DUMMY: made-up values
+2003,island,Betio,total,all,notifications,58,,58,DUMMY: made-up values
+2004,island,Betio,total,all,cnr_per_100k,46,13853,332.1,DUMMY: made-up values
+2004,island,Betio,total,all,notifications,46,,46,DUMMY: made-up values
+2005,island,Betio,total,all,cnr_per_100k,62,14102,439.7,DUMMY: made-up values
+2005,island,Betio,total,all,notifications,62,,62,DUMMY: made-up values
+2006,island,Betio,total,all,cnr_per_100k,70,14356,487.6,DUMMY: made-up values
+2006,island,Betio,total,all,notifications,70,,70,DUMMY: made-up values
+2007,island,Betio,total,all,cnr_per_100k,41,14614,280.6,DUMMY: made-up values
+2007,island,Betio,total,all,notifications,41,,41,DUMMY: made-up values
+2008,island,Betio,total,all,cnr_per_100k,79,14877,531,DUMMY: made-up values
+2008,island,Betio,total,all,notifications,79,,79,DUMMY: made-up values
+2009,island,Betio,total,all,cnr_per_100k,59,15145,389.6,DUMMY: made-up values
+2009,island,Betio,total,all,notifications,59,,59,DUMMY: made-up values
+2010,island,Betio,total,all,cnr_per_100k,67,15418,434.6,DUMMY: made-up values
+2010,island,Betio,total,all,notifications,67,,67,DUMMY: made-up values
+2011,island,Betio,total,all,cnr_per_100k,81,15695,516.1,DUMMY: made-up values
+2011,island,Betio,total,all,notifications,81,,81,DUMMY: made-up values
+2012,island,Betio,total,all,cnr_per_100k,90,15978,563.3,DUMMY: made-up values
+2012,island,Betio,total,all,notifications,90,,90,DUMMY: made-up values
+2013,island,Betio,total,all,cnr_per_100k,63,16265,387.3,DUMMY: made-up values
+2013,island,Betio,total,all,notifications,63,,63,DUMMY: made-up values
+2014,island,Betio,total,all,cnr_per_100k,85,16558,513.3,DUMMY: made-up values
+2014,island,Betio,total,all,notifications,85,,85,DUMMY: made-up values
+2015,island,Betio,total,all,cnr_per_100k,96,16856,569.5,DUMMY: made-up values
+2015,island,Betio,total,all,notifications,96,,96,DUMMY: made-up values
+2016,island,Betio,total,all,cnr_per_100k,59,17160,343.8,DUMMY: made-up values
+2016,island,Betio,total,all,notifications,59,,59,DUMMY: made-up values
+2017,island,Betio,total,all,cnr_per_100k,92,17469,526.6,DUMMY: made-up values
+2017,island,Betio,total,all,notifications,92,,92,DUMMY: made-up values
+2018,island,Betio,total,all,cnr_per_100k,77,17783,433,DUMMY: made-up values
+2018,island,Betio,total,all,notifications,77,,77,DUMMY: made-up values
+2019,island,Betio,total,all,cnr_per_100k,67,18103,370.1,DUMMY: made-up values
+2019,island,Betio,total,all,notifications,67,,67,DUMMY: made-up values
+2020,island,Betio,total,all,cnr_per_100k,104,18429,564.3,DUMMY: made-up values
+2020,island,Betio,total,all,notifications,104,,104,DUMMY: made-up values
+2021,island,Betio,total,all,cnr_per_100k,81,18761,431.7,DUMMY: made-up values
+2021,island,Betio,total,all,notifications,81,,81,DUMMY: made-up values
+2022,island,Betio,total,all,cnr_per_100k,81,19098,424.1,DUMMY: made-up values
+2022,island,Betio,total,all,notifications,81,,81,DUMMY: made-up values
+2023,island,Betio,total,all,cnr_per_100k,92,19442,473.2,DUMMY: made-up values
+2023,island,Betio,total,all,notifications,92,,92,DUMMY: made-up values
+2024,island,Betio,total,all,cnr_per_100k,149,19792,752.8,DUMMY: made-up values
+2024,island,Betio,total,all,notifications,149,,149,DUMMY: made-up values
+1998,island,Butaritari,total,all,cnr_per_100k,3,2195,136.7,DUMMY: made-up values
+1998,island,Butaritari,total,all,notifications,3,,3,DUMMY: made-up values
+1999,island,Butaritari,total,all,cnr_per_100k,7,2234,313.3,DUMMY: made-up values
+1999,island,Butaritari,total,all,notifications,7,,7,DUMMY: made-up values
+2000,island,Butaritari,total,all,cnr_per_100k,10,2275,439.6,DUMMY: made-up values
+2000,island,Butaritari,total,all,notifications,10,,10,DUMMY: made-up values
+2001,island,Butaritari,total,all,cnr_per_100k,8,2316,345.4,DUMMY: made-up values
+2001,island,Butaritari,total,all,notifications,8,,8,DUMMY: made-up values
+2002,island,Butaritari,total,all,cnr_per_100k,8,2357,339.4,DUMMY: made-up values
+2002,island,Butaritari,total,all,notifications,8,,8,DUMMY: made-up values
+2003,island,Butaritari,total,all,cnr_per_100k,4,2400,166.7,DUMMY: made-up values
+2003,island,Butaritari,total,all,notifications,4,,4,DUMMY: made-up values
+2004,island,Butaritari,total,all,cnr_per_100k,5,2443,204.7,DUMMY: made-up values
+2004,island,Butaritari,total,all,notifications,5,,5,DUMMY: made-up values
+2005,island,Butaritari,total,all,cnr_per_100k,5,2487,201,DUMMY: made-up values
+2005,island,Butaritari,total,all,notifications,5,,5,DUMMY: made-up values
+2006,island,Butaritari,total,all,cnr_per_100k,7,2532,276.5,DUMMY: made-up values
+2006,island,Butaritari,total,all,notifications,7,,7,DUMMY: made-up values
+2007,island,Butaritari,total,all,cnr_per_100k,4,2577,155.2,DUMMY: made-up values
+2007,island,Butaritari,total,all,notifications,4,,4,DUMMY: made-up values
+2008,island,Butaritari,total,all,cnr_per_100k,5,2624,190.5,DUMMY: made-up values
+2008,island,Butaritari,total,all,notifications,5,,5,DUMMY: made-up values
+2009,island,Butaritari,total,all,cnr_per_100k,6,2671,224.6,DUMMY: made-up values
+2009,island,Butaritari,total,all,notifications,6,,6,DUMMY: made-up values
+2010,island,Butaritari,total,all,cnr_per_100k,7,2719,257.4,DUMMY: made-up values
+2010,island,Butaritari,total,all,notifications,7,,7,DUMMY: made-up values
+2011,island,Butaritari,total,all,cnr_per_100k,10,2768,361.3,DUMMY: made-up values
+2011,island,Butaritari,total,all,notifications,10,,10,DUMMY: made-up values
+2012,island,Butaritari,total,all,cnr_per_100k,7,2818,248.4,DUMMY: made-up values
+2012,island,Butaritari,total,all,notifications,7,,7,DUMMY: made-up values
+2013,island,Butaritari,total,all,cnr_per_100k,4,2868,139.5,DUMMY: made-up values
+2013,island,Butaritari,total,all,notifications,4,,4,DUMMY: made-up values
+2014,island,Butaritari,total,all,cnr_per_100k,9,2920,308.2,DUMMY: made-up values
+2014,island,Butaritari,total,all,notifications,9,,9,DUMMY: made-up values
+2015,island,Butaritari,total,all,cnr_per_100k,7,2973,235.5,DUMMY: made-up values
+2015,island,Butaritari,total,all,notifications,7,,7,DUMMY: made-up values
+2016,island,Butaritari,total,all,cnr_per_100k,5,3026,165.2,DUMMY: made-up values
+2016,island,Butaritari,total,all,notifications,5,,5,DUMMY: made-up values
+2017,island,Butaritari,total,all,cnr_per_100k,6,3081,194.7,DUMMY: made-up values
+2017,island,Butaritari,total,all,notifications,6,,6,DUMMY: made-up values
+2018,island,Butaritari,total,all,cnr_per_100k,5,3136,159.4,DUMMY: made-up values
+2018,island,Butaritari,total,all,notifications,5,,5,DUMMY: made-up values
+2019,island,Butaritari,total,all,cnr_per_100k,14,3193,438.5,DUMMY: made-up values
+2019,island,Butaritari,total,all,notifications,14,,14,DUMMY: made-up values
+2020,island,Butaritari,total,all,cnr_per_100k,6,3250,184.6,DUMMY: made-up values
+2020,island,Butaritari,total,all,notifications,6,,6,DUMMY: made-up values
+2021,island,Butaritari,total,all,cnr_per_100k,13,3308,393,DUMMY: made-up values
+2021,island,Butaritari,total,all,notifications,13,,13,DUMMY: made-up values
+2022,island,Butaritari,total,all,cnr_per_100k,13,3368,386,DUMMY: made-up values
+2022,island,Butaritari,total,all,notifications,13,,13,DUMMY: made-up values
+2023,island,Butaritari,total,all,cnr_per_100k,8,3429,233.3,DUMMY: made-up values
+2023,island,Butaritari,total,all,notifications,8,,8,DUMMY: made-up values
+2024,island,Butaritari,total,all,cnr_per_100k,9,3490,257.9,DUMMY: made-up values
+2024,island,Butaritari,total,all,notifications,9,,9,DUMMY: made-up values
+1998,island,Kanton,total,all,cnr_per_100k,0,28,0,DUMMY: made-up values
+1998,island,Kanton,total,all,notifications,0,,0,DUMMY: made-up values
+1999,island,Kanton,total,all,cnr_per_100k,0,28,0,DUMMY: made-up values
+1999,island,Kanton,total,all,notifications,0,,0,DUMMY: made-up values
+2000,island,Kanton,total,all,cnr_per_100k,0,29,0,DUMMY: made-up values
+2000,island,Kanton,total,all,notifications,0,,0,DUMMY: made-up values
+2001,island,Kanton,total,all,cnr_per_100k,1,29,3448.3,DUMMY: made-up values
+2001,island,Kanton,total,all,notifications,1,,1,DUMMY: made-up values
+2002,island,Kanton,total,all,cnr_per_100k,0,30,0,DUMMY: made-up values
+2002,island,Kanton,total,all,notifications,0,,0,DUMMY: made-up values
+2003,island,Kanton,total,all,cnr_per_100k,0,30,0,DUMMY: made-up values
+2003,island,Kanton,total,all,notifications,0,,0,DUMMY: made-up values
+2004,island,Kanton,total,all,cnr_per_100k,0,31,0,DUMMY: made-up values
+2004,island,Kanton,total,all,notifications,0,,0,DUMMY: made-up values
+2005,island,Kanton,total,all,cnr_per_100k,0,31,0,DUMMY: made-up values
+2005,island,Kanton,total,all,notifications,0,,0,DUMMY: made-up values
+2006,island,Kanton,total,all,cnr_per_100k,1,32,3125,DUMMY: made-up values
+2006,island,Kanton,total,all,notifications,1,,1,DUMMY: made-up values
+2007,island,Kanton,total,all,cnr_per_100k,0,33,0,DUMMY: made-up values
+2007,island,Kanton,total,all,notifications,0,,0,DUMMY: made-up values
+2008,island,Kanton,total,all,cnr_per_100k,0,33,0,DUMMY: made-up values
+2008,island,Kanton,total,all,notifications,0,,0,DUMMY: made-up values
+2009,island,Kanton,total,all,cnr_per_100k,0,34,0,DUMMY: made-up values
+2009,island,Kanton,total,all,notifications,0,,0,DUMMY: made-up values
+2010,island,Kanton,total,all,cnr_per_100k,1,34,2941.2,DUMMY: made-up values
+2010,island,Kanton,total,all,notifications,1,,1,DUMMY: made-up values
+2011,island,Kanton,total,all,cnr_per_100k,0,35,0,DUMMY: made-up values
+2011,island,Kanton,total,all,notifications,0,,0,DUMMY: made-up values
+2012,island,Kanton,total,all,cnr_per_100k,0,36,0,DUMMY: made-up values
+2012,island,Kanton,total,all,notifications,0,,0,DUMMY: made-up values
+2013,island,Kanton,total,all,cnr_per_100k,0,36,0,DUMMY: made-up values
+2013,island,Kanton,total,all,notifications,0,,0,DUMMY: made-up values
+2014,island,Kanton,total,all,cnr_per_100k,0,37,0,DUMMY: made-up values
+2014,island,Kanton,total,all,notifications,0,,0,DUMMY: made-up values
+2015,island,Kanton,total,all,cnr_per_100k,0,38,0,DUMMY: made-up values
+2015,island,Kanton,total,all,notifications,0,,0,DUMMY: made-up values
+2016,island,Kanton,total,all,cnr_per_100k,0,38,0,DUMMY: made-up values
+2016,island,Kanton,total,all,notifications,0,,0,DUMMY: made-up values
+2017,island,Kanton,total,all,cnr_per_100k,0,39,0,DUMMY: made-up values
+2017,island,Kanton,total,all,notifications,0,,0,DUMMY: made-up values
+2018,island,Kanton,total,all,cnr_per_100k,0,40,0,DUMMY: made-up values
+2018,island,Kanton,total,all,notifications,0,,0,DUMMY: made-up values
+2019,island,Kanton,total,all,cnr_per_100k,0,40,0,DUMMY: made-up values
+2019,island,Kanton,total,all,notifications,0,,0,DUMMY: made-up values
+2020,island,Kanton,total,all,cnr_per_100k,0,41,0,DUMMY: made-up values
+2020,island,Kanton,total,all,notifications,0,,0,DUMMY: made-up values
+2021,island,Kanton,total,all,cnr_per_100k,0,42,0,DUMMY: made-up values
+2021,island,Kanton,total,all,notifications,0,,0,DUMMY: made-up values
+2022,island,Kanton,total,all,cnr_per_100k,0,42,0,DUMMY: made-up values
+2022,island,Kanton,total,all,notifications,0,,0,DUMMY: made-up values
+2023,island,Kanton,total,all,cnr_per_100k,0,43,0,DUMMY: made-up values
+2023,island,Kanton,total,all,notifications,0,,0,DUMMY: made-up values
+2024,island,Kanton,total,all,cnr_per_100k,0,44,0,DUMMY: made-up values
+2024,island,Kanton,total,all,notifications,0,,0,DUMMY: made-up values
+1998,island,Kiritimati,total,all,cnr_per_100k,15,4977,301.4,DUMMY: made-up values
+1998,island,Kiritimati,total,all,notifications,15,,15,DUMMY: made-up values
+1999,island,Kiritimati,total,all,cnr_per_100k,20,5066,394.8,DUMMY: made-up values
+1999,island,Kiritimati,total,all,notifications,20,,20,DUMMY: made-up values
+2000,island,Kiritimati,total,all,cnr_per_100k,13,5158,252,DUMMY: made-up values
+2000,island,Kiritimati,total,all,notifications,13,,13,DUMMY: made-up values
+2001,island,Kiritimati,total,all,cnr_per_100k,9,5251,171.4,DUMMY: made-up values
+2001,island,Kiritimati,total,all,notifications,9,,9,DUMMY: made-up values
+2002,island,Kiritimati,total,all,cnr_per_100k,14,5345,261.9,DUMMY: made-up values
+2002,island,Kiritimati,total,all,notifications,14,,14,DUMMY: made-up values
+2003,island,Kiritimati,total,all,cnr_per_100k,12,5441,220.5,DUMMY: made-up values
+2003,island,Kiritimati,total,all,notifications,12,,12,DUMMY: made-up values
+2004,island,Kiritimati,total,all,cnr_per_100k,17,5539,306.9,DUMMY: made-up values
+2004,island,Kiritimati,total,all,notifications,17,,17,DUMMY: made-up values
+2005,island,Kiritimati,total,all,cnr_per_100k,11,5639,195.1,DUMMY: made-up values
+2005,island,Kiritimati,total,all,notifications,11,,11,DUMMY: made-up values
+2006,island,Kiritimati,total,all,cnr_per_100k,22,5740,383.3,DUMMY: made-up values
+2006,island,Kiritimati,total,all,notifications,22,,22,DUMMY: made-up values
+2007,island,Kiritimati,total,all,cnr_per_100k,12,5844,205.3,DUMMY: made-up values
+2007,island,Kiritimati,total,all,notifications,12,,12,DUMMY: made-up values
+2008,island,Kiritimati,total,all,cnr_per_100k,20,5949,336.2,DUMMY: made-up values
+2008,island,Kiritimati,total,all,notifications,20,,20,DUMMY: made-up values
+2009,island,Kiritimati,total,all,cnr_per_100k,21,6056,346.8,DUMMY: made-up values
+2009,island,Kiritimati,total,all,notifications,21,,21,DUMMY: made-up values
+2010,island,Kiritimati,total,all,cnr_per_100k,7,6165,113.5,DUMMY: made-up values
+2010,island,Kiritimati,total,all,notifications,7,,7,DUMMY: made-up values
+2011,island,Kiritimati,total,all,cnr_per_100k,13,6276,207.1,DUMMY: made-up values
+2011,island,Kiritimati,total,all,notifications,13,,13,DUMMY: made-up values
+2012,island,Kiritimati,total,all,cnr_per_100k,19,6389,297.4,DUMMY: made-up values
+2012,island,Kiritimati,total,all,notifications,19,,19,DUMMY: made-up values
+2013,island,Kiritimati,total,all,cnr_per_100k,19,6504,292.1,DUMMY: made-up values
+2013,island,Kiritimati,total,all,notifications,19,,19,DUMMY: made-up values
+2014,island,Kiritimati,total,all,cnr_per_100k,17,6621,256.8,DUMMY: made-up values
+2014,island,Kiritimati,total,all,notifications,17,,17,DUMMY: made-up values
+2015,island,Kiritimati,total,all,cnr_per_100k,16,6740,237.4,DUMMY: made-up values
+2015,island,Kiritimati,total,all,notifications,16,,16,DUMMY: made-up values
+2016,island,Kiritimati,total,all,cnr_per_100k,17,6861,247.8,DUMMY: made-up values
+2016,island,Kiritimati,total,all,notifications,17,,17,DUMMY: made-up values
+2017,island,Kiritimati,total,all,cnr_per_100k,12,6985,171.8,DUMMY: made-up values
+2017,island,Kiritimati,total,all,notifications,12,,12,DUMMY: made-up values
+2018,island,Kiritimati,total,all,cnr_per_100k,15,7111,210.9,DUMMY: made-up values
+2018,island,Kiritimati,total,all,notifications,15,,15,DUMMY: made-up values
+2019,island,Kiritimati,total,all,cnr_per_100k,21,7239,290.1,DUMMY: made-up values
+2019,island,Kiritimati,total,all,notifications,21,,21,DUMMY: made-up values
+2020,island,Kiritimati,total,all,cnr_per_100k,12,7369,162.8,DUMMY: made-up values
+2020,island,Kiritimati,total,all,notifications,12,,12,DUMMY: made-up values
+2021,island,Kiritimati,total,all,cnr_per_100k,15,7502,199.9,DUMMY: made-up values
+2021,island,Kiritimati,total,all,notifications,15,,15,DUMMY: made-up values
+2022,island,Kiritimati,total,all,cnr_per_100k,17,7637,222.6,DUMMY: made-up values
+2022,island,Kiritimati,total,all,notifications,17,,17,DUMMY: made-up values
+2023,island,Kiritimati,total,all,cnr_per_100k,26,7774,334.4,DUMMY: made-up values
+2023,island,Kiritimati,total,all,notifications,26,,26,DUMMY: made-up values
+2024,island,Kiritimati,total,all,cnr_per_100k,31,7914,391.7,DUMMY: made-up values
+2024,island,Kiritimati,total,all,notifications,31,,31,DUMMY: made-up values
+1998,island,Kuria,total,all,cnr_per_100k,2,804,248.8,DUMMY: made-up values
+1998,island,Kuria,total,all,notifications,2,,2,DUMMY: made-up values
+1999,island,Kuria,total,all,cnr_per_100k,1,818,122.2,DUMMY: made-up values
+1999,island,Kuria,total,all,notifications,1,,1,DUMMY: made-up values
+2000,island,Kuria,total,all,cnr_per_100k,4,833,480.2,DUMMY: made-up values
+2000,island,Kuria,total,all,notifications,4,,4,DUMMY: made-up values
+2001,island,Kuria,total,all,cnr_per_100k,1,848,117.9,DUMMY: made-up values
+2001,island,Kuria,total,all,notifications,1,,1,DUMMY: made-up values
+2002,island,Kuria,total,all,cnr_per_100k,3,863,347.6,DUMMY: made-up values
+2002,island,Kuria,total,all,notifications,3,,3,DUMMY: made-up values
+2003,island,Kuria,total,all,cnr_per_100k,1,879,113.8,DUMMY: made-up values
+2003,island,Kuria,total,all,notifications,1,,1,DUMMY: made-up values
+2004,island,Kuria,total,all,cnr_per_100k,1,895,111.7,DUMMY: made-up values
+2004,island,Kuria,total,all,notifications,1,,1,DUMMY: made-up values
+2005,island,Kuria,total,all,cnr_per_100k,4,911,439.1,DUMMY: made-up values
+2005,island,Kuria,total,all,notifications,4,,4,DUMMY: made-up values
+2006,island,Kuria,total,all,cnr_per_100k,0,927,0,DUMMY: made-up values
+2006,island,Kuria,total,all,notifications,0,,0,DUMMY: made-up values
+2007,island,Kuria,total,all,cnr_per_100k,3,944,317.8,DUMMY: made-up values
+2007,island,Kuria,total,all,notifications,3,,3,DUMMY: made-up values
+2008,island,Kuria,total,all,cnr_per_100k,0,961,0,DUMMY: made-up values
+2008,island,Kuria,total,all,notifications,0,,0,DUMMY: made-up values
+2009,island,Kuria,total,all,cnr_per_100k,6,978,613.5,DUMMY: made-up values
+2009,island,Kuria,total,all,notifications,6,,6,DUMMY: made-up values
+2010,island,Kuria,total,all,cnr_per_100k,0,996,0,DUMMY: made-up values
+2010,island,Kuria,total,all,notifications,0,,0,DUMMY: made-up values
+2011,island,Kuria,total,all,cnr_per_100k,5,1013,493.6,DUMMY: made-up values
+2011,island,Kuria,total,all,notifications,5,,5,DUMMY: made-up values
+2012,island,Kuria,total,all,cnr_per_100k,2,1032,193.8,DUMMY: made-up values
+2012,island,Kuria,total,all,notifications,2,,2,DUMMY: made-up values
+2013,island,Kuria,total,all,cnr_per_100k,0,1050,0,DUMMY: made-up values
+2013,island,Kuria,total,all,notifications,0,,0,DUMMY: made-up values
+2014,island,Kuria,total,all,cnr_per_100k,2,1069,187.1,DUMMY: made-up values
+2014,island,Kuria,total,all,notifications,2,,2,DUMMY: made-up values
+2015,island,Kuria,total,all,cnr_per_100k,0,1088,0,DUMMY: made-up values
+2015,island,Kuria,total,all,notifications,0,,0,DUMMY: made-up values
+2016,island,Kuria,total,all,cnr_per_100k,7,1108,631.8,DUMMY: made-up values
+2016,island,Kuria,total,all,notifications,7,,7,DUMMY: made-up values
+2017,island,Kuria,total,all,cnr_per_100k,2,1128,177.3,DUMMY: made-up values
+2017,island,Kuria,total,all,notifications,2,,2,DUMMY: made-up values
+2018,island,Kuria,total,all,cnr_per_100k,6,1148,522.6,DUMMY: made-up values
+2018,island,Kuria,total,all,notifications,6,,6,DUMMY: made-up values
+2019,island,Kuria,total,all,cnr_per_100k,5,1169,427.7,DUMMY: made-up values
+2019,island,Kuria,total,all,notifications,5,,5,DUMMY: made-up values
+2020,island,Kuria,total,all,cnr_per_100k,1,1190,84,DUMMY: made-up values
+2020,island,Kuria,total,all,notifications,1,,1,DUMMY: made-up values
+2021,island,Kuria,total,all,cnr_per_100k,5,1211,412.9,DUMMY: made-up values
+2021,island,Kuria,total,all,notifications,5,,5,DUMMY: made-up values
+2022,island,Kuria,total,all,cnr_per_100k,6,1233,486.6,DUMMY: made-up values
+2022,island,Kuria,total,all,notifications,6,,6,DUMMY: made-up values
+2023,island,Kuria,total,all,cnr_per_100k,2,1255,159.4,DUMMY: made-up values
+2023,island,Kuria,total,all,notifications,2,,2,DUMMY: made-up values
+2024,island,Kuria,total,all,cnr_per_100k,6,1278,469.5,DUMMY: made-up values
+2024,island,Kuria,total,all,notifications,6,,6,DUMMY: made-up values
+1998,island,Maiana,total,all,cnr_per_100k,4,1584,252.5,DUMMY: made-up values
+1998,island,Maiana,total,all,notifications,4,,4,DUMMY: made-up values
+1999,island,Maiana,total,all,cnr_per_100k,3,1612,186.1,DUMMY: made-up values
+1999,island,Maiana,total,all,notifications,3,,3,DUMMY: made-up values
+2000,island,Maiana,total,all,cnr_per_100k,5,1641,304.7,DUMMY: made-up values
+2000,island,Maiana,total,all,notifications,5,,5,DUMMY: made-up values
+2001,island,Maiana,total,all,cnr_per_100k,3,1671,179.5,DUMMY: made-up values
+2001,island,Maiana,total,all,notifications,3,,3,DUMMY: made-up values
+2002,island,Maiana,total,all,cnr_per_100k,1,1701,58.8,DUMMY: made-up values
+2002,island,Maiana,total,all,notifications,1,,1,DUMMY: made-up values
+2003,island,Maiana,total,all,cnr_per_100k,6,1732,346.4,DUMMY: made-up values
+2003,island,Maiana,total,all,notifications,6,,6,DUMMY: made-up values
+2004,island,Maiana,total,all,cnr_per_100k,1,1763,56.7,DUMMY: made-up values
+2004,island,Maiana,total,all,notifications,1,,1,DUMMY: made-up values
+2005,island,Maiana,total,all,cnr_per_100k,5,1794,278.7,DUMMY: made-up values
+2005,island,Maiana,total,all,notifications,5,,5,DUMMY: made-up values
+2006,island,Maiana,total,all,cnr_per_100k,12,1827,656.8,DUMMY: made-up values
+2006,island,Maiana,total,all,notifications,12,,12,DUMMY: made-up values
+2007,island,Maiana,total,all,cnr_per_100k,5,1860,268.8,DUMMY: made-up values
+2007,island,Maiana,total,all,notifications,5,,5,DUMMY: made-up values
+2008,island,Maiana,total,all,cnr_per_100k,5,1893,264.1,DUMMY: made-up values
+2008,island,Maiana,total,all,notifications,5,,5,DUMMY: made-up values
+2009,island,Maiana,total,all,cnr_per_100k,6,1927,311.4,DUMMY: made-up values
+2009,island,Maiana,total,all,notifications,6,,6,DUMMY: made-up values
+2010,island,Maiana,total,all,cnr_per_100k,6,1962,305.8,DUMMY: made-up values
+2010,island,Maiana,total,all,notifications,6,,6,DUMMY: made-up values
+2011,island,Maiana,total,all,cnr_per_100k,4,1997,200.3,DUMMY: made-up values
+2011,island,Maiana,total,all,notifications,4,,4,DUMMY: made-up values
+2012,island,Maiana,total,all,cnr_per_100k,5,2033,245.9,DUMMY: made-up values
+2012,island,Maiana,total,all,notifications,5,,5,DUMMY: made-up values
+2013,island,Maiana,total,all,cnr_per_100k,11,2070,531.4,DUMMY: made-up values
+2013,island,Maiana,total,all,notifications,11,,11,DUMMY: made-up values
+2014,island,Maiana,total,all,cnr_per_100k,8,2107,379.7,DUMMY: made-up values
+2014,island,Maiana,total,all,notifications,8,,8,DUMMY: made-up values
+2015,island,Maiana,total,all,cnr_per_100k,3,2145,139.9,DUMMY: made-up values
+2015,island,Maiana,total,all,notifications,3,,3,DUMMY: made-up values
+2016,island,Maiana,total,all,cnr_per_100k,8,2183,366.5,DUMMY: made-up values
+2016,island,Maiana,total,all,notifications,8,,8,DUMMY: made-up values
+2017,island,Maiana,total,all,cnr_per_100k,5,2223,224.9,DUMMY: made-up values
+2017,island,Maiana,total,all,notifications,5,,5,DUMMY: made-up values
+2018,island,Maiana,total,all,cnr_per_100k,8,2263,353.5,DUMMY: made-up values
+2018,island,Maiana,total,all,notifications,8,,8,DUMMY: made-up values
+2019,island,Maiana,total,all,cnr_per_100k,10,2304,434,DUMMY: made-up values
+2019,island,Maiana,total,all,notifications,10,,10,DUMMY: made-up values
+2020,island,Maiana,total,all,cnr_per_100k,8,2345,341.2,DUMMY: made-up values
+2020,island,Maiana,total,all,notifications,8,,8,DUMMY: made-up values
+2021,island,Maiana,total,all,cnr_per_100k,8,2387,335.1,DUMMY: made-up values
+2021,island,Maiana,total,all,notifications,8,,8,DUMMY: made-up values
+2022,island,Maiana,total,all,cnr_per_100k,3,2430,123.5,DUMMY: made-up values
+2022,island,Maiana,total,all,notifications,3,,3,DUMMY: made-up values
+2023,island,Maiana,total,all,cnr_per_100k,9,2474,363.8,DUMMY: made-up values
+2023,island,Maiana,total,all,notifications,9,,9,DUMMY: made-up values
+2024,island,Maiana,total,all,cnr_per_100k,9,2518,357.4,DUMMY: made-up values
+2024,island,Maiana,total,all,notifications,9,,9,DUMMY: made-up values
+1998,island,Makin,total,all,cnr_per_100k,5,1293,386.7,DUMMY: made-up values
+1998,island,Makin,total,all,notifications,5,,5,DUMMY: made-up values
+1999,island,Makin,total,all,cnr_per_100k,3,1316,228,DUMMY: made-up values
+1999,island,Makin,total,all,notifications,3,,3,DUMMY: made-up values
+2000,island,Makin,total,all,cnr_per_100k,3,1340,223.9,DUMMY: made-up values
+2000,island,Makin,total,all,notifications,3,,3,DUMMY: made-up values
+2001,island,Makin,total,all,cnr_per_100k,3,1364,219.9,DUMMY: made-up values
+2001,island,Makin,total,all,notifications,3,,3,DUMMY: made-up values
+2002,island,Makin,total,all,cnr_per_100k,6,1388,432.3,DUMMY: made-up values
+2002,island,Makin,total,all,notifications,6,,6,DUMMY: made-up values
+2003,island,Makin,total,all,cnr_per_100k,5,1413,353.9,DUMMY: made-up values
+2003,island,Makin,total,all,notifications,5,,5,DUMMY: made-up values
+2004,island,Makin,total,all,cnr_per_100k,0,1439,0,DUMMY: made-up values
+2004,island,Makin,total,all,notifications,0,,0,DUMMY: made-up values
+2005,island,Makin,total,all,cnr_per_100k,6,1465,409.6,DUMMY: made-up values
+2005,island,Makin,total,all,notifications,6,,6,DUMMY: made-up values
+2006,island,Makin,total,all,cnr_per_100k,6,1491,402.4,DUMMY: made-up values
+2006,island,Makin,total,all,notifications,6,,6,DUMMY: made-up values
+2007,island,Makin,total,all,cnr_per_100k,4,1518,263.5,DUMMY: made-up values
+2007,island,Makin,total,all,notifications,4,,4,DUMMY: made-up values
+2008,island,Makin,total,all,cnr_per_100k,1,1545,64.7,DUMMY: made-up values
+2008,island,Makin,total,all,notifications,1,,1,DUMMY: made-up values
+2009,island,Makin,total,all,cnr_per_100k,1,1573,63.6,DUMMY: made-up values
+2009,island,Makin,total,all,notifications,1,,1,DUMMY: made-up values
+2010,island,Makin,total,all,cnr_per_100k,8,1601,499.7,DUMMY: made-up values
+2010,island,Makin,total,all,notifications,8,,8,DUMMY: made-up values
+2011,island,Makin,total,all,cnr_per_100k,4,1630,245.4,DUMMY: made-up values
+2011,island,Makin,total,all,notifications,4,,4,DUMMY: made-up values
+2012,island,Makin,total,all,cnr_per_100k,7,1659,421.9,DUMMY: made-up values
+2012,island,Makin,total,all,notifications,7,,7,DUMMY: made-up values
+2013,island,Makin,total,all,cnr_per_100k,2,1689,118.4,DUMMY: made-up values
+2013,island,Makin,total,all,notifications,2,,2,DUMMY: made-up values
+2014,island,Makin,total,all,cnr_per_100k,5,1720,290.7,DUMMY: made-up values
+2014,island,Makin,total,all,notifications,5,,5,DUMMY: made-up values
+2015,island,Makin,total,all,cnr_per_100k,3,1751,171.3,DUMMY: made-up values
+2015,island,Makin,total,all,notifications,3,,3,DUMMY: made-up values
+2016,island,Makin,total,all,cnr_per_100k,4,1782,224.5,DUMMY: made-up values
+2016,island,Makin,total,all,notifications,4,,4,DUMMY: made-up values
+2017,island,Makin,total,all,cnr_per_100k,7,1814,385.9,DUMMY: made-up values
+2017,island,Makin,total,all,notifications,7,,7,DUMMY: made-up values
+2018,island,Makin,total,all,cnr_per_100k,4,1847,216.6,DUMMY: made-up values
+2018,island,Makin,total,all,notifications,4,,4,DUMMY: made-up values
+2019,island,Makin,total,all,cnr_per_100k,4,1880,212.8,DUMMY: made-up values
+2019,island,Makin,total,all,notifications,4,,4,DUMMY: made-up values
+2020,island,Makin,total,all,cnr_per_100k,3,1914,156.7,DUMMY: made-up values
+2020,island,Makin,total,all,notifications,3,,3,DUMMY: made-up values
+2021,island,Makin,total,all,cnr_per_100k,4,1948,205.3,DUMMY: made-up values
+2021,island,Makin,total,all,notifications,4,,4,DUMMY: made-up values
+2022,island,Makin,total,all,cnr_per_100k,3,1984,151.2,DUMMY: made-up values
+2022,island,Makin,total,all,notifications,3,,3,DUMMY: made-up values
+2023,island,Makin,total,all,cnr_per_100k,8,2019,396.2,DUMMY: made-up values
+2023,island,Makin,total,all,notifications,8,,8,DUMMY: made-up values
+2024,island,Makin,total,all,cnr_per_100k,7,2056,340.5,DUMMY: made-up values
+2024,island,Makin,total,all,notifications,7,,7,DUMMY: made-up values
+1998,island,Marakei,total,all,cnr_per_100k,5,1849,270.4,DUMMY: made-up values
+1998,island,Marakei,total,all,notifications,5,,5,DUMMY: made-up values
+1999,island,Marakei,total,all,cnr_per_100k,2,1882,106.3,DUMMY: made-up values
+1999,island,Marakei,total,all,notifications,2,,2,DUMMY: made-up values
+2000,island,Marakei,total,all,cnr_per_100k,9,1916,469.7,DUMMY: made-up values
+2000,island,Marakei,total,all,notifications,9,,9,DUMMY: made-up values
+2001,island,Marakei,total,all,cnr_per_100k,6,1951,307.5,DUMMY: made-up values
+2001,island,Marakei,total,all,notifications,6,,6,DUMMY: made-up values
+2002,island,Marakei,total,all,cnr_per_100k,8,1986,402.8,DUMMY: made-up values
+2002,island,Marakei,total,all,notifications,8,,8,DUMMY: made-up values
+2003,island,Marakei,total,all,cnr_per_100k,2,2022,98.9,DUMMY: made-up values
+2003,island,Marakei,total,all,notifications,2,,2,DUMMY: made-up values
+2004,island,Marakei,total,all,cnr_per_100k,2,2058,97.2,DUMMY: made-up values
+2004,island,Marakei,total,all,notifications,2,,2,DUMMY: made-up values
+2005,island,Marakei,total,all,cnr_per_100k,2,2095,95.5,DUMMY: made-up values
+2005,island,Marakei,total,all,notifications,2,,2,DUMMY: made-up values
+2006,island,Marakei,total,all,cnr_per_100k,9,2133,421.9,DUMMY: made-up values
+2006,island,Marakei,total,all,notifications,9,,9,DUMMY: made-up values
+2007,island,Marakei,total,all,cnr_per_100k,8,2171,368.5,DUMMY: made-up values
+2007,island,Marakei,total,all,notifications,8,,8,DUMMY: made-up values
+2008,island,Marakei,total,all,cnr_per_100k,1,2210,45.2,DUMMY: made-up values
+2008,island,Marakei,total,all,notifications,1,,1,DUMMY: made-up values
+2009,island,Marakei,total,all,cnr_per_100k,5,2250,222.2,DUMMY: made-up values
+2009,island,Marakei,total,all,notifications,5,,5,DUMMY: made-up values
+2010,island,Marakei,total,all,cnr_per_100k,7,2291,305.5,DUMMY: made-up values
+2010,island,Marakei,total,all,notifications,7,,7,DUMMY: made-up values
+2011,island,Marakei,total,all,cnr_per_100k,12,2332,514.6,DUMMY: made-up values
+2011,island,Marakei,total,all,notifications,12,,12,DUMMY: made-up values
+2012,island,Marakei,total,all,cnr_per_100k,4,2374,168.5,DUMMY: made-up values
+2012,island,Marakei,total,all,notifications,4,,4,DUMMY: made-up values
+2013,island,Marakei,total,all,cnr_per_100k,7,2417,289.6,DUMMY: made-up values
+2013,island,Marakei,total,all,notifications,7,,7,DUMMY: made-up values
+2014,island,Marakei,total,all,cnr_per_100k,4,2460,162.6,DUMMY: made-up values
+2014,island,Marakei,total,all,notifications,4,,4,DUMMY: made-up values
+2015,island,Marakei,total,all,cnr_per_100k,6,2504,239.6,DUMMY: made-up values
+2015,island,Marakei,total,all,notifications,6,,6,DUMMY: made-up values
+2016,island,Marakei,total,all,cnr_per_100k,7,2549,274.6,DUMMY: made-up values
+2016,island,Marakei,total,all,notifications,7,,7,DUMMY: made-up values
+2017,island,Marakei,total,all,cnr_per_100k,7,2595,269.7,DUMMY: made-up values
+2017,island,Marakei,total,all,notifications,7,,7,DUMMY: made-up values
+2018,island,Marakei,total,all,cnr_per_100k,4,2642,151.4,DUMMY: made-up values
+2018,island,Marakei,total,all,notifications,4,,4,DUMMY: made-up values
+2019,island,Marakei,total,all,cnr_per_100k,10,2690,371.7,DUMMY: made-up values
+2019,island,Marakei,total,all,notifications,10,,10,DUMMY: made-up values
+2020,island,Marakei,total,all,cnr_per_100k,5,2738,182.6,DUMMY: made-up values
+2020,island,Marakei,total,all,notifications,5,,5,DUMMY: made-up values
+2021,island,Marakei,total,all,cnr_per_100k,9,2787,322.9,DUMMY: made-up values
+2021,island,Marakei,total,all,notifications,9,,9,DUMMY: made-up values
+2022,island,Marakei,total,all,cnr_per_100k,4,2837,141,DUMMY: made-up values
+2022,island,Marakei,total,all,notifications,4,,4,DUMMY: made-up values
+2023,island,Marakei,total,all,cnr_per_100k,6,2889,207.7,DUMMY: made-up values
+2023,island,Marakei,total,all,notifications,6,,6,DUMMY: made-up values
+2024,island,Marakei,total,all,cnr_per_100k,8,2941,272,DUMMY: made-up values
+2024,island,Marakei,total,all,notifications,8,,8,DUMMY: made-up values
+1998,island,Nikunau,total,all,cnr_per_100k,3,1388,216.1,DUMMY: made-up values
+1998,island,Nikunau,total,all,notifications,3,,3,DUMMY: made-up values
+1999,island,Nikunau,total,all,cnr_per_100k,5,1413,353.9,DUMMY: made-up values
+1999,island,Nikunau,total,all,notifications,5,,5,DUMMY: made-up values
+2000,island,Nikunau,total,all,cnr_per_100k,1,1438,69.5,DUMMY: made-up values
+2000,island,Nikunau,total,all,notifications,1,,1,DUMMY: made-up values
+2001,island,Nikunau,total,all,cnr_per_100k,2,1464,136.6,DUMMY: made-up values
+2001,island,Nikunau,total,all,notifications,2,,2,DUMMY: made-up values
+2002,island,Nikunau,total,all,cnr_per_100k,4,1491,268.3,DUMMY: made-up values
+2002,island,Nikunau,total,all,notifications,4,,4,DUMMY: made-up values
+2003,island,Nikunau,total,all,cnr_per_100k,5,1517,329.6,DUMMY: made-up values
+2003,island,Nikunau,total,all,notifications,5,,5,DUMMY: made-up values
+2004,island,Nikunau,total,all,cnr_per_100k,4,1545,258.9,DUMMY: made-up values
+2004,island,Nikunau,total,all,notifications,4,,4,DUMMY: made-up values
+2005,island,Nikunau,total,all,cnr_per_100k,3,1573,190.7,DUMMY: made-up values
+2005,island,Nikunau,total,all,notifications,3,,3,DUMMY: made-up values
+2006,island,Nikunau,total,all,cnr_per_100k,5,1601,312.3,DUMMY: made-up values
+2006,island,Nikunau,total,all,notifications,5,,5,DUMMY: made-up values
+2007,island,Nikunau,total,all,cnr_per_100k,5,1630,306.7,DUMMY: made-up values
+2007,island,Nikunau,total,all,notifications,5,,5,DUMMY: made-up values
+2008,island,Nikunau,total,all,cnr_per_100k,7,1659,421.9,DUMMY: made-up values
+2008,island,Nikunau,total,all,notifications,7,,7,DUMMY: made-up values
+2009,island,Nikunau,total,all,cnr_per_100k,4,1689,236.8,DUMMY: made-up values
+2009,island,Nikunau,total,all,notifications,4,,4,DUMMY: made-up values
+2010,island,Nikunau,total,all,cnr_per_100k,5,1719,290.9,DUMMY: made-up values
+2010,island,Nikunau,total,all,notifications,5,,5,DUMMY: made-up values
+2011,island,Nikunau,total,all,cnr_per_100k,6,1750,342.9,DUMMY: made-up values
+2011,island,Nikunau,total,all,notifications,6,,6,DUMMY: made-up values
+2012,island,Nikunau,total,all,cnr_per_100k,2,1782,112.2,DUMMY: made-up values
+2012,island,Nikunau,total,all,notifications,2,,2,DUMMY: made-up values
+2013,island,Nikunau,total,all,cnr_per_100k,4,1814,220.5,DUMMY: made-up values
+2013,island,Nikunau,total,all,notifications,4,,4,DUMMY: made-up values
+2014,island,Nikunau,total,all,cnr_per_100k,4,1846,216.7,DUMMY: made-up values
+2014,island,Nikunau,total,all,notifications,4,,4,DUMMY: made-up values
+2015,island,Nikunau,total,all,cnr_per_100k,4,1880,212.8,DUMMY: made-up values
+2015,island,Nikunau,total,all,notifications,4,,4,DUMMY: made-up values
+2016,island,Nikunau,total,all,cnr_per_100k,6,1913,313.6,DUMMY: made-up values
+2016,island,Nikunau,total,all,notifications,6,,6,DUMMY: made-up values
+2017,island,Nikunau,total,all,cnr_per_100k,1,1948,51.3,DUMMY: made-up values
+2017,island,Nikunau,total,all,notifications,1,,1,DUMMY: made-up values
+2018,island,Nikunau,total,all,cnr_per_100k,4,1983,201.7,DUMMY: made-up values
+2018,island,Nikunau,total,all,notifications,4,,4,DUMMY: made-up values
+2019,island,Nikunau,total,all,cnr_per_100k,2,2019,99.1,DUMMY: made-up values
+2019,island,Nikunau,total,all,notifications,2,,2,DUMMY: made-up values
+2020,island,Nikunau,total,all,cnr_per_100k,2,2055,97.3,DUMMY: made-up values
+2020,island,Nikunau,total,all,notifications,2,,2,DUMMY: made-up values
+2021,island,Nikunau,total,all,cnr_per_100k,2,2092,95.6,DUMMY: made-up values
+2021,island,Nikunau,total,all,notifications,2,,2,DUMMY: made-up values
+2022,island,Nikunau,total,all,cnr_per_100k,2,2130,93.9,DUMMY: made-up values
+2022,island,Nikunau,total,all,notifications,2,,2,DUMMY: made-up values
+2023,island,Nikunau,total,all,cnr_per_100k,11,2168,507.4,DUMMY: made-up values
+2023,island,Nikunau,total,all,notifications,11,,11,DUMMY: made-up values
+2024,island,Nikunau,total,all,cnr_per_100k,6,2207,271.9,DUMMY: made-up values
+2024,island,Nikunau,total,all,notifications,6,,6,DUMMY: made-up values
+1998,island,Nonouti,total,all,cnr_per_100k,5,1857,269.3,DUMMY: made-up values
+1998,island,Nonouti,total,all,notifications,5,,5,DUMMY: made-up values
+1999,island,Nonouti,total,all,cnr_per_100k,2,1890,105.8,DUMMY: made-up values
+1999,island,Nonouti,total,all,notifications,2,,2,DUMMY: made-up values
+2000,island,Nonouti,total,all,cnr_per_100k,2,1924,104,DUMMY: made-up values
+2000,island,Nonouti,total,all,notifications,2,,2,DUMMY: made-up values
+2001,island,Nonouti,total,all,cnr_per_100k,9,1959,459.4,DUMMY: made-up values
+2001,island,Nonouti,total,all,notifications,9,,9,DUMMY: made-up values
+2002,island,Nonouti,total,all,cnr_per_100k,7,1994,351.1,DUMMY: made-up values
+2002,island,Nonouti,total,all,notifications,7,,7,DUMMY: made-up values
+2003,island,Nonouti,total,all,cnr_per_100k,4,2030,197,DUMMY: made-up values
+2003,island,Nonouti,total,all,notifications,4,,4,DUMMY: made-up values
+2004,island,Nonouti,total,all,cnr_per_100k,8,2066,387.2,DUMMY: made-up values
+2004,island,Nonouti,total,all,notifications,8,,8,DUMMY: made-up values
+2005,island,Nonouti,total,all,cnr_per_100k,4,2104,190.1,DUMMY: made-up values
+2005,island,Nonouti,total,all,notifications,4,,4,DUMMY: made-up values
+2006,island,Nonouti,total,all,cnr_per_100k,10,2141,467.1,DUMMY: made-up values
+2006,island,Nonouti,total,all,notifications,10,,10,DUMMY: made-up values
+2007,island,Nonouti,total,all,cnr_per_100k,8,2180,367,DUMMY: made-up values
+2007,island,Nonouti,total,all,notifications,8,,8,DUMMY: made-up values
+2008,island,Nonouti,total,all,cnr_per_100k,2,2219,90.1,DUMMY: made-up values
+2008,island,Nonouti,total,all,notifications,2,,2,DUMMY: made-up values
+2009,island,Nonouti,total,all,cnr_per_100k,4,2259,177.1,DUMMY: made-up values
+2009,island,Nonouti,total,all,notifications,4,,4,DUMMY: made-up values
+2010,island,Nonouti,total,all,cnr_per_100k,1,2300,43.5,DUMMY: made-up values
+2010,island,Nonouti,total,all,notifications,1,,1,DUMMY: made-up values
+2011,island,Nonouti,total,all,cnr_per_100k,2,2341,85.4,DUMMY: made-up values
+2011,island,Nonouti,total,all,notifications,2,,2,DUMMY: made-up values
+2012,island,Nonouti,total,all,cnr_per_100k,7,2383,293.7,DUMMY: made-up values
+2012,island,Nonouti,total,all,notifications,7,,7,DUMMY: made-up values
+2013,island,Nonouti,total,all,cnr_per_100k,6,2426,247.3,DUMMY: made-up values
+2013,island,Nonouti,total,all,notifications,6,,6,DUMMY: made-up values
+2014,island,Nonouti,total,all,cnr_per_100k,4,2470,161.9,DUMMY: made-up values
+2014,island,Nonouti,total,all,notifications,4,,4,DUMMY: made-up values
+2015,island,Nonouti,total,all,cnr_per_100k,6,2514,238.7,DUMMY: made-up values
+2015,island,Nonouti,total,all,notifications,6,,6,DUMMY: made-up values
+2016,island,Nonouti,total,all,cnr_per_100k,13,2560,507.8,DUMMY: made-up values
+2016,island,Nonouti,total,all,notifications,13,,13,DUMMY: made-up values
+2017,island,Nonouti,total,all,cnr_per_100k,6,2606,230.2,DUMMY: made-up values
+2017,island,Nonouti,total,all,notifications,6,,6,DUMMY: made-up values
+2018,island,Nonouti,total,all,cnr_per_100k,5,2653,188.5,DUMMY: made-up values
+2018,island,Nonouti,total,all,notifications,5,,5,DUMMY: made-up values
+2019,island,Nonouti,total,all,cnr_per_100k,6,2700,222.2,DUMMY: made-up values
+2019,island,Nonouti,total,all,notifications,6,,6,DUMMY: made-up values
+2020,island,Nonouti,total,all,cnr_per_100k,5,2749,181.9,DUMMY: made-up values
+2020,island,Nonouti,total,all,notifications,5,,5,DUMMY: made-up values
+2021,island,Nonouti,total,all,cnr_per_100k,5,2798,178.7,DUMMY: made-up values
+2021,island,Nonouti,total,all,notifications,5,,5,DUMMY: made-up values
+2022,island,Nonouti,total,all,cnr_per_100k,4,2849,140.4,DUMMY: made-up values
+2022,island,Nonouti,total,all,notifications,4,,4,DUMMY: made-up values
+2023,island,Nonouti,total,all,cnr_per_100k,8,2900,275.9,DUMMY: made-up values
+2023,island,Nonouti,total,all,notifications,8,,8,DUMMY: made-up values
+2024,island,Nonouti,total,all,cnr_per_100k,12,2952,406.5,DUMMY: made-up values
+2024,island,Nonouti,total,all,notifications,12,,12,DUMMY: made-up values
+1998,island,North Tabiteuea,total,all,cnr_per_100k,5,2824,177.1,DUMMY: made-up values
+1998,island,North Tabiteuea,total,all,notifications,5,,5,DUMMY: made-up values
+1999,island,North Tabiteuea,total,all,cnr_per_100k,2,2875,69.6,DUMMY: made-up values
+1999,island,North Tabiteuea,total,all,notifications,2,,2,DUMMY: made-up values
+2000,island,North Tabiteuea,total,all,cnr_per_100k,2,2926,68.4,DUMMY: made-up values
+2000,island,North Tabiteuea,total,all,notifications,2,,2,DUMMY: made-up values
+2001,island,North Tabiteuea,total,all,cnr_per_100k,8,2979,268.5,DUMMY: made-up values
+2001,island,North Tabiteuea,total,all,notifications,8,,8,DUMMY: made-up values
+2002,island,North Tabiteuea,total,all,cnr_per_100k,4,3033,131.9,DUMMY: made-up values
+2002,island,North Tabiteuea,total,all,notifications,4,,4,DUMMY: made-up values
+2003,island,North Tabiteuea,total,all,cnr_per_100k,12,3087,388.7,DUMMY: made-up values
+2003,island,North Tabiteuea,total,all,notifications,12,,12,DUMMY: made-up values
+2004,island,North Tabiteuea,total,all,cnr_per_100k,5,3143,159.1,DUMMY: made-up values
+2004,island,North Tabiteuea,total,all,notifications,5,,5,DUMMY: made-up values
+2005,island,North Tabiteuea,total,all,cnr_per_100k,9,3199,281.3,DUMMY: made-up values
+2005,island,North Tabiteuea,total,all,notifications,9,,9,DUMMY: made-up values
+2006,island,North Tabiteuea,total,all,cnr_per_100k,6,3257,184.2,DUMMY: made-up values
+2006,island,North Tabiteuea,total,all,notifications,6,,6,DUMMY: made-up values
+2007,island,North Tabiteuea,total,all,cnr_per_100k,8,3316,241.3,DUMMY: made-up values
+2007,island,North Tabiteuea,total,all,notifications,8,,8,DUMMY: made-up values
+2008,island,North Tabiteuea,total,all,cnr_per_100k,7,3375,207.4,DUMMY: made-up values
+2008,island,North Tabiteuea,total,all,notifications,7,,7,DUMMY: made-up values
+2009,island,North Tabiteuea,total,all,cnr_per_100k,8,3436,232.8,DUMMY: made-up values
+2009,island,North Tabiteuea,total,all,notifications,8,,8,DUMMY: made-up values
+2010,island,North Tabiteuea,total,all,cnr_per_100k,13,3498,371.6,DUMMY: made-up values
+2010,island,North Tabiteuea,total,all,notifications,13,,13,DUMMY: made-up values
+2011,island,North Tabiteuea,total,all,cnr_per_100k,7,3561,196.6,DUMMY: made-up values
+2011,island,North Tabiteuea,total,all,notifications,7,,7,DUMMY: made-up values
+2012,island,North Tabiteuea,total,all,cnr_per_100k,6,3625,165.5,DUMMY: made-up values
+2012,island,North Tabiteuea,total,all,notifications,6,,6,DUMMY: made-up values
+2013,island,North Tabiteuea,total,all,cnr_per_100k,14,3690,379.4,DUMMY: made-up values
+2013,island,North Tabiteuea,total,all,notifications,14,,14,DUMMY: made-up values
+2014,island,North Tabiteuea,total,all,cnr_per_100k,11,3757,292.8,DUMMY: made-up values
+2014,island,North Tabiteuea,total,all,notifications,11,,11,DUMMY: made-up values
+2015,island,North Tabiteuea,total,all,cnr_per_100k,15,3824,392.3,DUMMY: made-up values
+2015,island,North Tabiteuea,total,all,notifications,15,,15,DUMMY: made-up values
+2016,island,North Tabiteuea,total,all,cnr_per_100k,15,3893,385.3,DUMMY: made-up values
+2016,island,North Tabiteuea,total,all,notifications,15,,15,DUMMY: made-up values
+2017,island,North Tabiteuea,total,all,cnr_per_100k,15,3963,378.5,DUMMY: made-up values
+2017,island,North Tabiteuea,total,all,notifications,15,,15,DUMMY: made-up values
+2018,island,North Tabiteuea,total,all,cnr_per_100k,6,4034,148.7,DUMMY: made-up values
+2018,island,North Tabiteuea,total,all,notifications,6,,6,DUMMY: made-up values
+2019,island,North Tabiteuea,total,all,cnr_per_100k,3,4107,73,DUMMY: made-up values
+2019,island,North Tabiteuea,total,all,notifications,3,,3,DUMMY: made-up values
+2020,island,North Tabiteuea,total,all,cnr_per_100k,6,4181,143.5,DUMMY: made-up values
+2020,island,North Tabiteuea,total,all,notifications,6,,6,DUMMY: made-up values
+2021,island,North Tabiteuea,total,all,cnr_per_100k,9,4256,211.5,DUMMY: made-up values
+2021,island,North Tabiteuea,total,all,notifications,9,,9,DUMMY: made-up values
+2022,island,North Tabiteuea,total,all,cnr_per_100k,15,4333,346.2,DUMMY: made-up values
+2022,island,North Tabiteuea,total,all,notifications,15,,15,DUMMY: made-up values
+2023,island,North Tabiteuea,total,all,cnr_per_100k,17,4411,385.4,DUMMY: made-up values
+2023,island,North Tabiteuea,total,all,notifications,17,,17,DUMMY: made-up values
+2024,island,North Tabiteuea,total,all,cnr_per_100k,14,4490,311.8,DUMMY: made-up values
+2024,island,North Tabiteuea,total,all,notifications,14,,14,DUMMY: made-up values
+1998,island,North Tarawa,total,all,cnr_per_100k,13,4740,274.3,DUMMY: made-up values
+1998,island,North Tarawa,total,all,notifications,13,,13,DUMMY: made-up values
+1999,island,North Tarawa,total,all,cnr_per_100k,14,4825,290.2,DUMMY: made-up values
+1999,island,North Tarawa,total,all,notifications,14,,14,DUMMY: made-up values
+2000,island,North Tarawa,total,all,cnr_per_100k,13,4912,264.7,DUMMY: made-up values
+2000,island,North Tarawa,total,all,notifications,13,,13,DUMMY: made-up values
+2001,island,North Tarawa,total,all,cnr_per_100k,14,5000,280,DUMMY: made-up values
+2001,island,North Tarawa,total,all,notifications,14,,14,DUMMY: made-up values
+2002,island,North Tarawa,total,all,cnr_per_100k,13,5090,255.4,DUMMY: made-up values
+2002,island,North Tarawa,total,all,notifications,13,,13,DUMMY: made-up values
+2003,island,North Tarawa,total,all,cnr_per_100k,17,5182,328.1,DUMMY: made-up values
+2003,island,North Tarawa,total,all,notifications,17,,17,DUMMY: made-up values
+2004,island,North Tarawa,total,all,cnr_per_100k,11,5275,208.5,DUMMY: made-up values
+2004,island,North Tarawa,total,all,notifications,11,,11,DUMMY: made-up values
+2005,island,North Tarawa,total,all,cnr_per_100k,18,5370,335.2,DUMMY: made-up values
+2005,island,North Tarawa,total,all,notifications,18,,18,DUMMY: made-up values
+2006,island,North Tarawa,total,all,cnr_per_100k,13,5467,237.8,DUMMY: made-up values
+2006,island,North Tarawa,total,all,notifications,13,,13,DUMMY: made-up values
+2007,island,North Tarawa,total,all,cnr_per_100k,19,5565,341.4,DUMMY: made-up values
+2007,island,North Tarawa,total,all,notifications,19,,19,DUMMY: made-up values
+2008,island,North Tarawa,total,all,cnr_per_100k,13,5666,229.4,DUMMY: made-up values
+2008,island,North Tarawa,total,all,notifications,13,,13,DUMMY: made-up values
+2009,island,North Tarawa,total,all,cnr_per_100k,14,5768,242.7,DUMMY: made-up values
+2009,island,North Tarawa,total,all,notifications,14,,14,DUMMY: made-up values
+2010,island,North Tarawa,total,all,cnr_per_100k,11,5871,187.4,DUMMY: made-up values
+2010,island,North Tarawa,total,all,notifications,11,,11,DUMMY: made-up values
+2011,island,North Tarawa,total,all,cnr_per_100k,19,5977,317.9,DUMMY: made-up values
+2011,island,North Tarawa,total,all,notifications,19,,19,DUMMY: made-up values
+2012,island,North Tarawa,total,all,cnr_per_100k,11,6085,180.8,DUMMY: made-up values
+2012,island,North Tarawa,total,all,notifications,11,,11,DUMMY: made-up values
+2013,island,North Tarawa,total,all,cnr_per_100k,19,6194,306.7,DUMMY: made-up values
+2013,island,North Tarawa,total,all,notifications,19,,19,DUMMY: made-up values
+2014,island,North Tarawa,total,all,cnr_per_100k,19,6306,301.3,DUMMY: made-up values
+2014,island,North Tarawa,total,all,notifications,19,,19,DUMMY: made-up values
+2015,island,North Tarawa,total,all,cnr_per_100k,20,6419,311.6,DUMMY: made-up values
+2015,island,North Tarawa,total,all,notifications,20,,20,DUMMY: made-up values
+2016,island,North Tarawa,total,all,cnr_per_100k,16,6535,244.8,DUMMY: made-up values
+2016,island,North Tarawa,total,all,notifications,16,,16,DUMMY: made-up values
+2017,island,North Tarawa,total,all,cnr_per_100k,14,6652,210.5,DUMMY: made-up values
+2017,island,North Tarawa,total,all,notifications,14,,14,DUMMY: made-up values
+2018,island,North Tarawa,total,all,cnr_per_100k,17,6772,251,DUMMY: made-up values
+2018,island,North Tarawa,total,all,notifications,17,,17,DUMMY: made-up values
+2019,island,North Tarawa,total,all,cnr_per_100k,27,6894,391.6,DUMMY: made-up values
+2019,island,North Tarawa,total,all,notifications,27,,27,DUMMY: made-up values
+2020,island,North Tarawa,total,all,cnr_per_100k,27,7018,384.7,DUMMY: made-up values
+2020,island,North Tarawa,total,all,notifications,27,,27,DUMMY: made-up values
+2021,island,North Tarawa,total,all,cnr_per_100k,27,7144,377.9,DUMMY: made-up values
+2021,island,North Tarawa,total,all,notifications,27,,27,DUMMY: made-up values
+2022,island,North Tarawa,total,all,cnr_per_100k,16,7273,220,DUMMY: made-up values
+2022,island,North Tarawa,total,all,notifications,16,,16,DUMMY: made-up values
+2023,island,North Tarawa,total,all,cnr_per_100k,31,7404,418.7,DUMMY: made-up values
+2023,island,North Tarawa,total,all,notifications,31,,31,DUMMY: made-up values
+2024,island,North Tarawa,total,all,cnr_per_100k,32,7537,424.6,DUMMY: made-up values
+2024,island,North Tarawa,total,all,notifications,32,,32,DUMMY: made-up values
+1998,island,Onotoa,total,all,cnr_per_100k,3,957,313.5,DUMMY: made-up values
+1998,island,Onotoa,total,all,notifications,3,,3,DUMMY: made-up values
+1999,island,Onotoa,total,all,cnr_per_100k,2,974,205.3,DUMMY: made-up values
+1999,island,Onotoa,total,all,notifications,2,,2,DUMMY: made-up values
+2000,island,Onotoa,total,all,cnr_per_100k,4,992,403.2,DUMMY: made-up values
+2000,island,Onotoa,total,all,notifications,4,,4,DUMMY: made-up values
+2001,island,Onotoa,total,all,cnr_per_100k,3,1010,297,DUMMY: made-up values
+2001,island,Onotoa,total,all,notifications,3,,3,DUMMY: made-up values
+2002,island,Onotoa,total,all,cnr_per_100k,2,1028,194.6,DUMMY: made-up values
+2002,island,Onotoa,total,all,notifications,2,,2,DUMMY: made-up values
+2003,island,Onotoa,total,all,cnr_per_100k,4,1046,382.4,DUMMY: made-up values
+2003,island,Onotoa,total,all,notifications,4,,4,DUMMY: made-up values
+2004,island,Onotoa,total,all,cnr_per_100k,2,1065,187.8,DUMMY: made-up values
+2004,island,Onotoa,total,all,notifications,2,,2,DUMMY: made-up values
+2005,island,Onotoa,total,all,cnr_per_100k,4,1084,369,DUMMY: made-up values
+2005,island,Onotoa,total,all,notifications,4,,4,DUMMY: made-up values
+2006,island,Onotoa,total,all,cnr_per_100k,5,1104,452.9,DUMMY: made-up values
+2006,island,Onotoa,total,all,notifications,5,,5,DUMMY: made-up values
+2007,island,Onotoa,total,all,cnr_per_100k,7,1124,622.8,DUMMY: made-up values
+2007,island,Onotoa,total,all,notifications,7,,7,DUMMY: made-up values
+2008,island,Onotoa,total,all,cnr_per_100k,1,1144,87.4,DUMMY: made-up values
+2008,island,Onotoa,total,all,notifications,1,,1,DUMMY: made-up values
+2009,island,Onotoa,total,all,cnr_per_100k,2,1165,171.7,DUMMY: made-up values
+2009,island,Onotoa,total,all,notifications,2,,2,DUMMY: made-up values
+2010,island,Onotoa,total,all,cnr_per_100k,6,1185,506.3,DUMMY: made-up values
+2010,island,Onotoa,total,all,notifications,6,,6,DUMMY: made-up values
+2011,island,Onotoa,total,all,cnr_per_100k,5,1207,414.3,DUMMY: made-up values
+2011,island,Onotoa,total,all,notifications,5,,5,DUMMY: made-up values
+2012,island,Onotoa,total,all,cnr_per_100k,2,1229,162.7,DUMMY: made-up values
+2012,island,Onotoa,total,all,notifications,2,,2,DUMMY: made-up values
+2013,island,Onotoa,total,all,cnr_per_100k,4,1251,319.7,DUMMY: made-up values
+2013,island,Onotoa,total,all,notifications,4,,4,DUMMY: made-up values
+2014,island,Onotoa,total,all,cnr_per_100k,3,1273,235.7,DUMMY: made-up values
+2014,island,Onotoa,total,all,notifications,3,,3,DUMMY: made-up values
+2015,island,Onotoa,total,all,cnr_per_100k,3,1296,231.5,DUMMY: made-up values
+2015,island,Onotoa,total,all,notifications,3,,3,DUMMY: made-up values
+2016,island,Onotoa,total,all,cnr_per_100k,1,1319,75.8,DUMMY: made-up values
+2016,island,Onotoa,total,all,notifications,1,,1,DUMMY: made-up values
+2017,island,Onotoa,total,all,cnr_per_100k,4,1343,297.8,DUMMY: made-up values
+2017,island,Onotoa,total,all,notifications,4,,4,DUMMY: made-up values
+2018,island,Onotoa,total,all,cnr_per_100k,5,1367,365.8,DUMMY: made-up values
+2018,island,Onotoa,total,all,notifications,5,,5,DUMMY: made-up values
+2019,island,Onotoa,total,all,cnr_per_100k,1,1392,71.8,DUMMY: made-up values
+2019,island,Onotoa,total,all,notifications,1,,1,DUMMY: made-up values
+2020,island,Onotoa,total,all,cnr_per_100k,2,1417,141.1,DUMMY: made-up values
+2020,island,Onotoa,total,all,notifications,2,,2,DUMMY: made-up values
+2021,island,Onotoa,total,all,cnr_per_100k,6,1443,415.8,DUMMY: made-up values
+2021,island,Onotoa,total,all,notifications,6,,6,DUMMY: made-up values
+2022,island,Onotoa,total,all,cnr_per_100k,4,1468,272.5,DUMMY: made-up values
+2022,island,Onotoa,total,all,notifications,4,,4,DUMMY: made-up values
+2023,island,Onotoa,total,all,cnr_per_100k,5,1495,334.4,DUMMY: made-up values
+2023,island,Onotoa,total,all,notifications,5,,5,DUMMY: made-up values
+2024,island,Onotoa,total,all,cnr_per_100k,6,1522,394.2,DUMMY: made-up values
+2024,island,Onotoa,total,all,notifications,6,,6,DUMMY: made-up values
+1998,island,South Tabiteuea,total,all,cnr_per_100k,2,916,218.3,DUMMY: made-up values
+1998,island,South Tabiteuea,total,all,notifications,2,,2,DUMMY: made-up values
+1999,island,South Tabiteuea,total,all,cnr_per_100k,1,932,107.3,DUMMY: made-up values
+1999,island,South Tabiteuea,total,all,notifications,1,,1,DUMMY: made-up values
+2000,island,South Tabiteuea,total,all,cnr_per_100k,1,949,105.4,DUMMY: made-up values
+2000,island,South Tabiteuea,total,all,notifications,1,,1,DUMMY: made-up values
+2001,island,South Tabiteuea,total,all,cnr_per_100k,1,966,103.5,DUMMY: made-up values
+2001,island,South Tabiteuea,total,all,notifications,1,,1,DUMMY: made-up values
+2002,island,South Tabiteuea,total,all,cnr_per_100k,2,984,203.3,DUMMY: made-up values
+2002,island,South Tabiteuea,total,all,notifications,2,,2,DUMMY: made-up values
+2003,island,South Tabiteuea,total,all,cnr_per_100k,1,1001,99.9,DUMMY: made-up values
+2003,island,South Tabiteuea,total,all,notifications,1,,1,DUMMY: made-up values
+2004,island,South Tabiteuea,total,all,cnr_per_100k,3,1019,294.4,DUMMY: made-up values
+2004,island,South Tabiteuea,total,all,notifications,3,,3,DUMMY: made-up values
+2005,island,South Tabiteuea,total,all,cnr_per_100k,5,1038,481.7,DUMMY: made-up values
+2005,island,South Tabiteuea,total,all,notifications,5,,5,DUMMY: made-up values
+2006,island,South Tabiteuea,total,all,cnr_per_100k,4,1056,378.8,DUMMY: made-up values
+2006,island,South Tabiteuea,total,all,notifications,4,,4,DUMMY: made-up values
+2007,island,South Tabiteuea,total,all,cnr_per_100k,4,1075,372.1,DUMMY: made-up values
+2007,island,South Tabiteuea,total,all,notifications,4,,4,DUMMY: made-up values
+2008,island,South Tabiteuea,total,all,cnr_per_100k,2,1095,182.6,DUMMY: made-up values
+2008,island,South Tabiteuea,total,all,notifications,2,,2,DUMMY: made-up values
+2009,island,South Tabiteuea,total,all,cnr_per_100k,3,1114,269.3,DUMMY: made-up values
+2009,island,South Tabiteuea,total,all,notifications,3,,3,DUMMY: made-up values
+2010,island,South Tabiteuea,total,all,cnr_per_100k,3,1134,264.6,DUMMY: made-up values
+2010,island,South Tabiteuea,total,all,notifications,3,,3,DUMMY: made-up values
+2011,island,South Tabiteuea,total,all,cnr_per_100k,2,1155,173.2,DUMMY: made-up values
+2011,island,South Tabiteuea,total,all,notifications,2,,2,DUMMY: made-up values
+2012,island,South Tabiteuea,total,all,cnr_per_100k,1,1176,85,DUMMY: made-up values
+2012,island,South Tabiteuea,total,all,notifications,1,,1,DUMMY: made-up values
+2013,island,South Tabiteuea,total,all,cnr_per_100k,4,1197,334.2,DUMMY: made-up values
+2013,island,South Tabiteuea,total,all,notifications,4,,4,DUMMY: made-up values
+2014,island,South Tabiteuea,total,all,cnr_per_100k,1,1218,82.1,DUMMY: made-up values
+2014,island,South Tabiteuea,total,all,notifications,1,,1,DUMMY: made-up values
+2015,island,South Tabiteuea,total,all,cnr_per_100k,2,1240,161.3,DUMMY: made-up values
+2015,island,South Tabiteuea,total,all,notifications,2,,2,DUMMY: made-up values
+2016,island,South Tabiteuea,total,all,cnr_per_100k,1,1263,79.2,DUMMY: made-up values
+2016,island,South Tabiteuea,total,all,notifications,1,,1,DUMMY: made-up values
+2017,island,South Tabiteuea,total,all,cnr_per_100k,4,1285,311.3,DUMMY: made-up values
+2017,island,South Tabiteuea,total,all,notifications,4,,4,DUMMY: made-up values
+2018,island,South Tabiteuea,total,all,cnr_per_100k,2,1308,152.9,DUMMY: made-up values
+2018,island,South Tabiteuea,total,all,notifications,2,,2,DUMMY: made-up values
+2019,island,South Tabiteuea,total,all,cnr_per_100k,3,1332,225.2,DUMMY: made-up values
+2019,island,South Tabiteuea,total,all,notifications,3,,3,DUMMY: made-up values
+2020,island,South Tabiteuea,total,all,cnr_per_100k,2,1356,147.5,DUMMY: made-up values
+2020,island,South Tabiteuea,total,all,notifications,2,,2,DUMMY: made-up values
+2021,island,South Tabiteuea,total,all,cnr_per_100k,2,1380,144.9,DUMMY: made-up values
+2021,island,South Tabiteuea,total,all,notifications,2,,2,DUMMY: made-up values
+2022,island,South Tabiteuea,total,all,cnr_per_100k,6,1405,427,DUMMY: made-up values
+2022,island,South Tabiteuea,total,all,notifications,6,,6,DUMMY: made-up values
+2023,island,South Tabiteuea,total,all,cnr_per_100k,10,1431,698.8,DUMMY: made-up values
+2023,island,South Tabiteuea,total,all,notifications,10,,10,DUMMY: made-up values
+2024,island,South Tabiteuea,total,all,cnr_per_100k,8,1456,549.5,DUMMY: made-up values
+2024,island,South Tabiteuea,total,all,notifications,8,,8,DUMMY: made-up values
+1998,island,South Tarawa,total,all,cnr_per_100k,169,30151,560.5,DUMMY: made-up values
+1998,island,South Tarawa,total,all,notifications,169,,169,DUMMY: made-up values
+1999,island,South Tarawa,total,all,cnr_per_100k,138,30694,449.6,DUMMY: made-up values
+1999,island,South Tarawa,total,all,notifications,138,,138,DUMMY: made-up values
+2000,island,South Tarawa,total,all,cnr_per_100k,120,31246,384,DUMMY: made-up values
+2000,island,South Tarawa,total,all,notifications,120,,120,DUMMY: made-up values
+2001,island,South Tarawa,total,all,cnr_per_100k,155,31809,487.3,DUMMY: made-up values
+2001,island,South Tarawa,total,all,notifications,155,,155,DUMMY: made-up values
+2002,island,South Tarawa,total,all,cnr_per_100k,145,32381,447.8,DUMMY: made-up values
+2002,island,South Tarawa,total,all,notifications,145,,145,DUMMY: made-up values
+2003,island,South Tarawa,total,all,cnr_per_100k,159,32964,482.3,DUMMY: made-up values
+2003,island,South Tarawa,total,all,notifications,159,,159,DUMMY: made-up values
+2004,island,South Tarawa,total,all,cnr_per_100k,145,33557,432.1,DUMMY: made-up values
+2004,island,South Tarawa,total,all,notifications,145,,145,DUMMY: made-up values
+2005,island,South Tarawa,total,all,cnr_per_100k,143,34161,418.6,DUMMY: made-up values
+2005,island,South Tarawa,total,all,notifications,143,,143,DUMMY: made-up values
+2006,island,South Tarawa,total,all,cnr_per_100k,252,34776,724.6,DUMMY: made-up values
+2006,island,South Tarawa,total,all,notifications,252,,252,DUMMY: made-up values
+2007,island,South Tarawa,total,all,cnr_per_100k,200,35402,564.9,DUMMY: made-up values
+2007,island,South Tarawa,total,all,notifications,200,,200,DUMMY: made-up values
+2008,island,South Tarawa,total,all,cnr_per_100k,149,36040,413.4,DUMMY: made-up values
+2008,island,South Tarawa,total,all,notifications,149,,149,DUMMY: made-up values
+2009,island,South Tarawa,total,all,cnr_per_100k,162,36688,441.6,DUMMY: made-up values
+2009,island,South Tarawa,total,all,notifications,162,,162,DUMMY: made-up values
+2010,island,South Tarawa,total,all,cnr_per_100k,181,37349,484.6,DUMMY: made-up values
+2010,island,South Tarawa,total,all,notifications,181,,181,DUMMY: made-up values
+2011,island,South Tarawa,total,all,cnr_per_100k,160,38021,420.8,DUMMY: made-up values
+2011,island,South Tarawa,total,all,notifications,160,,160,DUMMY: made-up values
+2012,island,South Tarawa,total,all,cnr_per_100k,222,38705,573.6,DUMMY: made-up values
+2012,island,South Tarawa,total,all,notifications,222,,222,DUMMY: made-up values
+2013,island,South Tarawa,total,all,cnr_per_100k,165,39402,418.8,DUMMY: made-up values
+2013,island,South Tarawa,total,all,notifications,165,,165,DUMMY: made-up values
+2014,island,South Tarawa,total,all,cnr_per_100k,194,40111,483.7,DUMMY: made-up values
+2014,island,South Tarawa,total,all,notifications,194,,194,DUMMY: made-up values
+2015,island,South Tarawa,total,all,cnr_per_100k,166,40833,406.5,DUMMY: made-up values
+2015,island,South Tarawa,total,all,notifications,166,,166,DUMMY: made-up values
+2016,island,South Tarawa,total,all,cnr_per_100k,160,41568,384.9,DUMMY: made-up values
+2016,island,South Tarawa,total,all,notifications,160,,160,DUMMY: made-up values
+2017,island,South Tarawa,total,all,cnr_per_100k,185,42317,437.2,DUMMY: made-up values
+2017,island,South Tarawa,total,all,notifications,185,,185,DUMMY: made-up values
+2018,island,South Tarawa,total,all,cnr_per_100k,146,43078,338.9,DUMMY: made-up values
+2018,island,South Tarawa,total,all,notifications,146,,146,DUMMY: made-up values
+2019,island,South Tarawa,total,all,cnr_per_100k,227,43854,517.6,DUMMY: made-up values
+2019,island,South Tarawa,total,all,notifications,227,,227,DUMMY: made-up values
+2020,island,South Tarawa,total,all,cnr_per_100k,145,44643,324.8,DUMMY: made-up values
+2020,island,South Tarawa,total,all,notifications,145,,145,DUMMY: made-up values
+2021,island,South Tarawa,total,all,cnr_per_100k,196,45447,431.3,DUMMY: made-up values
+2021,island,South Tarawa,total,all,notifications,196,,196,DUMMY: made-up values
+2022,island,South Tarawa,total,all,cnr_per_100k,192,46265,415,DUMMY: made-up values
+2022,island,South Tarawa,total,all,notifications,192,,192,DUMMY: made-up values
+2023,island,South Tarawa,total,all,cnr_per_100k,272,47097,577.5,DUMMY: made-up values
+2023,island,South Tarawa,total,all,notifications,272,,272,DUMMY: made-up values
+2024,island,South Tarawa,total,all,cnr_per_100k,331,47945,690.4,DUMMY: made-up values
+2024,island,South Tarawa,total,all,notifications,331,,331,DUMMY: made-up values
+1998,island,Tabuaeran,total,all,cnr_per_100k,3,1344,223.2,DUMMY: made-up values
+1998,island,Tabuaeran,total,all,notifications,3,,3,DUMMY: made-up values
+1999,island,Tabuaeran,total,all,cnr_per_100k,1,1368,73.1,DUMMY: made-up values
+1999,island,Tabuaeran,total,all,notifications,1,,1,DUMMY: made-up values
+2000,island,Tabuaeran,total,all,cnr_per_100k,5,1393,358.9,DUMMY: made-up values
+2000,island,Tabuaeran,total,all,notifications,5,,5,DUMMY: made-up values
+2001,island,Tabuaeran,total,all,cnr_per_100k,2,1418,141,DUMMY: made-up values
+2001,island,Tabuaeran,total,all,notifications,2,,2,DUMMY: made-up values
+2002,island,Tabuaeran,total,all,cnr_per_100k,5,1443,346.5,DUMMY: made-up values
+2002,island,Tabuaeran,total,all,notifications,5,,5,DUMMY: made-up values
+2003,island,Tabuaeran,total,all,cnr_per_100k,7,1469,476.5,DUMMY: made-up values
+2003,island,Tabuaeran,total,all,notifications,7,,7,DUMMY: made-up values
+2004,island,Tabuaeran,total,all,cnr_per_100k,3,1496,200.5,DUMMY: made-up values
+2004,island,Tabuaeran,total,all,notifications,3,,3,DUMMY: made-up values
+2005,island,Tabuaeran,total,all,cnr_per_100k,5,1523,328.3,DUMMY: made-up values
+2005,island,Tabuaeran,total,all,notifications,5,,5,DUMMY: made-up values
+2006,island,Tabuaeran,total,all,cnr_per_100k,1,1550,64.5,DUMMY: made-up values
+2006,island,Tabuaeran,total,all,notifications,1,,1,DUMMY: made-up values
+2007,island,Tabuaeran,total,all,cnr_per_100k,5,1578,316.9,DUMMY: made-up values
+2007,island,Tabuaeran,total,all,notifications,5,,5,DUMMY: made-up values
+2008,island,Tabuaeran,total,all,cnr_per_100k,3,1606,186.8,DUMMY: made-up values
+2008,island,Tabuaeran,total,all,notifications,3,,3,DUMMY: made-up values
+2009,island,Tabuaeran,total,all,cnr_per_100k,3,1635,183.5,DUMMY: made-up values
+2009,island,Tabuaeran,total,all,notifications,3,,3,DUMMY: made-up values
+2010,island,Tabuaeran,total,all,cnr_per_100k,3,1665,180.2,DUMMY: made-up values
+2010,island,Tabuaeran,total,all,notifications,3,,3,DUMMY: made-up values
+2011,island,Tabuaeran,total,all,cnr_per_100k,5,1695,295,DUMMY: made-up values
+2011,island,Tabuaeran,total,all,notifications,5,,5,DUMMY: made-up values
+2012,island,Tabuaeran,total,all,cnr_per_100k,4,1725,231.9,DUMMY: made-up values
+2012,island,Tabuaeran,total,all,notifications,4,,4,DUMMY: made-up values
+2013,island,Tabuaeran,total,all,cnr_per_100k,2,1756,113.9,DUMMY: made-up values
+2013,island,Tabuaeran,total,all,notifications,2,,2,DUMMY: made-up values
+2014,island,Tabuaeran,total,all,cnr_per_100k,4,1788,223.7,DUMMY: made-up values
+2014,island,Tabuaeran,total,all,notifications,4,,4,DUMMY: made-up values
+2015,island,Tabuaeran,total,all,cnr_per_100k,5,1820,274.7,DUMMY: made-up values
+2015,island,Tabuaeran,total,all,notifications,5,,5,DUMMY: made-up values
+2016,island,Tabuaeran,total,all,cnr_per_100k,6,1853,323.8,DUMMY: made-up values
+2016,island,Tabuaeran,total,all,notifications,6,,6,DUMMY: made-up values
+2017,island,Tabuaeran,total,all,cnr_per_100k,3,1886,159.1,DUMMY: made-up values
+2017,island,Tabuaeran,total,all,notifications,3,,3,DUMMY: made-up values
+2018,island,Tabuaeran,total,all,cnr_per_100k,2,1920,104.2,DUMMY: made-up values
+2018,island,Tabuaeran,total,all,notifications,2,,2,DUMMY: made-up values
+2019,island,Tabuaeran,total,all,cnr_per_100k,7,1955,358.1,DUMMY: made-up values
+2019,island,Tabuaeran,total,all,notifications,7,,7,DUMMY: made-up values
+2020,island,Tabuaeran,total,all,cnr_per_100k,4,1990,201,DUMMY: made-up values
+2020,island,Tabuaeran,total,all,notifications,4,,4,DUMMY: made-up values
+2021,island,Tabuaeran,total,all,cnr_per_100k,10,2026,493.6,DUMMY: made-up values
+2021,island,Tabuaeran,total,all,notifications,10,,10,DUMMY: made-up values
+2022,island,Tabuaeran,total,all,cnr_per_100k,4,2062,194,DUMMY: made-up values
+2022,island,Tabuaeran,total,all,notifications,4,,4,DUMMY: made-up values
+2023,island,Tabuaeran,total,all,cnr_per_100k,7,2099,333.5,DUMMY: made-up values
+2023,island,Tabuaeran,total,all,notifications,7,,7,DUMMY: made-up values
+2024,island,Tabuaeran,total,all,cnr_per_100k,8,2137,374.4,DUMMY: made-up values
+2024,island,Tabuaeran,total,all,notifications,8,,8,DUMMY: made-up values
+1998,island,Tamana,total,all,cnr_per_100k,3,694,432.3,DUMMY: made-up values
+1998,island,Tamana,total,all,notifications,3,,3,DUMMY: made-up values
+1999,island,Tamana,total,all,cnr_per_100k,1,707,141.4,DUMMY: made-up values
+1999,island,Tamana,total,all,notifications,1,,1,DUMMY: made-up values
+2000,island,Tamana,total,all,cnr_per_100k,4,720,555.6,DUMMY: made-up values
+2000,island,Tamana,total,all,notifications,4,,4,DUMMY: made-up values
+2001,island,Tamana,total,all,cnr_per_100k,3,732,409.8,DUMMY: made-up values
+2001,island,Tamana,total,all,notifications,3,,3,DUMMY: made-up values
+2002,island,Tamana,total,all,cnr_per_100k,1,746,134,DUMMY: made-up values
+2002,island,Tamana,total,all,notifications,1,,1,DUMMY: made-up values
+2003,island,Tamana,total,all,cnr_per_100k,1,759,131.8,DUMMY: made-up values
+2003,island,Tamana,total,all,notifications,1,,1,DUMMY: made-up values
+2004,island,Tamana,total,all,cnr_per_100k,1,773,129.4,DUMMY: made-up values
+2004,island,Tamana,total,all,notifications,1,,1,DUMMY: made-up values
+2005,island,Tamana,total,all,cnr_per_100k,3,787,381.2,DUMMY: made-up values
+2005,island,Tamana,total,all,notifications,3,,3,DUMMY: made-up values
+2006,island,Tamana,total,all,cnr_per_100k,4,801,499.4,DUMMY: made-up values
+2006,island,Tamana,total,all,notifications,4,,4,DUMMY: made-up values
+2007,island,Tamana,total,all,cnr_per_100k,1,815,122.7,DUMMY: made-up values
+2007,island,Tamana,total,all,notifications,1,,1,DUMMY: made-up values
+2008,island,Tamana,total,all,cnr_per_100k,0,830,0,DUMMY: made-up values
+2008,island,Tamana,total,all,notifications,0,,0,DUMMY: made-up values
+2009,island,Tamana,total,all,cnr_per_100k,2,845,236.7,DUMMY: made-up values
+2009,island,Tamana,total,all,notifications,2,,2,DUMMY: made-up values
+2010,island,Tamana,total,all,cnr_per_100k,2,860,232.6,DUMMY: made-up values
+2010,island,Tamana,total,all,notifications,2,,2,DUMMY: made-up values
+2011,island,Tamana,total,all,cnr_per_100k,1,876,114.2,DUMMY: made-up values
+2011,island,Tamana,total,all,notifications,1,,1,DUMMY: made-up values
+2012,island,Tamana,total,all,cnr_per_100k,1,891,112.2,DUMMY: made-up values
+2012,island,Tamana,total,all,notifications,1,,1,DUMMY: made-up values
+2013,island,Tamana,total,all,cnr_per_100k,1,907,110.3,DUMMY: made-up values
+2013,island,Tamana,total,all,notifications,1,,1,DUMMY: made-up values
+2014,island,Tamana,total,all,cnr_per_100k,0,924,0,DUMMY: made-up values
+2014,island,Tamana,total,all,notifications,0,,0,DUMMY: made-up values
+2015,island,Tamana,total,all,cnr_per_100k,1,940,106.4,DUMMY: made-up values
+2015,island,Tamana,total,all,notifications,1,,1,DUMMY: made-up values
+2016,island,Tamana,total,all,cnr_per_100k,3,957,313.5,DUMMY: made-up values
+2016,island,Tamana,total,all,notifications,3,,3,DUMMY: made-up values
+2017,island,Tamana,total,all,cnr_per_100k,0,974,0,DUMMY: made-up values
+2017,island,Tamana,total,all,notifications,0,,0,DUMMY: made-up values
+2018,island,Tamana,total,all,cnr_per_100k,3,992,302.4,DUMMY: made-up values
+2018,island,Tamana,total,all,notifications,3,,3,DUMMY: made-up values
+2019,island,Tamana,total,all,cnr_per_100k,4,1010,396,DUMMY: made-up values
+2019,island,Tamana,total,all,notifications,4,,4,DUMMY: made-up values
+2020,island,Tamana,total,all,cnr_per_100k,2,1028,194.6,DUMMY: made-up values
+2020,island,Tamana,total,all,notifications,2,,2,DUMMY: made-up values
+2021,island,Tamana,total,all,cnr_per_100k,1,1047,95.5,DUMMY: made-up values
+2021,island,Tamana,total,all,notifications,1,,1,DUMMY: made-up values
+2022,island,Tamana,total,all,cnr_per_100k,5,1065,469.5,DUMMY: made-up values
+2022,island,Tamana,total,all,notifications,5,,5,DUMMY: made-up values
+2023,island,Tamana,total,all,cnr_per_100k,8,1085,737.3,DUMMY: made-up values
+2023,island,Tamana,total,all,notifications,8,,8,DUMMY: made-up values
+2024,island,Tamana,total,all,cnr_per_100k,4,1104,362.3,DUMMY: made-up values
+2024,island,Tamana,total,all,notifications,4,,4,DUMMY: made-up values
+1998,island,Teraina,total,all,cnr_per_100k,2,1278,156.5,DUMMY: made-up values
+1998,island,Teraina,total,all,notifications,2,,2,DUMMY: made-up values
+1999,island,Teraina,total,all,cnr_per_100k,2,1302,153.6,DUMMY: made-up values
+1999,island,Teraina,total,all,notifications,2,,2,DUMMY: made-up values
+2000,island,Teraina,total,all,cnr_per_100k,6,1325,452.8,DUMMY: made-up values
+2000,island,Teraina,total,all,notifications,6,,6,DUMMY: made-up values
+2001,island,Teraina,total,all,cnr_per_100k,9,1349,667.2,DUMMY: made-up values
+2001,island,Teraina,total,all,notifications,9,,9,DUMMY: made-up values
+2002,island,Teraina,total,all,cnr_per_100k,7,1373,509.8,DUMMY: made-up values
+2002,island,Teraina,total,all,notifications,7,,7,DUMMY: made-up values
+2003,island,Teraina,total,all,cnr_per_100k,4,1398,286.1,DUMMY: made-up values
+2003,island,Teraina,total,all,notifications,4,,4,DUMMY: made-up values
+2004,island,Teraina,total,all,cnr_per_100k,3,1423,210.8,DUMMY: made-up values
+2004,island,Teraina,total,all,notifications,3,,3,DUMMY: made-up values
+2005,island,Teraina,total,all,cnr_per_100k,3,1449,207,DUMMY: made-up values
+2005,island,Teraina,total,all,notifications,3,,3,DUMMY: made-up values
+2006,island,Teraina,total,all,cnr_per_100k,5,1475,339,DUMMY: made-up values
+2006,island,Teraina,total,all,notifications,5,,5,DUMMY: made-up values
+2007,island,Teraina,total,all,cnr_per_100k,7,1501,466.4,DUMMY: made-up values
+2007,island,Teraina,total,all,notifications,7,,7,DUMMY: made-up values
+2008,island,Teraina,total,all,cnr_per_100k,2,1528,130.9,DUMMY: made-up values
+2008,island,Teraina,total,all,notifications,2,,2,DUMMY: made-up values
+2009,island,Teraina,total,all,cnr_per_100k,4,1556,257.1,DUMMY: made-up values
+2009,island,Teraina,total,all,notifications,4,,4,DUMMY: made-up values
+2010,island,Teraina,total,all,cnr_per_100k,6,1584,378.8,DUMMY: made-up values
+2010,island,Teraina,total,all,notifications,6,,6,DUMMY: made-up values
+2011,island,Teraina,total,all,cnr_per_100k,5,1612,310.2,DUMMY: made-up values
+2011,island,Teraina,total,all,notifications,5,,5,DUMMY: made-up values
+2012,island,Teraina,total,all,cnr_per_100k,4,1641,243.8,DUMMY: made-up values
+2012,island,Teraina,total,all,notifications,4,,4,DUMMY: made-up values
+2013,island,Teraina,total,all,cnr_per_100k,4,1671,239.4,DUMMY: made-up values
+2013,island,Teraina,total,all,notifications,4,,4,DUMMY: made-up values
+2014,island,Teraina,total,all,cnr_per_100k,4,1701,235.2,DUMMY: made-up values
+2014,island,Teraina,total,all,notifications,4,,4,DUMMY: made-up values
+2015,island,Teraina,total,all,cnr_per_100k,4,1731,231.1,DUMMY: made-up values
+2015,island,Teraina,total,all,notifications,4,,4,DUMMY: made-up values
+2016,island,Teraina,total,all,cnr_per_100k,4,1763,226.9,DUMMY: made-up values
+2016,island,Teraina,total,all,notifications,4,,4,DUMMY: made-up values
+2017,island,Teraina,total,all,cnr_per_100k,4,1794,223,DUMMY: made-up values
+2017,island,Teraina,total,all,notifications,4,,4,DUMMY: made-up values
+2018,island,Teraina,total,all,cnr_per_100k,5,1827,273.7,DUMMY: made-up values
+2018,island,Teraina,total,all,notifications,5,,5,DUMMY: made-up values
+2019,island,Teraina,total,all,cnr_per_100k,4,1860,215.1,DUMMY: made-up values
+2019,island,Teraina,total,all,notifications,4,,4,DUMMY: made-up values
+2020,island,Teraina,total,all,cnr_per_100k,5,1893,264.1,DUMMY: made-up values
+2020,island,Teraina,total,all,notifications,5,,5,DUMMY: made-up values
+2021,island,Teraina,total,all,cnr_per_100k,2,1927,103.8,DUMMY: made-up values
+2021,island,Teraina,total,all,notifications,2,,2,DUMMY: made-up values
+2022,island,Teraina,total,all,cnr_per_100k,4,1962,203.9,DUMMY: made-up values
+2022,island,Teraina,total,all,notifications,4,,4,DUMMY: made-up values
+2023,island,Teraina,total,all,cnr_per_100k,7,1997,350.5,DUMMY: made-up values
+2023,island,Teraina,total,all,notifications,7,,7,DUMMY: made-up values
+2024,island,Teraina,total,all,cnr_per_100k,9,2033,442.7,DUMMY: made-up values
+2024,island,Teraina,total,all,notifications,9,,9,DUMMY: made-up values
+1998,oi_st,Outer Islands,total,all,cnr_per_100k,97,38069,254.8,DUMMY: made-up values
+1998,oi_st,Outer Islands,total,all,notifications,97,,97,DUMMY: made-up values
+1999,oi_st,Outer Islands,total,all,cnr_per_100k,88,38751,227.1,DUMMY: made-up values
+1999,oi_st,Outer Islands,total,all,notifications,88,,88,DUMMY: made-up values
+2000,oi_st,Outer Islands,total,all,cnr_per_100k,102,39453,258.5,DUMMY: made-up values
+2000,oi_st,Outer Islands,total,all,notifications,102,,102,DUMMY: made-up values
+2001,oi_st,Outer Islands,total,all,cnr_per_100k,113,40162,281.4,DUMMY: made-up values
+2001,oi_st,Outer Islands,total,all,notifications,113,,113,DUMMY: made-up values
+2002,oi_st,Outer Islands,total,all,cnr_per_100k,109,40886,266.6,DUMMY: made-up values
+2002,oi_st,Outer Islands,total,all,notifications,109,,109,DUMMY: made-up values
+2003,oi_st,Outer Islands,total,all,cnr_per_100k,108,41620,259.5,DUMMY: made-up values
+2003,oi_st,Outer Islands,total,all,notifications,108,,108,DUMMY: made-up values
+2004,oi_st,Outer Islands,total,all,cnr_per_100k,90,42370,212.4,DUMMY: made-up values
+2004,oi_st,Outer Islands,total,all,notifications,90,,90,DUMMY: made-up values
+2005,oi_st,Outer Islands,total,all,cnr_per_100k,112,43134,259.7,DUMMY: made-up values
+2005,oi_st,Outer Islands,total,all,notifications,112,,112,DUMMY: made-up values
+2006,oi_st,Outer Islands,total,all,cnr_per_100k,138,43909,314.3,DUMMY: made-up values
+2006,oi_st,Outer Islands,total,all,notifications,138,,138,DUMMY: made-up values
+2007,oi_st,Outer Islands,total,all,cnr_per_100k,126,44699,281.9,DUMMY: made-up values
+2007,oi_st,Outer Islands,total,all,notifications,126,,126,DUMMY: made-up values
+2008,oi_st,Outer Islands,total,all,cnr_per_100k,97,45503,213.2,DUMMY: made-up values
+2008,oi_st,Outer Islands,total,all,notifications,97,,97,DUMMY: made-up values
+2009,oi_st,Outer Islands,total,all,cnr_per_100k,116,46323,250.4,DUMMY: made-up values
+2009,oi_st,Outer Islands,total,all,notifications,116,,116,DUMMY: made-up values
+2010,oi_st,Outer Islands,total,all,cnr_per_100k,113,47156,239.6,DUMMY: made-up values
+2010,oi_st,Outer Islands,total,all,notifications,113,,113,DUMMY: made-up values
+2011,oi_st,Outer Islands,total,all,cnr_per_100k,122,48006,254.1,DUMMY: made-up values
+2011,oi_st,Outer Islands,total,all,notifications,122,,122,DUMMY: made-up values
+2012,oi_st,Outer Islands,total,all,cnr_per_100k,107,48872,218.9,DUMMY: made-up values
+2012,oi_st,Outer Islands,total,all,notifications,107,,107,DUMMY: made-up values
+2013,oi_st,Outer Islands,total,all,cnr_per_100k,126,49748,253.3,DUMMY: made-up values
+2013,oi_st,Outer Islands,total,all,notifications,126,,126,DUMMY: made-up values
+2014,oi_st,Outer Islands,total,all,cnr_per_100k,124,50645,244.8,DUMMY: made-up values
+2014,oi_st,Outer Islands,total,all,notifications,124,,124,DUMMY: made-up values
+2015,oi_st,Outer Islands,total,all,cnr_per_100k,129,51555,250.2,DUMMY: made-up values
+2015,oi_st,Outer Islands,total,all,notifications,129,,129,DUMMY: made-up values
+2016,oi_st,Outer Islands,total,all,cnr_per_100k,145,52484,276.3,DUMMY: made-up values
+2016,oi_st,Outer Islands,total,all,notifications,145,,145,DUMMY: made-up values
+2017,oi_st,Outer Islands,total,all,cnr_per_100k,131,53427,245.2,DUMMY: made-up values
+2017,oi_st,Outer Islands,total,all,notifications,131,,131,DUMMY: made-up values
+2018,oi_st,Outer Islands,total,all,cnr_per_100k,126,54389,231.7,DUMMY: made-up values
+2018,oi_st,Outer Islands,total,all,notifications,126,,126,DUMMY: made-up values
+2019,oi_st,Outer Islands,total,all,cnr_per_100k,174,55370,314.2,DUMMY: made-up values
+2019,oi_st,Outer Islands,total,all,notifications,174,,174,DUMMY: made-up values
+2020,oi_st,Outer Islands,total,all,cnr_per_100k,120,56366,212.9,DUMMY: made-up values
+2020,oi_st,Outer Islands,total,all,notifications,120,,120,DUMMY: made-up values
+2021,oi_st,Outer Islands,total,all,cnr_per_100k,159,57380,277.1,DUMMY: made-up values
+2021,oi_st,Outer Islands,total,all,notifications,159,,159,DUMMY: made-up values
+2022,oi_st,Outer Islands,total,all,cnr_per_100k,147,58411,251.7,DUMMY: made-up values
+2022,oi_st,Outer Islands,total,all,notifications,147,,147,DUMMY: made-up values
+2023,oi_st,Outer Islands,total,all,cnr_per_100k,216,59466,363.2,DUMMY: made-up values
+2023,oi_st,Outer Islands,total,all,notifications,216,,216,DUMMY: made-up values
+2024,oi_st,Outer Islands,total,all,cnr_per_100k,222,60535,366.7,DUMMY: made-up values
+2024,oi_st,Outer Islands,total,all,notifications,222,,222,DUMMY: made-up values
+1998,oi_st,South Tarawa,total,all,cnr_per_100k,245,42598,575.1,DUMMY: made-up values
+1998,oi_st,South Tarawa,total,all,notifications,245,,245,DUMMY: made-up values
+1999,oi_st,South Tarawa,total,all,cnr_per_100k,189,43365,435.8,DUMMY: made-up values
+1999,oi_st,South Tarawa,total,all,notifications,189,,189,DUMMY: made-up values
+2000,oi_st,South Tarawa,total,all,cnr_per_100k,204,44145,462.1,DUMMY: made-up values
+2000,oi_st,South Tarawa,total,all,notifications,204,,204,DUMMY: made-up values
+2001,oi_st,South Tarawa,total,all,cnr_per_100k,202,44940,449.5,DUMMY: made-up values
+2001,oi_st,South Tarawa,total,all,notifications,202,,202,DUMMY: made-up values
+2002,oi_st,South Tarawa,total,all,cnr_per_100k,207,45748,452.5,DUMMY: made-up values
+2002,oi_st,South Tarawa,total,all,notifications,207,,207,DUMMY: made-up values
+2003,oi_st,South Tarawa,total,all,cnr_per_100k,217,46572,465.9,DUMMY: made-up values
+2003,oi_st,South Tarawa,total,all,notifications,217,,217,DUMMY: made-up values
+2004,oi_st,South Tarawa,total,all,cnr_per_100k,191,47410,402.9,DUMMY: made-up values
+2004,oi_st,South Tarawa,total,all,notifications,191,,191,DUMMY: made-up values
+2005,oi_st,South Tarawa,total,all,cnr_per_100k,205,48263,424.8,DUMMY: made-up values
+2005,oi_st,South Tarawa,total,all,notifications,205,,205,DUMMY: made-up values
+2006,oi_st,South Tarawa,total,all,cnr_per_100k,322,49132,655.4,DUMMY: made-up values
+2006,oi_st,South Tarawa,total,all,notifications,322,,322,DUMMY: made-up values
+2007,oi_st,South Tarawa,total,all,cnr_per_100k,241,50016,481.8,DUMMY: made-up values
+2007,oi_st,South Tarawa,total,all,notifications,241,,241,DUMMY: made-up values
+2008,oi_st,South Tarawa,total,all,cnr_per_100k,228,50917,447.8,DUMMY: made-up values
+2008,oi_st,South Tarawa,total,all,notifications,228,,228,DUMMY: made-up values
+2009,oi_st,South Tarawa,total,all,cnr_per_100k,221,51833,426.4,DUMMY: made-up values
+2009,oi_st,South Tarawa,total,all,notifications,221,,221,DUMMY: made-up values
+2010,oi_st,South Tarawa,total,all,cnr_per_100k,248,52767,470,DUMMY: made-up values
+2010,oi_st,South Tarawa,total,all,notifications,248,,248,DUMMY: made-up values
+2011,oi_st,South Tarawa,total,all,cnr_per_100k,241,53716,448.7,DUMMY: made-up values
+2011,oi_st,South Tarawa,total,all,notifications,241,,241,DUMMY: made-up values
+2012,oi_st,South Tarawa,total,all,cnr_per_100k,312,54683,570.6,DUMMY: made-up values
+2012,oi_st,South Tarawa,total,all,notifications,312,,312,DUMMY: made-up values
+2013,oi_st,South Tarawa,total,all,cnr_per_100k,228,55667,409.6,DUMMY: made-up values
+2013,oi_st,South Tarawa,total,all,notifications,228,,228,DUMMY: made-up values
+2014,oi_st,South Tarawa,total,all,cnr_per_100k,279,56669,492.3,DUMMY: made-up values
+2014,oi_st,South Tarawa,total,all,notifications,279,,279,DUMMY: made-up values
+2015,oi_st,South Tarawa,total,all,cnr_per_100k,262,57689,454.2,DUMMY: made-up values
+2015,oi_st,South Tarawa,total,all,notifications,262,,262,DUMMY: made-up values
+2016,oi_st,South Tarawa,total,all,cnr_per_100k,219,58728,372.9,DUMMY: made-up values
+2016,oi_st,South Tarawa,total,all,notifications,219,,219,DUMMY: made-up values
+2017,oi_st,South Tarawa,total,all,cnr_per_100k,277,59786,463.3,DUMMY: made-up values
+2017,oi_st,South Tarawa,total,all,notifications,277,,277,DUMMY: made-up values
+2018,oi_st,South Tarawa,total,all,cnr_per_100k,223,60861,366.4,DUMMY: made-up values
+2018,oi_st,South Tarawa,total,all,notifications,223,,223,DUMMY: made-up values
+2019,oi_st,South Tarawa,total,all,cnr_per_100k,294,61957,474.5,DUMMY: made-up values
+2019,oi_st,South Tarawa,total,all,notifications,294,,294,DUMMY: made-up values
+2020,oi_st,South Tarawa,total,all,cnr_per_100k,249,63072,394.8,DUMMY: made-up values
+2020,oi_st,South Tarawa,total,all,notifications,249,,249,DUMMY: made-up values
+2021,oi_st,South Tarawa,total,all,cnr_per_100k,277,64208,431.4,DUMMY: made-up values
+2021,oi_st,South Tarawa,total,all,notifications,277,,277,DUMMY: made-up values
+2022,oi_st,South Tarawa,total,all,cnr_per_100k,273,65363,417.7,DUMMY: made-up values
+2022,oi_st,South Tarawa,total,all,notifications,273,,273,DUMMY: made-up values
+2023,oi_st,South Tarawa,total,all,cnr_per_100k,364,66539,547,DUMMY: made-up values
+2023,oi_st,South Tarawa,total,all,notifications,364,,364,DUMMY: made-up values
+2024,oi_st,South Tarawa,total,all,cnr_per_100k,480,67737,708.6,DUMMY: made-up values
+2024,oi_st,South Tarawa,total,all,notifications,480,,480,DUMMY: made-up values
