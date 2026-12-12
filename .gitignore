@@ -55,14 +55,15 @@ src/*.so
 src/*.dll
 
 # ---- Project-specific (KI-TB-NSP-SA-data) ----
-# Downloaded copies of online sources (re-fetched by code)
-data/cache/
-# Anything local or sensitive: register tables, MHMS data. Never commit.
-data/local/
-# Outputs built with register data (real or dummy) stay off GitHub
-outputs/local/
-outputs/dummy/
-# renv library (the lockfile is committed once created)
-renv/library/
-renv/staging/
-renv/local/
+# data-raw/ is committed here (public files only). Never add register or MHMS data.
+
+# processed data and download cache (the code rebuilds everything)
+data-processed/*
+
+# figures, outputs and reports are generated and saved locally
+figures/*
+outputs/*
+reports/*
+
+# Positron
+.posit/
