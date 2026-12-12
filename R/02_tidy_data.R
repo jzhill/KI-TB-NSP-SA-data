@@ -78,12 +78,18 @@ risk_attributable <- bind_rows(
 
 # Census crowding by island -------------------------------------------------------
 
+# The register's island "south tarawa" includes Betio, so the census Betio
+# counts are added to South Tarawa; ratios are re-derived from the sums
 census_wide <- sa_inputs$census_islands %>%
-  filter(year == 2020) %>%
-  select(-year) %>%
+  filter(year == 2020,
+         indicator %in% c("population", "land_km2", "households", "persons_in_households")) %>%
+  mutate(island = if_else(island == "Betio", "South Tarawa", island)) %>%
+  group_by(island, indicator) %>%
+  summarise(value = sum(value), .groups = "drop") %>%
   pivot_wider(names_from = indicator, values_from = value) %>%
   # published average household size is rounded, so derive it
-  mutate(persons_per_household = persons_in_households / households)
+  mutate(persons_per_household = persons_in_households / households,
+         density_per_km2 = population / land_km2)
 
 # Subnational CNR (F-b) -------------------------------------------------------------
 
@@ -93,6 +99,7 @@ island_counts <- sa_inputs$reg_geography %>%
   filter(geo_level == "island", sex == "total", measure == "cnr_per_100k",
          year %in% cnr_years) %>%
   left_join(island_lookup %>% select(name_variant, island), by = c("geo" = "name_variant")) %>%
+  mutate(island = if_else(island == "Betio", "South Tarawa", island)) %>%
   group_by(island) %>%
   summarise(notifications = sum(numerator), pop_years = sum(denominator), .groups = "drop")
 
@@ -116,28 +123,28 @@ division_cnr <- island_counts %>%
   left_join(sa_inputs$hies_strata, by = c("division_hies" = "stratum"))
 
 # Child TB and bacteriological confirmation (F-d) ----------------------------------
-# Uses the ST/OI stratum (geo_level "oi_st"). The real by_age_sex_year table has
-# no ST/OI stratum yet (KI-TB-epirev idea); until it does, the national series is used.
+# KI-TB-epirev plot_trend_* tables: national, ST and OI; prop is a 0-1 fraction of
+# all notifications that year (ST/OI: those with classified geography).
+# The ST/OI child table is ages 0-9, so the national 0-14 share is added from
+# by_age_sex_year for comparison with the WHO 0-14 estimate.
 
-has_oi_st <- function(d) "geo_level" %in% names(d) && any(d$geo_level == "oi_st")
+trend_share <- function(d) {
+  d %>%
+    filter(year >= year_min_register) %>%
+    transmute(year, geo = geo_label, numerator = n, denominator = total, pct = prop * 100)
+}
 
-reg_age <- sa_inputs$reg_age_sex %>% filter(sex == "total", measure == "notifications")
-reg_age <- if (has_oi_st(reg_age)) filter(reg_age, geo_level == "oi_st") else mutate(reg_age, geo = "Kiribati (national)")
+child_share <- bind_rows(
+  trend_share(sa_inputs$reg_trend_child) %>% mutate(age = "0-9"),
+  sa_inputs$reg_age_sex %>%
+    filter(sex == "total", measure == "notifications", year >= year_min_register) %>%
+    group_by(year) %>%
+    summarise(denominator = sum(numerator), numerator = sum(numerator[child_0_14 %in% TRUE]),
+              .groups = "drop") %>%
+    mutate(geo = "National", age = "0-14", pct = numerator / denominator * 100)
+)
 
-child_share <- reg_age %>%
-  filter(year >= year_min_register, !str_detect(age_group, "not recorded")) %>%
-  group_by(year, geo) %>%
-  summarise(denominator = sum(numerator), numerator = sum(numerator[child_0_14]), .groups = "drop") %>%
-  mutate(pct = numerator / denominator * 100)
-
-reg_bact <- sa_inputs$reg_bact_site %>% filter(sex == "total", site == "all", bact_status == "bc")
-reg_bact <- if (has_oi_st(reg_bact)) filter(reg_bact, geo_level == "oi_st") else mutate(reg_bact, geo = "Kiribati (national)")
-
-bact_share <- reg_bact %>%
-  filter(year >= year_min_register) %>%
-  group_by(year, geo) %>%
-  summarise(numerator = sum(numerator), denominator = sum(denominator), .groups = "drop") %>%
-  mutate(pct = numerator / denominator * 100)
+bact_share <- trend_share(sa_inputs$reg_trend_bc)
 
 who_child_share <- sa_inputs$who_incidence_age %>%
   filter(sex == "a", risk_factor == "all", age_group %in% c("0-14", "15plus")) %>%

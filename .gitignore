@@ -67,3 +67,6 @@ reports/*
 
 # Positron
 .posit/
+
+# legacy download cache from earlier versions of the code
+data/
