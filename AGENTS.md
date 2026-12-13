@@ -33,6 +33,7 @@ Numbered scripts run in order; `04_` scripts are auxiliary helpers, not pipeline
 | `R/03_run_outputs.R` | Console runner: calls the functions and writes `outputs/<yymmdd>_<register_ref>/` (PNG + PDF), with the data behind each figure as CSV in `tables/` |
 | `R/03_explore_who_functions.R` | Exploratory gallery library: `build_x_*()` / `plot_x_*()` pairs for candidate figures X01-X16 from the full WHO Global TB database (Kiribati and Pacific peers). Uses `theme_sa()` and `pal_sa` |
 | `R/03_run_explore_who.R` | Console runner for the gallery: downloads the WHO files (`load_who_explore()`), writes `outputs/<yymmdd>_who-explore/` (PNG + CSV per figure). Public WHO data only; independent of 01-03 |
+| `R/03_run_package.R` | Renders `quarto/ki_tb_figure_package.qmd` (every F and X figure, interactive via ggiraph) to one self-contained HTML in `outputs/<yymmdd>_<register_ref>_figure-package/`. Run after 01, 02 and `03_run_explore_who.R`. Holds register figures: team only, never committed |
 | `R/04_make_dummy_register.R` | Rebuilds the dummy register tables |
 | `R/04_check_register_schema.R` | Run locally: prints the real register tables' structure without numbers |
 
@@ -54,6 +55,7 @@ Exploratory WHO figures keep their data step in a `build_x_*()` function beside 
 - **Script header:** `# Title and Description ----` block with purpose and last-modified date.
 - **Intermediate objects:** `qs2::qs_save()` / `qs2::qs_read()` (`.qs2`).
 - **Joins:** keep code idempotent; check row counts after joins.
+- **Interactive figures:** use ggiraph `*_interactive` geoms with `tooltip = tip(...)` and `data_id` on the main marks of every plot function. They draw identically in PNG/PDF and give hover tooltips in the figure package. New figures get a section in `quarto/ki_tb_figure_package.qmd`.
 - **Figures:** `theme_sa()` and `pal_sa` (colour-blind safe). Every figure names its sources and report rounds in the caption; register figures carry `caption_for_register()`.
 - **WHO figures** always name the report round (decision D-012). WHO estimates are the headline source; GBD is shown alongside.
 - **Language:** Australian English in labels, captions and documentation.

@@ -70,3 +70,8 @@ reports/*
 
 # legacy download cache from earlier versions of the code
 data/
+
+# Quarto render side files (the figure package renders into outputs/)
+.quarto/
+quarto/*_files/
+quarto/*.html
