@@ -28,6 +28,7 @@ sa_inputs <- list(
   who_notified       = load_who_notified(),
   who_incidence_age  = load_who_incidence_age(),
   who_incidence_age_2025 = load_who_incidence_age_2025(),
+  who_incidence_age_series_2025 = load_who_incidence_age_series_2025(),
   undernourishment   = load_undernourishment(),
   gbd_incidence      = load_gbd_incidence(),
   gbd_risks          = load_gbd_risks(),

@@ -154,9 +154,9 @@ fig_x(build_x_age_gap, plot_x_age_gap, 22, 13)
 show_fig(plot_age_estimates(sa_tidy$age_gbd_compare, sa_tidy$age_who_compare, caption_register), 20, 18)
 ```
 
-Notifications divided by estimated incidence for three broad age groups: GBD 2023 for every year, WHO for the single year each report round publishes by age.
+Notifications divided by estimated incidence for three broad age groups: GBD 2023 (2000-2023) and WHO (2025 round for 2000-2024, from the report's code repository; current round for the latest year).
 
-**Method contrast.** A ratio above 1 means more cases were notified than the model says occur, so the model's age pattern is too low for that group rather than showing where cases are missed. WHO's ratio sits at about 0.5 in every age group because its age split follows notifications (figure 2.2).
+**Method contrast.** A ratio above 1 means more cases were notified than the model says occur, so GBD's age pattern looks too low for that group rather than showing where cases are missed. WHO's ratio has been 0.43-0.51 in every age group since 2014 because its age split follows notifications (figure 2.2); before about 2011 it was lower (0.2-0.4) and varied by age.
 
 ### Data quality and reporting
 
@@ -186,7 +186,7 @@ fig_x(build_x_reporting, plot_x_reporting, 22, 18)
 fig_x(build_x_child, plot_x_child, 26, 11)
 ```
 
-**Signal to check.** Child share was 23-34% (2013-16), 14-19% (2017-22) and 30-32% (2023-24). The 2017 drop is unexplained, and 2024 was reported only as 0-14, so the under-5 group is lost for that year.
+**Signal to check.** Child share was 23-34% (2013-16), 14-19% (2017-22), 30-32% (2023-24) and 25% (2025). The 2017 drop is unexplained, and 2024 was reported only as 0-14, so the under-5 group is lost for that year.
 
 ### Diagnosis and laboratory
 
@@ -204,7 +204,7 @@ fig_x(build_x_xpert, plot_x_xpert, 26, 11)
 fig_x(build_x_rr_testing, plot_x_rr_testing, 22, 11)
 ```
 
-**Likely artefact.** Near-complete in 2018-23, then 2 of 246 in 2024 despite about 2,000 Xpert tests.
+**Likely artefact.** Near-complete in 2018-23, then 2 of 246 in 2024 despite about 2,000 Xpert tests, and 137 of 237 in 2025.
 
 #### 2.9 New cases by diagnostic basis
 
