@@ -4,7 +4,7 @@
 #          register tables from the local path or dummy) and save them as one
 #          list in data-processed/sa_inputs.qs2
 # Drafted with Claude Code for the Kiribati TB NSP situation analysis
-# Last modified: 2026-12-12
+# Last modified: 2026-12-13
 
 # Packages --------------------------------------------------------
 library(here)
@@ -29,6 +29,10 @@ sa_inputs <- list(
   who_incidence_age  = load_who_incidence_age(),
   gbd_incidence      = load_gbd_incidence(),
   gbd_risks          = load_gbd_risks(),
+  gbd_incidence_age  = load_gbd_incidence_age(),
+  gbd_risks_age      = load_gbd_risks_age(),
+  who_explore        = load_who_explore(),
+  island_coords      = read_csv(here("data-raw", "lookup", "island_coords.csv"), show_col_types = FALSE),
   census_islands     = load_census_islands(),
   steps              = load_steps(),
   hies_strata        = load_hies_strata(),
@@ -37,7 +41,10 @@ sa_inputs <- list(
   reg_geography      = read_register("by_geography_year"),
   reg_age_sex        = read_register("by_age_sex_year"),
   reg_trend_child    = read_register("plot_trend_child"),
-  reg_trend_bc       = read_register("plot_trend_bc")
+  reg_trend_bc       = read_register("plot_trend_bc"),
+  reg_bact_site      = read_register("by_bact_site_year"),
+  reg_case_type      = read_register("case_type_year"),
+  reg_monthly        = read_register("plot_trend_monthly")
 )
 
 # Checks ------------------------------------------------------------------

@@ -5,7 +5,7 @@
 #          save them to outputs/<yymmdd>_<register_ref>/, with the data behind
 #          each figure as a companion CSV in tables/
 # Drafted with Claude Code for the Kiribati TB NSP situation analysis
-# Last modified: 2026-12-12
+# Last modified: 2026-12-13
 
 # Packages --------------------------------------------------------
 library(here)
@@ -72,6 +72,27 @@ save_plot_png_pdf(plot_child_bact(sa_tidy$child_share, sa_tidy$bact_share,
                   "fig_d_child_bact_st_oi", width = 24, height = 11)
 write_csv(sa_tidy$child_share, file.path(tables_dir, "fig_d_child_share.csv"))
 write_csv(sa_tidy$bact_share, file.path(tables_dir, "fig_d_bact_share.csv"))
+
+# I1-I4 Integration figures -------------------------------------------------
+message("-> I1-I4 integration figures")
+
+save_plot_png_pdf(plot_acf_change(sa_tidy$acf_change, sa_tidy$acf_years, caption_register),
+                  "fig_i1_acf_change_islands_villages", width = 28, height = 18)
+write_csv(sa_tidy$acf_change, file.path(tables_dir, "fig_i1_acf_change.csv"), na = "")
+
+save_plot_png_pdf(plot_reg_who(sa_tidy$reg_who_compare, caption_register),
+                  "fig_i2_register_vs_who", width = 30, height = 10)
+write_csv(sa_tidy$reg_who_compare, file.path(tables_dir, "fig_i2_register_vs_who.csv"), na = "")
+
+save_plot_png_pdf(plot_acf_timeline(sa_tidy$acf_monthly, sa_tidy$acf_programme, caption_register),
+                  "fig_i3_acf_timeline", width = 26, height = 18)
+write_csv(sa_tidy$acf_monthly, file.path(tables_dir, "fig_i3_monthly.csv"), na = "")
+write_csv(sa_tidy$acf_programme, file.path(tables_dir, "fig_i3_programme.csv"), na = "")
+
+save_plot_png_pdf(plot_age_gbd(sa_tidy$age_gbd_compare, sa_tidy$gbd_risks_age, caption_register),
+                  "fig_i4_age_gbd_risks", width = 30, height = 12)
+write_csv(sa_tidy$age_gbd_compare, file.path(tables_dir, "fig_i4_age_gbd.csv"), na = "")
+write_csv(sa_tidy$gbd_risks_age, file.path(tables_dir, "fig_i4_gbd_risks_age.csv"), na = "")
 
 # Annex C Data landscape -----------------------------------------------------
 message("-> Annex C data landscape")

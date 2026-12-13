@@ -2,7 +2,7 @@
 # Shared constants, helpers and data loaders for KI-TB-NSP-SA-data
 # Purpose: Read each source into a tidy tibble. Used by 01_load_data.R
 # Drafted with Claude Code for the Kiribati TB NSP situation analysis
-# Last modified: 2026-12-12
+# Last modified: 2026-12-13
 #
 # Design:
 # - Functions and constants only; no file writing
@@ -90,7 +90,8 @@ load_who_estimates_2025 <- function() {
 # Notified new and relapse cases, as reported to WHO
 load_who_notified <- function() {
   read_who("notifications") %>%
-    select(year, c_newinc, new_labconf, new_clindx, new_ep)
+    select(year, c_newinc, new_labconf, new_clindx, new_ep, ret_rel_labconf, ret_rel_clindx, ret_rel_ep,
+           pulm_labconf_new, pulm_labconf_rec, ep_newinc, matches("^newrel_[mf](04|514|014)$"))
 }
 
 # WHO estimated incidence by age, sex and risk factor (latest year only)
@@ -165,6 +166,22 @@ load_gbd_incidence <- function() {
       inc_100k = val_Rate, inc_100k_lo = lower_Rate, inc_100k_hi = upper_Rate,
       inc_num = val_Number, inc_num_lo = lower_Number, inc_num_hi = upper_Number
     )
+}
+
+# GBD TB incidence (number) by GBD age group, both sexes, from 2000
+load_gbd_incidence_age <- function() {
+  read_gbd_zip("gbd-tb-kiribati.zip") %>%
+    filter(measure == "Incidence", cause == "Tuberculosis", sex == "Both", metric == "Number",
+           !age %in% c("All ages", "Age-standardized"), year >= 2000) %>%
+    select(year, age, val, lower, upper)
+}
+
+# GBD % of TB deaths attributable to individual risks by age group, both sexes
+load_gbd_risks_age <- function() {
+  read_gbd_zip("gbd-tb-risks-individual-kiribati.zip") %>%
+    filter(sex == "Both", metric == "Percent", measure == "Deaths",
+           !age %in% c("All ages", "Age-standardized"), rei != "All risk factors") %>%
+    select(year, age, rei, val, lower, upper)
 }
 
 # GBD % of TB deaths attributable to individual risks, both sexes, all ages

@@ -3,7 +3,7 @@
 # Purpose: Join and derive the analysis tables behind each SA figure, and save
 #          them as one list in data-processed/sa_tidy.qs2
 # Drafted with Claude Code for the Kiribati TB NSP situation analysis
-# Last modified: 2026-12-12
+# Last modified: 2026-12-13
 
 # Packages --------------------------------------------------------
 library(here)
@@ -13,6 +13,9 @@ library(qs2)
 source(here("R", "functions_all.R"))
 
 sa_inputs <- qs_read(here("data-processed", "sa_inputs.qs2"))
+
+# Trailing mean over k values (NA until k values are available)
+slider_mean <- function(x, k) as.numeric(stats::filter(x, rep(1 / k, k), sides = 1))
 
 # Settings ------------------------------------------------------------
 
@@ -151,6 +154,130 @@ who_child_share <- sa_inputs$who_incidence_age %>%
   filter(sex == "a", risk_factor == "all", age_group %in% c("0-14", "15plus")) %>%
   summarise(year = first(year), pct = best[age_group == "0-14"] / sum(best) * 100)
 
+# Integration figures (I1-I4) ------------------------------------------------------
+# Register tables carry all registered cases (every case type) unless stated
+
+acf_pre_years <- 2019:2022   # before continuous PEARL ACF
+acf_on_years  <- 2023:2024   # ACF years with complete register data
+
+## I1 Island and village CNR before and during ACF, and distance ----
+
+# Great-circle distance (km) from South Tarawa
+dist_km <- function(lat, lon, lat0, lon0) {
+  rad <- pi / 180
+  6371 * acos(pmin(1, sin(lat * rad) * sin(lat0 * rad) +
+                     cos(lat * rad) * cos(lat0 * rad) * cos((lon - lon0) * rad)))
+}
+st_coord <- filter(sa_inputs$island_coords, island == "South Tarawa")
+
+island_distance <- sa_inputs$island_coords %>%
+  mutate(distance_km = dist_km(lat, lon, st_coord$lat, st_coord$lon)) %>%
+  select(island, distance_km)
+
+acf_change <- sa_inputs$reg_geography %>%
+  filter(geo_level %in% c("island", "village"), sex == "total", measure == "cnr_per_100k",
+         year %in% c(acf_pre_years, acf_on_years)) %>%
+  mutate(period = if_else(year %in% acf_on_years, "acf", "pre")) %>%
+  group_by(geo_level, geo, period) %>%
+  summarise(n = sum(numerator), pop = mean(denominator), py = sum(denominator), .groups = "drop") %>%
+  mutate(cnr = n / py * 1e5) %>%
+  pivot_wider(names_from = period, values_from = c(n, pop, py, cnr)) %>%
+  left_join(island_lookup %>% select(name_variant, island), by = c("geo" = "name_variant")) %>%
+  mutate(island = if_else(geo_level == "village", NA_character_, island),
+         name = if_else(geo_level == "village", str_to_title(geo), island)) %>%
+  left_join(island_divisions %>% select(island, division_hies), by = "island") %>%
+  mutate(group = case_when(geo_level == "village" ~ "South Tarawa villages",
+                           island == "South Tarawa" ~ "South Tarawa villages",
+                           TRUE ~ paste0(str_to_title(division_hies), " (outer islands)")),
+         name = if_else(island %in% "South Tarawa", "South Tarawa (all)", name),
+         ratio = cnr_acf / cnr_pre) %>%
+  left_join(island_distance, by = "island") %>%
+  filter(pop_pre >= min_island_pop)
+
+## I2 Register vs WHO: the same quantities from two sources ----
+
+reg_nat <- function(d, ...) d %>% filter(sex == "total", measure == "notifications", ...)
+
+reg_who_compare <- bind_rows(
+  reg_nat(sa_inputs$reg_case_type, case_type %in% c("new", "relapse")) %>%
+    group_by(year) %>% summarise(register = sum(value)) %>% mutate(indicator = "New and relapse"),
+  reg_nat(sa_inputs$reg_age_sex, child_0_14 %in% TRUE) %>%
+    group_by(year) %>% summarise(register = sum(value)) %>% mutate(indicator = "Children 0-14"),
+  reg_nat(sa_inputs$reg_bact_site, bact_status == "bc", site == "ptb") %>%
+    transmute(year, register = value, indicator = "Pulmonary, bact-confirmed"),
+  reg_nat(sa_inputs$reg_bact_site, bact_status == "all", site == "eptb") %>%
+    transmute(year, register = value, indicator = "Extrapulmonary"),
+  reg_nat(sa_inputs$reg_case_type, case_type == "relapse") %>%
+    transmute(year, register = value, indicator = "Relapse")
+) %>%
+  left_join(
+    sa_inputs$who_notified %>%
+      transmute(year,
+                `New and relapse` = c_newinc,
+                `Children 0-14` = coalesce(newrel_m014, newrel_m04 + newrel_m514) + coalesce(newrel_f014, newrel_f04 + newrel_f514),
+                `Pulmonary, bact-confirmed` = coalesce(new_labconf, pulm_labconf_new) + coalesce(ret_rel_labconf, pulm_labconf_rec, 0),
+                `Extrapulmonary` = coalesce(new_ep, ep_newinc) + coalesce(ret_rel_ep, 0),
+                Relapse = ret_rel_labconf + ret_rel_clindx + ret_rel_ep) %>%
+      pivot_longer(-year, names_to = "indicator", values_to = "who"),
+    by = c("year", "indicator")
+  ) %>%
+  filter(year >= 2013) %>%
+  mutate(indicator = factor(indicator, c("New and relapse", "Children 0-14", "Pulmonary, bact-confirmed",
+                                         "Extrapulmonary", "Relapse")),
+         diff_pct = (register - who) / who * 100)
+
+## I3 ACF timeline: monthly register counts and WHO programme counts ----
+
+# Months after the last register entry are zero-filled in the source table
+last_month <- max(sa_inputs$reg_monthly$month_date[sa_inputs$reg_monthly$n > 0])
+
+acf_monthly <- sa_inputs$reg_monthly %>%
+  filter(month_date >= as.Date("2018-01-01"), month_date <= last_month) %>%
+  arrange(month_date) %>%
+  mutate(roll12 = slider_mean(n, 12))
+
+acf_programme <- full_join(
+  sa_inputs$who_explore$contact_tpt %>%
+    filter(iso3 == "KIR") %>%
+    select(year, `Cases found by screening` = newinc_from_screen,
+           `Household contacts screened` = newinc_con_screen,
+           `People started on short TPT` = prevtx_short_rifamycin),
+  sa_inputs$who_explore$labs %>%
+    filter(iso3 == "KIR") %>%
+    select(year, `Xpert tests performed` = m_wrd_tests_performed),
+  by = "year"
+) %>%
+  filter(year >= 2018) %>%
+  pivot_longer(-year, names_to = "indicator", values_to = "value") %>%
+  filter(!is.na(value)) %>%
+  mutate(date = as.Date(paste0(year, "-07-01")))
+
+## I4 Notified vs GBD-estimated incidence by age, and risks by age ----
+
+age_broad <- tibble(
+  age = c("0-4", "5-14", "15-24", "25-34", "35-44", "45-54", "55-64", "65+",
+          "<5 years", "5-9 years", "10-14 years", "15-19 years", "20-54 years", "55+ years"),
+  age_broad = c("0-14", "0-14", "15-54", "15-54", "15-54", "15-54", "55+", "55+",
+                "0-14", "0-14", "0-14", "15-54", "15-54", "55+")
+)
+
+age_gbd_compare <- reg_nat(sa_inputs$reg_age_sex) %>%
+  inner_join(age_broad, by = c("age_group" = "age")) %>%
+  group_by(year, age_broad) %>%
+  summarise(notified = sum(value), .groups = "drop") %>%
+  inner_join(sa_inputs$gbd_incidence_age %>%
+               inner_join(age_broad, by = "age") %>%
+               group_by(year, age_broad) %>%
+               summarise(gbd = sum(val), gbd_lo = sum(lower), gbd_hi = sum(upper), .groups = "drop"),
+             by = c("year", "age_broad")) %>%
+  mutate(ratio = notified / gbd)
+
+gbd_risks_age <- sa_inputs$gbd_risks_age %>%
+  filter(rei %in% c("High fasting plasma glucose", "High body-mass index")) %>%
+  mutate(rei = recode(rei, "High fasting plasma glucose" = "Diabetes (high fasting glucose)",
+                      "High body-mass index" = "High BMI"),
+         age = str_remove(age, " years"))
+
 # Save ---------------------------------------------------------------------------------
 
 sa_tidy <- list(
@@ -165,7 +292,14 @@ sa_tidy <- list(
   child_share       = child_share,
   bact_share        = bact_share,
   who_child_share   = who_child_share,
-  landscape         = sa_inputs$landscape
+  landscape         = sa_inputs$landscape,
+  acf_change        = acf_change,
+  acf_years         = list(pre = acf_pre_years, acf = acf_on_years),
+  reg_who_compare   = reg_who_compare,
+  acf_monthly       = acf_monthly,
+  acf_programme     = acf_programme,
+  age_gbd_compare   = age_gbd_compare,
+  gbd_risks_age     = gbd_risks_age
 )
 
 qs_save(sa_tidy, here("data-processed", "sa_tidy.qs2"))
