@@ -10,6 +10,7 @@ format:
     toc: true
     toc-location: left
     toc-depth: 4
+    toc-expand: true
     toc-title: "Sections"
     theme: cosmo
     fontsize: 1rem
