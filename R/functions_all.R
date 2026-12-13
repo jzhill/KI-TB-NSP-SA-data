@@ -111,6 +111,19 @@ load_who_incidence_age_2025 <- function() {
     select(year, age_group, sex, risk_factor, best, lo, hi)
 }
 
+# WHO estimated incidence by age, 2025 report round, every year 2000-2024: the
+# age-sex disaggregation output in the report's code repository (the database
+# files hold the latest year only). Kiribati, both sexes
+load_who_incidence_age_series_2025 <- function() {
+  path <- get_cached_file("https://raw.githubusercontent.com/GTB-TME/gtbreport2025/main/disaggregation/output/db_estimates_country_all.Rdata",
+                          "who-gtbreport2025")
+  e <- new.env()
+  load(path, envir = e)
+  as_tibble(e$db_estimates_country_all) %>%
+    filter(iso3 == "KIR", measure == "inc", unit == "num", sex == "a") %>%
+    select(year, age_group, best, lo, hi)
+}
+
 # FAO prevalence of undernourishment (% of population), via the World Bank API.
 # This is the undernutrition exposure WHO uses for its attributable cases
 load_undernourishment <- function() {

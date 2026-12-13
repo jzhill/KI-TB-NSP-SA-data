@@ -60,7 +60,7 @@ data-processed/, outputs/, figures/, reports/   generated, gitignored
 | F-c | 5 | STEPS 2015-16 risk factor prevalence (FAO undernourishment for undernutrition) beside WHO (% of incident TB) and GBD 2023 (% of TB deaths) attributable fractions | STEPS, GBD, WHO | Done; STEPS values to verify against the full report |
 | F-d | 5, 9 | Child share (0-9 by South Tarawa and outer islands; national 0-14 vs WHO expected child share) and bacteriological confirmation | Register (plot_trend_child, plot_trend_bc, by_age_sex_year), WHO | Code aligned to real tables |
 | Register vs WHO | 12 | Register against WHO for the same counts (new and relapse, relapses, bacteriologically confirmed, extrapulmonary, children) | Register (case_type_year, by_bact_site_year, by_age_sex_year), WHO | Done |
-| Age vs estimates | 5 | Notified / estimated incidence by broad age: GBD 2023 (every year) and WHO (latest year of the 2025 and 2026 rounds) | Register (by_age_sex_year), GBD, WHO | Done |
+| Age vs estimates | 5 | Notified / estimated incidence by broad age: GBD 2023 (2000-2023) and WHO (2025 round 2000-2024 from the report code repository; 2026 round latest year) | Register (by_age_sex_year), GBD, WHO | Done |
 | WHO programme counts | 7 | Screening yield, contacts evaluated, short TPT and Xpert tests reported to WHO, with the year WHO began collecting each and years not reported | WHO | Done |
 | Monthly registrations | 7 | Monthly registrations with 12-month average and a month-by-year seasonality grid | Register (plot_trend_monthly) | Exploratory |
 | Diabetes by age | 8 | GBD % of TB deaths attributable to high fasting glucose by age, beside WHO % of adult incident TB attributable to diabetes | GBD, WHO | Exploratory |

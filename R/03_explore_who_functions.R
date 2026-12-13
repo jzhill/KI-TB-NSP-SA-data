@@ -314,7 +314,7 @@ plot_x_age_gap <- function(d) {
          subtitle = paste("Labels: notified as % of estimated. Every age-sex band is 50%: WHO splits the Kiribati incidence estimate in proportion to",
                           "\nnotifications, so the age-sex estimates cannot show where cases are missed (children, older men). Local data are needed for that."),
          x = "New and relapse TB", y = NULL,
-         caption = caption_who("notifications; age-sex estimates", "Read with X11: national incidence is itself about twice notifications.")) +
+         caption = caption_who("notifications; age-sex estimates", "Read with figure 2.1: national incidence is itself about twice notifications.")) +
     theme_sa() + theme(legend.position = "none", panel.grid.major.x = element_line(colour = "grey92"))
 }
 

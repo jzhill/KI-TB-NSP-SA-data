@@ -135,8 +135,8 @@ build_incidence_key_years <- function(incidence_compare, years = c(2015, 2019, 2
 plot_subnational <- function(island_cnr, division_cnr, cnr_years, min_island_pop, caption_register) {
   yr_lab <- paste0(min(cnr_years), "-", max(cnr_years))
 
-  island_panel <- function(x, x_text, title, x_lab, log_x = FALSE) {
-    p <- ggplot(island_cnr, aes(.data[[x]], cnr)) +
+  island_panel <- function(d, x, x_text, title, x_lab, log_x = FALSE) {
+    p <- ggplot(d, aes(.data[[x]], cnr)) +
       geom_point_interactive(aes(size = population, colour = oi_st, shape = census_flag, data_id = island,
                                  tooltip = tip(paste0("<b>", island, "</b> (", division_hies, ")"),
                                                paste0("CNR ", round(cnr), " per 100,000"),
@@ -158,10 +158,21 @@ plot_subnational <- function(island_cnr, division_cnr, cnr_years, min_island_pop
              size = guide_legend(order = 3, title.position = "top"))
     if (log_x) p + scale_x_log10(labels = label_comma()) else p
   }
-  p_island <- island_panel("persons_per_household",
-                           paste0(round(island_cnr$persons_per_household, 1), " persons per household"),
-                           "Islands: CNR and household crowding", "Persons per private household (census 2020)")
-  p_density <- island_panel("density_per_km2",
+  # Census household sizes above 10 (Aranuka) would stretch the axis: shown as an edge marker instead
+  crowd_main <- filter(island_cnr, persons_per_household <= 10)
+  crowd_out  <- filter(island_cnr, persons_per_household > 10)
+  x_edge <- max(crowd_main$persons_per_household) + 0.6
+  p_island <- island_panel(crowd_main, "persons_per_household",
+                           paste0(round(crowd_main$persons_per_household, 1), " persons per household"),
+                           "Islands: CNR and household crowding", "Persons per private household (census 2020)") +
+    geom_point_interactive(data = crowd_out, aes(x = x_edge, y = cnr, data_id = island,
+                                                 tooltip = tip(paste0("<b>", island, "</b> (outlier, off scale)"),
+                                                               paste0("CNR ", round(cnr), " per 100,000"),
+                                                               paste0(round(persons_per_household, 1), " persons per household: census value to check"))),
+                           shape = 62, size = 5, colour = pal_sa[["oi"]], inherit.aes = FALSE) +
+    geom_text(data = crowd_out, aes(x = x_edge, y = cnr, label = paste0(island, "\n", round(persons_per_household, 1), " per household")),
+              hjust = 1.15, size = 2.3, colour = "grey25", lineheight = 0.9, inherit.aes = FALSE)
+  p_density <- island_panel(island_cnr, "density_per_km2",
                             paste0(comma(round(island_cnr$density_per_km2)), " people per km2"),
                             "Islands: CNR and population density", "People per km2, census 2020 (log scale)",
                             log_x = TRUE)
@@ -190,7 +201,7 @@ plot_subnational <- function(island_cnr, division_cnr, cnr_years, min_island_pop
         caption_register, "\nCNR pooled over ", yr_lab,
         "; island populations are modelled, so CNRs are indicative. Islands under ",
         min_island_pop, " people omitted.\n",
-        "Hollow points: census persons-per-household values that look implausible and need checking. South Tarawa includes Betio. ",
+        "Hollow points: census persons-per-household values that look implausible and need checking; > marks an island off the crowding scale.\nSouth Tarawa includes Betio. ",
         "The HIES report has no poverty measure, so median expenditure is used.\n",
         "Sources: NTP TB register (aggregate tables); KNSO 2020 census island profile; Kiribati HIES 2019-20 (Table 63)."
       ),
@@ -448,24 +459,25 @@ plot_age_estimates <- function(age_gbd_compare, age_who_compare, caption_registe
     theme_sa(9)
   p_who <- ggplot(age_who_compare, aes(year, ratio, colour = age_broad)) +
     geom_hline(yintercept = 1, colour = "grey40") +
-    geom_point_interactive(aes(tooltip = tip(paste0("<b>Aged ", age_broad, ", ", year, "</b> (", round, ")"),
+    geom_line(data = ~ filter(.x, round == "WHO 2025 report"), linewidth = 0.7) +
+    geom_point_interactive(aes(shape = round,
+                               tooltip = tip(paste0("<b>Aged ", age_broad, ", ", year, "</b> (", round, ")"),
                                              paste0("Notified: ", notified, " (", notified_source, ")"),
-                                             paste0("WHO incidence: ", who, " (", who_lo, "-", who_hi, ")"),
+                                             paste0("WHO incidence: ", round(who), " (", round(who_lo), "-", round(who_hi), ")"),
                                              paste0("Ratio: ", number(ratio, 0.01))),
-                               data_id = paste("who", age_broad, year)),
-                           size = 2.2, position = position_dodge(width = 0.6)) +
-    annotate("text", x = 2001, y = y_max * 0.85, hjust = 0, size = 2.6, colour = "grey30",
-             label = "WHO publishes age-specific estimates for the latest year of each report round only") +
+                               data_id = paste("who", round, age_broad, year)), size = 1.8) +
     scale_colour_manual(values = cols_age, name = "Age") +
+    scale_shape_manual(values = c(16, 17), name = NULL) +
     scale_y_continuous(limits = c(0, y_max), expand = expansion(0)) + x_scale +
     labs(title = "Notified / WHO estimated incidence", x = NULL, y = "Ratio (1 = notified equals estimate)") +
     theme_sa(9) + theme(legend.title = element_text())
   (p_gbd / p_who) +
     plot_annotation(
       title = "Notified TB against estimated incidence, by age: GBD and WHO",
-      caption = paste0(caption_register, "\nNotified: all registered cases by age (register); for years the register does not cover, new and relapse cases by age as reported to WHO.\n",
-                       "GBD 2023 incidence (new and relapse episodes) summed to the same broad age groups; GBD estimates end in 2023.\n",
-                       "Sources: NTP TB register (aggregate tables); IHME GBD 2023 Results tool; WHO Global TB database (2025 and ", who_report_year, " rounds)."),
+      caption = paste0(caption_register, "\nNotified: all registered cases by age (register); for years it does not cover,\nnew and relapse cases by age as reported to WHO.\n",
+                       "GBD 2023 incidence (new and relapse episodes) summed to the same broad age groups; ends 2023.\n",
+                       "WHO 2025 round: age split for 2000-2024 (github.com/GTB-TME/gtbreport2025); ", who_report_year, " round: ", who_report_year - 1, " only.\n",
+                       "Sources: NTP TB register (aggregate tables); IHME GBD 2023 Results tool; WHO Global TB database."),
       theme = theme_sa() + theme(plot.title = element_text(face = "bold", size = 12))
     )
 }

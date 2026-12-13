@@ -252,7 +252,7 @@ age_gbd_compare <- reg_age_broad %>%
              by = c("year", "age_broad")) %>%
   mutate(ratio = notified / gbd)
 
-# WHO publishes age-specific estimates for the latest year of each round only.
+# WHO age-specific estimates against notifications.
 # Notified: register where it covers the year, otherwise as reported to WHO
 who_notified_age <- sa_inputs$who_notified %>%
   transmute(year,
@@ -262,9 +262,15 @@ who_notified_age <- sa_inputs$who_notified %>%
             `55+` = newrel_m5564 + newrel_m65 + newrel_f5564 + newrel_f65) %>%
   pivot_longer(-year, names_to = "age_broad", values_to = "who_reported")
 
-age_who_compare <- bind_rows(sa_inputs$who_incidence_age_2025 %>% mutate(round = "WHO 2025 report"),
-                             sa_inputs$who_incidence_age %>% mutate(round = paste("WHO", who_report_year, "report"))) %>%
-  filter(sex == "a", risk_factor == "all") %>%
+# 2025 round: every year 2000-2024 (disaggregation output); current round:
+# latest year only
+age_who_compare <- bind_rows(
+  sa_inputs$who_incidence_age_series_2025 %>% mutate(round = "WHO 2025 report"),
+  sa_inputs$who_incidence_age %>%
+    filter(sex == "a", risk_factor == "all") %>%
+    select(year, age_group, best, lo, hi) %>%
+    mutate(round = paste("WHO", who_report_year, "report"))
+) %>%
   inner_join(age_broad, by = c("age_group" = "age")) %>%
   group_by(round, year, age_broad) %>%
   summarise(who = sum(best), who_lo = sum(lo), who_hi = sum(hi), .groups = "drop") %>%
@@ -272,7 +278,8 @@ age_who_compare <- bind_rows(sa_inputs$who_incidence_age_2025 %>% mutate(round =
   left_join(who_notified_age, by = c("year", "age_broad")) %>%
   mutate(notified = coalesce(register, who_reported),
          notified_source = if_else(is.na(register), "as reported to WHO", "NTP register"),
-         ratio = notified / who)
+         ratio = notified / who) %>%
+  filter(!is.na(ratio))
 
 ## Diabetes and TB by age: GBD against WHO ----
 
