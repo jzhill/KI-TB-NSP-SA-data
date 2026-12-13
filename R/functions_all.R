@@ -91,7 +91,7 @@ load_who_estimates_2025 <- function() {
 load_who_notified <- function() {
   read_who("notifications") %>%
     select(year, c_newinc, new_labconf, new_clindx, new_ep, ret_rel_labconf, ret_rel_clindx, ret_rel_ep,
-           pulm_labconf_new, pulm_labconf_rec, ep_newinc, matches("^newrel_[mf](04|514|014)$"))
+           pulm_labconf_new, pulm_labconf_rec, ep_newinc, matches("^newrel_[mf](04|514|014|1524|2534|3544|4554|5564|65)$"))
 }
 
 # WHO estimated incidence by age, sex and risk factor (latest year only)
@@ -100,6 +100,31 @@ load_who_incidence_age <- function() {
   read_who("estimates_age") %>%
     filter(measure == "inc", unit == "num") %>%
     select(year, age_group, sex, risk_factor, best, lo, hi)
+}
+
+
+# Same, 2025 report round (year 2024; committed, see data-raw/who-gtb-2025round/PROVENANCE.md)
+load_who_incidence_age_2025 <- function() {
+  read_csv(here("data-raw", "who-gtb-2025round", "estimates_age_sex_2025round_KIR_extranet_2026-12-13.csv"),
+           show_col_types = FALSE) %>%
+    filter(measure == "inc", unit == "num") %>%
+    select(year, age_group, sex, risk_factor, best, lo, hi)
+}
+
+# FAO prevalence of undernourishment (% of population), via the World Bank API.
+# This is the undernutrition exposure WHO uses for its attributable cases
+load_undernourishment <- function() {
+  url <- "https://api.worldbank.org/v2/country/KIR/indicator/SN.ITK.DEFC.ZS?format=json&per_page=100"
+  dest <- file.path(cache_dir, "world-bank", "SN.ITK.DEFC.ZS_KIR.json")
+  dir.create(dirname(dest), recursive = TRUE, showWarnings = FALSE)
+  if (!file.exists(dest)) {
+    message("Downloading ", url)
+    download.file(url, dest, mode = "wb", quiet = TRUE)
+  }
+  jsonlite::fromJSON(dest)[[2]] %>%
+    as_tibble() %>%
+    transmute(year = as.integer(date), value) %>%
+    filter(!is.na(value))
 }
 
 

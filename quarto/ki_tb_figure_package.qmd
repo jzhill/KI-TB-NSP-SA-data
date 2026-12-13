@@ -1,6 +1,6 @@
 ---
 title: "Kiribati TB: figure package"
-subtitle: "Integrated and exploratory figures from the KI-TB-NSP-SA-data repository"
+subtitle: "Main, WHO data and exploratory figures from the KI-TB-NSP-SA-data repository"
 date: today
 date-format: "D MMMM YYYY"
 lang: en-AU
@@ -9,7 +9,7 @@ format:
     embed-resources: true
     toc: true
     toc-location: left
-    toc-depth: 2
+    toc-depth: 4
     toc-title: "Sections"
     theme: cosmo
     fontsize: 1rem
@@ -73,64 +73,53 @@ if (is_dummy) {
 }
 ```
 
+
 ```{css}
 .girafe_container_std { max-width: 1150px; }
+h2 { margin-top: 3rem; padding: 0.5rem 0.8rem; background: #1f3a5f; color: #fff; border-radius: 4px; font-size: 1.6rem; }
+h3 { margin-top: 2.2rem; padding-bottom: 0.25rem; border-bottom: 2px solid #1f3a5f; color: #1f3a5f; font-size: 1.25rem; }
+h4 { margin-top: 1.8rem; font-size: 1.05rem; font-weight: 700; color: #222; }
+#TOC .nav-link { font-size: 0.85rem; }
 ```
 
 ## How to read this package
 
-Hover over any point, bar or cell to see its values; similar marks fade so the one under the cursor stands out. The toolbar at the top right of each figure saves it as a PNG. Figures marked **F** are the integrated figures behind the situation analysis; figures marked **I** bring several sources together in one view; figures marked **X** are exploratory candidates from the full WHO Global TB database, each with a note on whether the pattern looks like a **reporting artefact**, a **signal** to check, a **gap** or a **strength**. Notes are working interpretations, not findings.
+Hover over any point, bar or cell to see its values; similar marks fade so the one under the cursor stands out. The toolbar at the top right of each figure saves it as a PNG. Notes under each figure are working interpretations, not findings, and say whether a pattern looks like a **reporting artefact**, a **signal** to check, a **gap** or a **strength**.
 
-Sources: WHO Global TB database (`r who_report_year` release; laboratory data from the WHO TB data download service), IHME GBD 2023, KNSO 2020 census, HIES 2019-20, STEPS 2015-16 and the NTP TB register (aggregate tables).
+- **Section 1, main figures:** the integrated figures behind the situation analysis.
+- **Section 2, WHO Global TB data:** what Kiribati reports to WHO every year, much of which never reaches a report, checked against the register and GBD where possible.
+- **Section 3, additional exploration:** ideas from other sources, not yet settled.
 
-## Burden and estimates
+Sources: WHO Global TB database (`r who_report_year` release; 2025 release for earlier estimates; laboratory data from the WHO TB data download service), IHME GBD 2023, FAO (via World Bank), KNSO 2020 census, HIES 2019-20, STEPS 2015-16 and the NTP TB register (aggregate tables).
 
-### F-a Notified TB and estimated incidence
+## 1 Main figures
+
+#### 1.1 Notified TB and estimated incidence
 
 ```{r fa}
 show_fig(plot_incidence_compare(sa_tidy$incidence_compare), 17 * 1.3, 11 * 1.3)
 ```
 
-Notification rates against WHO (two report rounds) and GBD estimates, with the Nanikai pilot and PEARL ACF marked.
+Notification rates against WHO (two report rounds) and GBD estimates.
 
-### X11 WHO incidence is anchored to notifications
-
-```{r x11}
-fig_x(build_x_cdr, plot_x_cdr, 24, 10)
-```
-
-**Method artefact.** WHO holds treatment coverage at about 50% in almost every year, so estimated incidence is about twice notifications, and the ACF rise in notifications reappears as a rise in "incidence".
-
-### X07 Notified versus estimated incidence by age and sex
-
-```{r x07}
-fig_x(build_x_age_gap, plot_x_age_gap, 22, 13)
-```
-
-**Method artefact.** Every age-sex band is exactly 50% notified: WHO splits incidence in proportion to notifications, so the age-sex estimates cannot show where cases are missed.
-
-## Where TB is, and who is at risk
-
-### F-b Notified TB by island and division
+#### 1.2 Notified TB by island and division
 
 ```{r fb}
 show_fig(plot_subnational(sa_tidy$island_cnr, sa_tidy$division_cnr, sa_tidy$cnr_years,
-                          sa_tidy$min_island_pop, caption_register), 26, 12)
+                          sa_tidy$min_island_pop, caption_register), 34, 13)
 ```
 
-Island case notification rates against census household crowding, and division rates against HIES household expenditure.
+Island case notification rates against census household crowding and population density (log scale), and division rates against HIES household expenditure.
 
-### F-c Risk factors and attributable fractions
+#### 1.3 Risk factors and attributable fractions
 
 ```{r fc}
-show_fig(plot_risk_factors(sa_tidy$risk_prevalence, sa_tidy$risk_attributable), 24, 11)
+show_fig(plot_risk_factors(sa_tidy$risk_prevalence, sa_tidy$risk_attributable, sa_tidy$undernourishment_year), 24, 11)
 ```
 
-STEPS risk factor prevalence beside the WHO and GBD shares of TB attributable to each risk.
+Risk factor prevalence (STEPS; FAO for undernourishment) beside the WHO and GBD shares of TB attributable to each risk, row for row.
 
-## Child TB
-
-### F-d Child TB and bacteriological confirmation
+#### 1.4 Child TB and bacteriological confirmation
 
 ```{r fd}
 show_fig(plot_child_bact(sa_tidy$child_share, sa_tidy$bact_share, sa_tidy$who_child_share,
@@ -139,133 +128,41 @@ show_fig(plot_child_bact(sa_tidy$child_share, sa_tidy$bact_share, sa_tidy$who_ch
 
 Child share and bacteriological confirmation, South Tarawa against outer islands, from the register.
 
-### X06 Child TB by age band
+## 2 WHO Global TB data
 
-```{r x06}
-fig_x(build_x_child, plot_x_child, 26, 11)
+### Estimates
+
+#### 2.1 WHO incidence is anchored to notifications
+
+```{r x11}
+fig_x(build_x_cdr, plot_x_cdr, 24, 10)
 ```
 
-**Signal to check.** Child share was 23-34% (2013-16), 14-19% (2017-22) and 30-32% (2023-24). The 2017 drop is unexplained, and 2024 was reported only as 0-14, so the under-5 group is lost for that year.
+**Method artefact.** WHO holds treatment coverage at about 50% in almost every year, so estimated incidence is about twice notifications, and the ACF rise in notifications reappears as a rise in "incidence".
 
-## Diagnosis and laboratory
+#### 2.2 Notified versus estimated incidence by age and sex
 
-### X01 Xpert testing volume and positivity
-
-```{r x01}
-fig_x(build_x_xpert, plot_x_xpert, 26, 11)
+```{r x07}
+fig_x(build_x_age_gap, plot_x_age_gap, 22, 13)
 ```
 
-**Likely artefact.** 2023 shows 395 tests at 64% positivity against 1,700-2,200 tests at 9-12% in other years, while positives track confirmed cases.
+**Method artefact.** Every age-sex band is exactly 50% notified: WHO splits incidence in proportion to notifications, so the age-sex estimates cannot show where cases are missed.
 
-### X02 Rifampicin resistance testing
+#### 2.3 Notified TB by age against GBD and WHO estimates
 
-```{r x02}
-fig_x(build_x_rr_testing, plot_x_rr_testing, 22, 11)
+```{r}
+show_fig(plot_age_estimates(sa_tidy$age_gbd_compare, sa_tidy$age_who_compare, caption_register), 20, 18)
 ```
 
-**Likely artefact.** Near-complete in 2018-23, then 2 of 246 in 2024 despite about 2,000 Xpert tests.
+Notifications divided by estimated incidence for three broad age groups: GBD 2023 for every year, WHO for the single year each report round publishes by age.
 
-### X08 New cases by diagnostic basis
+**Method contrast.** A ratio above 1 means more cases were notified than the model says occur, so the model's age pattern is too low for that group rather than showing where cases are missed. WHO's ratio sits at about 0.5 in every age group because its age split follows notifications (figure 2.2).
 
-```{r x08}
-fig_x(build_x_dx_basis, plot_x_dx_basis, 24, 12)
-```
+### Data quality and reporting
 
-**Signal.** Extrapulmonary TB has been 15-50% of new cases for 25 years; pulmonary confirmation fell from about 80% (2020-21) to 55-58% (2024-25).
+#### 2.4 Register against what Kiribati reports to WHO
 
-### X16 Laboratory capacity reported to WHO
-
-```{r x16}
-fig_x(build_x_lab_capacity, plot_x_lab_capacity, 24, 11)
-```
-
-**Gap.** No culture, no Xpert site passing EQA since 2019, no electronic results or LMIS; isoniazid and fluoroquinolone testing first reported in 2024.
-
-## Case finding, contacts and TPT
-
-### X03 Household contact cascade
-
-```{r x03}
-fig_x(build_x_contacts, plot_x_contacts, 28, 14)
-```
-
-**Artefact and signal.** Screening coverage jumps from 1-2% to 91-100%, which looks like a definition change; only 16-24 contacts with TB a year, and TPT reaches 14-30% of contacts.
-
-### X04 Cases found through screening
-
-```{r x04}
-fig_x(build_x_screen_yield, plot_x_screen_yield, 22, 9)
-```
-
-**Signal to check.** 120 cases (21%) from screening in 2023 but 37 (6%) in 2024, a year of continuous ACF.
-
-### X05 TPT: household contacts versus everyone
-
-```{r x05}
-fig_x(build_x_tpt, plot_x_tpt, 22, 12)
-```
-
-**Strength.** 1,337 people started short rifamycin TPT in 2024, of whom only 338 were household contacts.
-
-### X09 Relapses by diagnostic basis
-
-```{r x09}
-fig_x(build_x_relapse, plot_x_relapse, 22, 11)
-```
-
-**Signal to check.** Clinically diagnosed relapses rose from 0-3 a year to 12 (2023) and 20 (2024), then 3 in 2025.
-
-## Treatment outcomes and HIV
-
-### X10 Outcomes and deaths on treatment
-
-```{r x10}
-fig_x(build_x_outcomes, plot_x_outcomes, 26, 12)
-```
-
-**Signal.** Deaths on treatment swing between about 4% and 9% of the cohort; in 2020-23 they sat close to WHO's estimate of all TB deaths.
-
-### X12 HIV test coverage
-
-```{r x12}
-fig_x(build_x_hiv, plot_x_hiv, 22, 11)
-```
-
-**Gap.** HIV status known for about 35-80% of notified patients since 2009, with no gain from ACF.
-
-## Programme, funding and data quality
-
-### X13 What Kiribati reports to WHO, and how
-
-```{r x13}
-fig_x(build_x_reporting, plot_x_reporting, 22, 18)
-```
-
-**Data quality.** Cost, hospital-stay and many budget values are carried forward unchanged; budget and spending have gap years.
-
-### X14 Funding received and budget
-
-```{r x14}
-fig_x(build_x_funding, plot_x_funding, 22, 12)
-```
-
-**Gap.** Domestic funding appears only from 2021; budget is missing or zero for 2017, 2023 and 2026, and spending for 2019, 2022 and 2025.
-
-## Integrating sources
-
-### I1 Where notifications rose with ACF
-
-```{r i1}
-show_fig(plot_acf_change(sa_tidy$acf_change, sa_tidy$acf_years, caption_register), 28, 18)
-```
-
-Island and South Tarawa village notification rates in 2023-24 against 2019-22 (KNSO 2020 census denominators), with each island's distance from South Tarawa.
-
-**What to look for.** Whether the 2023-24 rise is spread across islands or concentrated where ACF went, and whether it grows or shrinks with distance from South Tarawa. Islands and villages with small populations rest on few cases: check the counts in the tooltip before reading a ratio.
-
-### I2 Register against what Kiribati reports to WHO
-
-```{r i2}
+```{r}
 show_fig(plot_reg_who(sa_tidy$reg_who_compare, caption_register), 30, 10)
 ```
 
@@ -273,32 +170,158 @@ The same counts from the NTP register and from the WHO database, year by year.
 
 **What to look for.** Years and indicators where the register and WHO disagree by more than a few per cent: each is either a reporting correction or a register change, and both are worth knowing before WHO series are used for targets.
 
-### I3 Case finding before and during ACF
+#### 2.5 What Kiribati reports to WHO, and how
 
-```{r i3}
-show_fig(plot_acf_timeline(sa_tidy$acf_monthly, sa_tidy$acf_programme, caption_register), 26, 18)
+```{r x13}
+fig_x(build_x_reporting, plot_x_reporting, 22, 18)
 ```
 
-Monthly registrations from the register, lined up with the annual screening, contact, TPT and Xpert counts reported to WHO.
+**Data quality.** Cost, hospital-stay and many budget values are carried forward unchanged; budget and spending have gap years.
 
-**What to look for.** How far the monthly level moved with the Nanikai pilot and with ACF, and whether WHO's annual programme counts move with it. WHO's cases found by screening fall from 120 (2023) to 37 (2024), and Xpert tests dip to 395 in 2023 against about 1,700-2,200 in other years, which looks like a **reporting artefact**.
+### Child TB
 
-### I4 Notified TB by age against GBD, and metabolic risks
+#### 2.6 Child TB by age band
 
-```{r i4}
-show_fig(plot_age_gbd(sa_tidy$age_gbd_compare, sa_tidy$gbd_risks_age, caption_register), 30, 12)
+```{r x06}
+fig_x(build_x_child, plot_x_child, 26, 11)
 ```
 
-Register notifications divided by GBD 2023 estimated incidence for three broad age groups, beside GBD's share of TB deaths attributable to diabetes and high BMI by age.
+**Signal to check.** Child share was 23-34% (2013-16), 14-19% (2017-22) and 30-32% (2023-24). The 2017 drop is unexplained, and 2024 was reported only as 0-14, so the under-5 group is lost for that year.
 
-**What to look for.** A ratio above 1 means more cases were notified than GBD estimates occur, so GBD's age pattern is too low for that group rather than showing missed cases. GBD attributes about a quarter of TB deaths at 55+ to diabetes and about a fifth at 20-54 to high BMI, with wide uncertainty.
+### Diagnosis and laboratory
 
-## Pacific comparison
+#### 2.7 Xpert testing volume and positivity
 
-### X15 Kiribati among Pacific programmes
+```{r x01}
+fig_x(build_x_xpert, plot_x_xpert, 26, 11)
+```
+
+**Likely artefact.** 2023 shows 395 tests at 64% positivity against 1,700-2,200 tests at 9-12% in other years, while positives track confirmed cases.
+
+#### 2.8 Rifampicin resistance testing
+
+```{r x02}
+fig_x(build_x_rr_testing, plot_x_rr_testing, 22, 11)
+```
+
+**Likely artefact.** Near-complete in 2018-23, then 2 of 246 in 2024 despite about 2,000 Xpert tests.
+
+#### 2.9 New cases by diagnostic basis
+
+```{r x08}
+fig_x(build_x_dx_basis, plot_x_dx_basis, 24, 12)
+```
+
+**Signal.** Extrapulmonary TB has been 15-50% of new cases for 25 years; pulmonary confirmation fell from about 80% (2020-21) to 55-58% (2024-25).
+
+#### 2.10 Relapses by diagnostic basis
+
+```{r x09}
+fig_x(build_x_relapse, plot_x_relapse, 22, 11)
+```
+
+**Signal to check.** Clinically diagnosed relapses rose from 0-3 a year to 12 (2023) and 20 (2024), then 3 in 2025.
+
+#### 2.11 Laboratory capacity reported to WHO
+
+```{r x16}
+fig_x(build_x_lab_capacity, plot_x_lab_capacity, 24, 11)
+```
+
+**Gap.** No culture, no Xpert site passing EQA since 2019, no electronic results or LMIS; isoniazid and fluoroquinolone testing first reported in 2024.
+
+### Case finding, contacts and TPT
+
+#### 2.12 Programme counts and when WHO began collecting them
+
+```{r}
+show_fig(plot_who_programme(sa_tidy$who_programme), 26, 14)
+```
+
+Screening yield, contacts evaluated, short TPT and rapid molecular tests as reported to WHO, with the first year WHO collected each from any country.
+
+**Partial reporting.** All four counts are recent additions to WHO data collection (2018-2023). Kiribati did not report contacts for 2022, short TPT before 2022, or any of the three contact and TPT counts for 2025, and the 2023 Xpert figure (395) looks like a **reporting artefact**. Screening yield falls from 120 (2023) to 37 (2024), during continuous ACF.
+
+#### 2.13 Household contact cascade
+
+```{r x03}
+fig_x(build_x_contacts, plot_x_contacts, 28, 14)
+```
+
+**Artefact and signal.** Screening coverage jumps from 1-2% to 91-100%, which looks like a definition change; only 16-24 contacts with TB a year, and TPT reaches 14-30% of contacts.
+
+#### 2.14 Cases found through screening
+
+```{r x04}
+fig_x(build_x_screen_yield, plot_x_screen_yield, 22, 9)
+```
+
+**Signal to check.** 120 cases (21%) from screening in 2023 but 37 (6%) in 2024, a year of continuous ACF.
+
+#### 2.15 TPT: household contacts versus everyone
+
+```{r x05}
+fig_x(build_x_tpt, plot_x_tpt, 22, 12)
+```
+
+**Strength.** 1,337 people started short rifamycin TPT in 2024, of whom only 338 were household contacts.
+
+### Treatment outcomes and HIV
+
+#### 2.16 Outcomes and deaths on treatment
+
+```{r x10}
+fig_x(build_x_outcomes, plot_x_outcomes, 26, 12)
+```
+
+**Signal.** Deaths on treatment swing between about 4% and 9% of the cohort; in 2020-23 they sat close to WHO's estimate of all TB deaths.
+
+#### 2.17 HIV test coverage
+
+```{r x12}
+fig_x(build_x_hiv, plot_x_hiv, 22, 11)
+```
+
+**Gap.** HIV status known for about 35-80% of notified patients since 2009, with no gain from ACF.
+
+### Funding
+
+#### 2.18 Funding received and budget
+
+```{r x14}
+fig_x(build_x_funding, plot_x_funding, 22, 12)
+```
+
+**Gap.** Domestic funding appears only from 2021; budget is missing or zero for 2017, 2023 and 2026, and spending for 2019, 2022 and 2025.
+
+### Pacific comparison
+
+#### 2.19 Kiribati among Pacific programmes
 
 ```{r x15}
 fig_x(build_x_peers, plot_x_peers, 24, 20)
 ```
 
 **Comparison.** Child share second only to Marshall Islands; Xpert use and under-5 contact TPT high but behind Vanuatu; HIV status known for about half of patients.
+
+## 3 Additional exploration
+
+#### 3.1 Registrations by month and seasonality
+
+```{r}
+show_fig(plot_monthly_register(sa_tidy$reg_monthly, caption_register), 26, 20)
+```
+
+Monthly registrations from the register, with a month-by-year grid to look for seasonality.
+
+**What to look for.** Months that are high or low in most years (seasonality, holidays, drug or staff gaps), and how the level changed with the Nanikai pilot and ACF.
+
+#### 3.2 Diabetes and TB by age: GBD and WHO
+
+```{r}
+show_fig(plot_diabetes_age(sa_tidy$diabetes_gbd, sa_tidy$diabetes_who), 26, 11)
+```
+
+GBD's share of TB deaths attributable to high fasting glucose, by age, beside WHO's share of adult incident TB attributable to diabetes.
+
+**Method contrast.** GBD attributes about a quarter of TB deaths at 55+ and about a tenth at 20-54 to high fasting glucose; WHO attributes about 14-15% of adult incident TB to diabetes. Neither is age-specific enough to target screening, and the register does not record diabetes status.

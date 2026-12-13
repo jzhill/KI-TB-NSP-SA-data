@@ -1,8 +1,7 @@
 # Title and Description --------------------------------------------
 # 03_output_functions.R
-# Purpose: Plot and table functions for the SA integrated figures (F-a to F-d),
-#          integration figures I1-I4
-#          and Annex C. Each takes tidy tables from 02_tidy_data.R
+# Purpose: Plot and table functions for the SA integrated figures, figures that
+#          combine sources, and Annex C. Each takes tidy tables from 02_tidy_data.R
 # Drafted with Claude Code for the Kiribati TB NSP situation analysis
 # Last modified: 2026-12-13
 #
@@ -85,7 +84,6 @@ plot_incidence_compare <- function(incidence_compare) {
   x_max <- max(incidence_compare$year)
 
   ggplot(incidence_compare, aes(year, inc_100k, colour = source, fill = source)) +
-    geom_acf_period(x_max, y_max) +
     geom_ribbon(data = filter(incidence_compare, !is.na(inc_100k_lo)),
                 aes(ymin = inc_100k_lo, ymax = inc_100k_hi), alpha = 0.15, colour = NA) +
     geom_line(aes(linetype = source), linewidth = 0.7) +
@@ -137,28 +135,36 @@ build_incidence_key_years <- function(incidence_compare, years = c(2015, 2019, 2
 plot_subnational <- function(island_cnr, division_cnr, cnr_years, min_island_pop, caption_register) {
   yr_lab <- paste0(min(cnr_years), "-", max(cnr_years))
 
-  p_island <- ggplot(island_cnr, aes(persons_per_household, cnr)) +
-    geom_point_interactive(aes(size = population, colour = oi_st, shape = census_flag, data_id = island,
-                               tooltip = tip(paste0("<b>", island, "</b> (", division_hies, ")"),
-                                             paste0("CNR ", round(cnr), " per 100,000"),
-                                             paste0(notifications, " notifications, ", yr_lab),
-                                             paste0(round(persons_per_household, 1), " persons per household"),
-                                             paste0("Population 2020: ", comma(population)),
-                                             census_flag)),
-                           stroke = 0.8, alpha = 0.85) +
-    geom_text_repel(aes(label = island), size = 2.4, colour = "grey25", seed = 1,
-                    min.segment.length = 0.2, segment.colour = "grey70", max.overlaps = Inf) +
-    scale_colour_manual(values = c("South Tarawa" = pal_sa[["st"]], "Outer Islands" = pal_sa[["oi"]])) +
-    scale_shape_manual(values = c("Census value" = 16, "Census value to check" = 1)) +
-    scale_size_area(max_size = 9, labels = label_comma(), breaks = c(2000, 10000, 40000)) +
-    scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, 0.1))) +
-    labs(title = "Islands: CNR and household crowding",
-         x = "Persons per private household (census 2020)",
-         y = paste0("CNR per 100,000, ", yr_lab), size = "Population 2020") +
-    theme_sa(9) +
-    theme(panel.grid.major.x = element_line(colour = "grey92")) +
-    guides(colour = guide_legend(order = 1, ncol = 1), shape = guide_legend(order = 2, ncol = 1),
-           size = guide_legend(order = 3, title.position = "top"))
+  island_panel <- function(x, x_text, title, x_lab, log_x = FALSE) {
+    p <- ggplot(island_cnr, aes(.data[[x]], cnr)) +
+      geom_point_interactive(aes(size = population, colour = oi_st, shape = census_flag, data_id = island,
+                                 tooltip = tip(paste0("<b>", island, "</b> (", division_hies, ")"),
+                                               paste0("CNR ", round(cnr), " per 100,000"),
+                                               paste0(notifications, " notifications, ", yr_lab),
+                                               x_text,
+                                               paste0("Population 2020: ", comma(population)),
+                                               census_flag)),
+                             stroke = 0.8, alpha = 0.85) +
+      geom_text_repel(aes(label = island), size = 2.4, colour = "grey25", seed = 1,
+                      min.segment.length = 0.2, segment.colour = "grey70", max.overlaps = Inf) +
+      scale_colour_manual(values = c("South Tarawa" = pal_sa[["st"]], "Outer Islands" = pal_sa[["oi"]])) +
+      scale_shape_manual(values = c("Census value" = 16, "Census value to check" = 1)) +
+      scale_size_area(max_size = 9, labels = label_comma(), breaks = c(2000, 10000, 40000)) +
+      scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, 0.1))) +
+      labs(title = title, x = x_lab, y = paste0("CNR per 100,000, ", yr_lab), size = "Population 2020") +
+      theme_sa(9) +
+      theme(panel.grid.major.x = element_line(colour = "grey92")) +
+      guides(colour = guide_legend(order = 1, ncol = 1), shape = guide_legend(order = 2, ncol = 1),
+             size = guide_legend(order = 3, title.position = "top"))
+    if (log_x) p + scale_x_log10(labels = label_comma()) else p
+  }
+  p_island <- island_panel("persons_per_household",
+                           paste0(round(island_cnr$persons_per_household, 1), " persons per household"),
+                           "Islands: CNR and household crowding", "Persons per private household (census 2020)")
+  p_density <- island_panel("density_per_km2",
+                            paste0(comma(round(island_cnr$density_per_km2)), " people per km2"),
+                            "Islands: CNR and population density", "People per km2, census 2020 (log scale)",
+                            log_x = TRUE)
 
   p_division <- ggplot(division_cnr, aes(median_monthly_pc_expenditure_aud, cnr)) +
     geom_point_interactive(aes(size = population_2019_est, data_id = division_hies,
@@ -177,14 +183,14 @@ plot_subnational <- function(island_cnr, division_cnr, cnr_years, min_island_pop
     theme_sa(9) +
     theme(panel.grid.major.x = element_line(colour = "grey92"))
 
-  wrap_plots(p_island, p_division, nrow = 1, widths = c(1.2, 1)) +
+  wrap_plots(p_island, p_density, p_division, nrow = 1, widths = c(1.1, 1.1, 0.9), guides = "collect") +
     plot_annotation(
-      title = "Notified TB by island and division, with crowding and household expenditure",
+      title = "Notified TB by island and division, with crowding, density and household expenditure",
       caption = paste0(
         caption_register, "\nCNR pooled over ", yr_lab,
         "; island populations are modelled, so CNRs are indicative. Islands under ",
         min_island_pop, " people omitted.\n",
-        "Hollow points: census persons-per-household values that look implausible and need checking. ",
+        "Hollow points: census persons-per-household values that look implausible and need checking. South Tarawa includes Betio. ",
         "The HIES report has no poverty measure, so median expenditure is used.\n",
         "Sources: NTP TB register (aggregate tables); KNSO 2020 census island profile; Kiribati HIES 2019-20 (Table 63)."
       ),
@@ -195,13 +201,13 @@ plot_subnational <- function(island_cnr, division_cnr, cnr_years, min_island_pop
 
 # F-c Risk factors and attributable fractions ------------------------------------
 
-plot_risk_factors <- function(risk_prevalence, risk_attributable) {
+plot_risk_factors <- function(risk_prevalence, risk_attributable, undernourishment_year) {
   prev_labels <- c(
     current_smoking         = "Current smoking",
     raised_glucose          = "Diabetes (raised fasting glucose\nor on medication)",
     obese                   = "Obesity (BMI 30 or more)",
     current_drinking        = "Alcohol in past 30 days",
-    heavy_episodic_drinking = "Heavy episodic drinking"
+    undernourishment        = "Undernourishment\n(FAO, whole population)"
   )
   prev <- risk_prevalence %>%
     mutate(label = factor(prev_labels[indicator], levels = rev(prev_labels)),
@@ -214,7 +220,7 @@ plot_risk_factors <- function(risk_prevalence, risk_attributable) {
   att_cols <- set_names(c(pal_sa[["who"]], pal_sa[["gbd"]]),
                         c(str_subset(unique(att$source), "^WHO"), str_subset(unique(att$source), "^GBD")))
 
-  p_prev <- ggplot(prev, aes(value, label, fill = sex)) +
+  p_prev <- ggplot(prev, aes(value, label, fill = sex, group = sex)) +
     geom_col_interactive(aes(tooltip = tip(paste0("<b>", str_replace_all(label, "\n", " "), "</b>"),
                                            paste0(sex, ": ", round(value, 1), "%",
                                                   if_else(is.na(lower), "", sprintf(" (%.1f-%.1f)", lower, upper)))),
@@ -227,8 +233,9 @@ plot_risk_factors <- function(risk_prevalence, risk_attributable) {
                       breaks = c("Both", "Male", "Female")) +
     scale_x_continuous(limits = c(0, 80), expand = expansion(mult = c(0, 0.02)),
                        labels = function(x) paste0(x, "%")) +
-    labs(title = "Risk factor prevalence, adults 18-69",
-         subtitle = "STEPS survey 2015-16", x = NULL, y = NULL) +
+    labs(title = "Risk factor prevalence",
+         subtitle = paste0("Adults 18-69, STEPS survey 2015-16; undernourishment ", undernourishment_year),
+         x = NULL, y = NULL) +
     theme_sa(9) +
     theme(panel.grid.major.x = element_line(colour = "grey92"))
 
@@ -254,7 +261,9 @@ plot_risk_factors <- function(risk_prevalence, risk_attributable) {
         "GBD 2023 attributes no TB burden to undernutrition.\n",
         "WHO shares = attributable cases / estimated incident cases, same year. ",
         "Attributable fractions overlap and do not add up.\n",
-        "Sources: Kiribati STEPS 2015-16 fact sheet (MHMS/WHO); WHO Global TB database (",
+        "The STEPS fact sheet has no underweight measure, so FAO's prevalence of undernourishment (the exposure WHO uses for its undernutrition estimate) is shown.\n",
+        "GBD's high-BMI attribution runs against evidence that TB risk falls as BMI rises (Saunders et al., Int J Epidemiol 2025).\n",
+        "Sources: Kiribati STEPS 2015-16 fact sheet (MHMS/WHO); FAO via World Bank (SN.ITK.DEFC.ZS); WHO Global TB database (",
         who_report_year, " release); IHME GBD 2023 Results tool."
       ),
       theme = theme_sa() + theme(plot.title = element_text(face = "bold", size = 12))
@@ -322,58 +331,7 @@ plot_child_bact <- function(child_share, bact_share, who_child_share, caption_re
 }
 
 
-# I1 Island and village CNR before and during ACF ------------------------------
-
-plot_acf_change <- function(acf_change, acf_years, caption_register) {
-  pre_lab <- paste0(min(acf_years$pre), "-", max(acf_years$pre))
-  acf_lab <- paste0(min(acf_years$acf), "-", max(acf_years$acf))
-  d <- acf_change %>%
-    mutate(group = fct_relevel(factor(group), "South Tarawa villages"),
-           name = fct_reorder(name, cnr_acf),
-           tt = tip(paste0("<b>", name, "</b>"),
-                    paste0(pre_lab, ": CNR ", round(cnr_pre), " (", n_pre, " cases)"),
-                    paste0(acf_lab, ": CNR ", round(cnr_acf), " (", n_acf, " cases)"),
-                    paste0("Change: x", number(ratio, 0.01)),
-                    if_else(is.na(distance_km) | distance_km < 1, "", paste0(comma(distance_km), " km from South Tarawa"))))
-
-  p_dumb <- ggplot(d, aes(y = name)) +
-    geom_segment(aes(x = cnr_pre, xend = cnr_acf, yend = name), colour = "grey70", linewidth = 0.6) +
-    geom_point_interactive(aes(x = cnr_pre, tooltip = tt, data_id = name), colour = "grey55", size = 2) +
-    geom_point_interactive(aes(x = cnr_acf, colour = ratio >= 1, tooltip = tt, data_id = name), size = 2.6) +
-    facet_grid(group ~ ., scales = "free_y", space = "free_y", switch = "y") +
-    scale_colour_manual(values = c(`TRUE` = pal_sa[["gbd"]], `FALSE` = pal_sa[["who"]]), guide = "none") +
-    scale_x_continuous(labels = label_comma(), expand = expansion(mult = c(0.02, 0.05))) +
-    labs(title = paste0("CNR per 100,000: ", pre_lab, " (grey) to ", acf_lab, " (orange up, blue down)"),
-         x = NULL, y = NULL) +
-    theme_sa(8) +
-    theme(strip.placement = "outside", strip.text.y.left = element_text(angle = 0, hjust = 1, face = "bold"),
-          panel.grid.major.x = element_line(colour = "grey92"))
-
-  islands <- filter(d, !is.na(distance_km), distance_km >= 1)
-  p_dist <- ggplot(islands, aes(distance_km, ratio)) +
-    geom_hline(yintercept = 1, colour = "grey50") +
-    geom_point_interactive(aes(size = pop_pre, tooltip = tt, data_id = name), colour = pal_sa[["oi"]], alpha = 0.85) +
-    geom_text_repel(aes(label = name), size = 2.4, colour = "grey25", seed = 1, max.overlaps = Inf,
-                    segment.colour = "grey70") +
-    scale_x_log10(labels = label_comma(), breaks = c(20, 50, 100, 200, 500, 1000, 3000)) +
-    scale_y_log10(breaks = c(0.25, 0.5, 1, 2, 4), labels = ~ paste0("x", .x)) +
-    scale_size_area(max_size = 8, guide = "none") +
-    labs(title = "Outer islands: change in CNR by distance from South Tarawa",
-         x = "Distance from South Tarawa (km, log scale)", y = paste0("CNR ", acf_lab, " / ", pre_lab)) +
-    theme_sa(8) + theme(panel.grid.major.x = element_line(colour = "grey92"))
-
-  wrap_plots(p_dumb, p_dist, nrow = 1, widths = c(1.1, 1)) +
-    plot_annotation(
-      title = "Where notification rates changed when ACF began",
-      caption = paste0(caption_register, "\nVillages are South Tarawa only. Areas with fewer than 500 people omitted. ",
-                       "Small-area populations are modelled, so rates are indicative; size = population.\n",
-                       "Distances from approximate island centroids. Sources: NTP TB register (aggregate tables); census-based population model."),
-      theme = theme_sa() + theme(plot.title = element_text(face = "bold", size = 12))
-    )
-}
-
-
-# I2 Register vs WHO: the same quantities from two sources ------------------------
+# Register vs WHO: the same quantities from two sources ------------------------
 
 plot_reg_who <- function(reg_who_compare, caption_register) {
   d <- reg_who_compare %>%
@@ -403,17 +361,13 @@ plot_reg_who <- function(reg_who_compare, caption_register) {
 }
 
 
-# I3 ACF timeline ------------------------------------------------------------
+# Monthly registrations and seasonality ---------------------------------------------
 
-plot_acf_timeline <- function(acf_monthly, acf_programme, caption_register) {
-  x_lim <- c(as.Date("2017-12-01"),
-             max(as.Date(paste0(max(acf_programme$year), "-12-31")), max(acf_monthly$month_date) + 31))
-  acf_band <- list(
-    annotate("rect", xmin = as.Date("2023-04-01"), xmax = x_lim[2], ymin = -Inf, ymax = Inf, fill = "grey88", alpha = 0.7),
-    annotate("rect", xmin = as.Date("2022-10-01"), xmax = as.Date("2022-12-31"), ymin = -Inf, ymax = Inf, fill = "grey80", alpha = 0.7)
-  )
-  p_month <- ggplot(acf_monthly, aes(month_date)) +
-    acf_band +
+plot_monthly_register <- function(reg_monthly, caption_register) {
+  x_lim <- c(min(reg_monthly$month_date) - 20, max(reg_monthly$month_date) + 20)
+  p_month <- ggplot(reg_monthly, aes(month_date)) +
+    annotate("rect", xmin = as.Date("2023-04-01"), xmax = x_lim[2], ymin = -Inf, ymax = Inf, fill = "grey90") +
+    annotate("rect", xmin = as.Date("2022-10-01"), xmax = as.Date("2022-12-31"), ymin = -Inf, ymax = Inf, fill = "grey82") +
     annotate("text", x = as.Date("2023-05-01"), y = Inf, vjust = 1.4, hjust = 0, size = 2.5, label = "PEARL ACF from Apr 2023") +
     annotate("text", x = as.Date("2022-09-15"), y = Inf, vjust = 1.4, hjust = 1, size = 2.5, label = "Nanikai pilot") +
     geom_col_interactive(aes(y = n, tooltip = tip(paste0("<b>", format(month_date, "%b %Y"), "</b>"), paste0(n, " registered")),
@@ -421,66 +375,135 @@ plot_acf_timeline <- function(acf_monthly, acf_programme, caption_register) {
     geom_line(aes(y = roll12), colour = pal_sa[["gbd"]], linewidth = 0.9, na.rm = TRUE) +
     scale_x_date(limits = x_lim, date_breaks = "1 year", date_labels = "%Y", expand = expansion(0)) +
     scale_y_continuous(expand = expansion(mult = c(0, 0.15))) +
-    labs(title = "Registered TB per month (bars) and 12-month average (line), NTP register",
-         x = NULL, y = "Cases") +
+    labs(title = "Registered per month (bars) and 12-month average (line)", x = NULL, y = "Cases") +
     theme_sa(9)
-  p_prog <- ggplot(acf_programme, aes(date, value)) +
-    acf_band +
-    geom_col_interactive(aes(tooltip = tip(paste0("<b>", indicator, ", ", year, "</b>"), comma(value)),
-                             data_id = paste(indicator, year)), fill = pal_sa[["who"]], width = 250) +
-    geom_text(aes(label = comma(value)), vjust = -0.3, size = 2.4) +
-    facet_wrap(~ indicator, ncol = 2, scales = "free_y") +
-    scale_x_date(limits = x_lim, date_breaks = "1 year", date_labels = "%Y", expand = expansion(0)) +
-    scale_y_continuous(labels = label_comma(), expand = expansion(mult = c(0, 0.25))) +
-    labs(title = "Programme counts reported to WHO (annual)", x = NULL, y = NULL) +
-    theme_sa(9) + theme(strip.text = element_text(face = "bold", hjust = 0))
-  (p_month / p_prog) + plot_layout(heights = c(1, 1.4)) +
+  p_season <- ggplot(reg_monthly, aes(month, factor(year, levels = rev(sort(unique(year)))), fill = n)) +
+    geom_tile_interactive(aes(tooltip = tip(paste0("<b>", month, " ", year, "</b>"), paste0(n, " registered")),
+                              data_id = as.character(month_date)), colour = "white", linewidth = 0.6) +
+    geom_text(aes(label = n, colour = n > quantile(n, 0.7)), size = 2.3, show.legend = FALSE) +
+    scale_fill_gradient(low = "#f1eef6", high = "#54278f", name = "Cases") +
+    scale_colour_manual(values = c(`TRUE` = "white", `FALSE` = "grey20")) +
+    labs(title = "Seasonality: registrations by month and year", x = NULL, y = NULL) +
+    theme_sa(9) + theme(panel.grid = element_blank(), legend.position = "right")
+  (p_month / p_season) + plot_layout(heights = c(1, 1.3)) +
     plot_annotation(
-      title = "Case finding before and during ACF: register months against WHO programme counts",
-      caption = paste0(caption_register, "\nRegister months by date registered, all case types; months after the last register entry are left out.\n",
-                       "Source: WHO Global TB database (", who_report_year, " release; laboratory data from the WHO TB data download service)."),
+      title = "TB registrations by month, NTP register",
+      caption = paste0(caption_register, "\nBy date registered, all case types; months after the last register entry are left out."),
       theme = theme_sa() + theme(plot.title = element_text(face = "bold", size = 12))
     )
 }
 
 
-# I4 Notified vs GBD-estimated incidence by age, and metabolic risks by age ------------
+# WHO programme counts, with reporting status ---------------------------------------
 
-plot_age_gbd <- function(age_gbd_compare, gbd_risks_age, caption_register) {
-  cols_age <- c("0-14" = pal_sa[["st"]], "15-54" = pal_sa[["who"]], "55+" = pal_sa[["gbd"]],
-                "15-19" = pal_sa[["who_prev"]], "20-54" = pal_sa[["who"]])
-  x_max <- max(age_gbd_compare$year)
-  p_ratio <- ggplot(age_gbd_compare, aes(year, ratio, colour = age_broad)) +
-    geom_acf_period(x_max, 2.6) +
+plot_who_programme <- function(who_programme) {
+  d <- who_programme %>%
+    mutate(panel = factor(paste0(indicator, " (WHO collects from ", first_year_collected, ")"),
+                          paste0(levels(indicator), " (WHO collects from ",
+                                 distinct(who_programme, indicator, first_year_collected) %>% arrange(indicator) %>% pull(first_year_collected), ")")))
+  y_top <- d %>% group_by(panel) %>% summarise(top = max(value, na.rm = TRUE))
+  d <- left_join(d, y_top, by = "panel")
+  ggplot(d, aes(year)) +
+    geom_tile(data = ~ filter(.x, status == "Not collected by WHO"), aes(y = top / 2, height = Inf),
+              width = 1, fill = "grey93") +
+    geom_col_interactive(data = ~ filter(.x, status == "Reported"),
+                         aes(y = value, tooltip = tip(paste0("<b>", indicator, ", ", year, "</b>"), comma(value)),
+                             data_id = paste(indicator, year)), fill = pal_sa[["who"]], width = 0.7) +
+    geom_text(data = ~ filter(.x, status == "Reported"), aes(y = value, label = comma(value)), vjust = -0.3, size = 2.4) +
+    geom_text(data = ~ filter(.x, status == "Not reported"), aes(y = 0, label = "not\nreported"),
+              vjust = -0.2, size = 2.1, colour = col_flag_sa, lineheight = 0.85) +
+    geom_text(data = ~ filter(.x, status == "Not collected by WHO"), aes(y = top * 0.5, label = "not\ncollected"),
+              size = 2.1, colour = "grey55", lineheight = 0.85) +
+    facet_wrap(~ panel, ncol = 2, scales = "free_y") +
+    scale_x_continuous(breaks = seq(min(d$year), max(d$year)), expand = expansion(add = 0.5)) +
+    scale_y_continuous(labels = label_comma(), limits = c(0, NA), expand = expansion(mult = c(0, 0.2))) +
+    labs(title = "Case finding, contact and TPT counts reported to WHO, Kiribati",
+         subtitle = "Each count is new to WHO data collection since 2018; grey years were not collected, orange marks years Kiribati did not report",
+         x = NULL, y = NULL,
+         caption = paste0("Collection start = first year any country reported the variable. Xpert tests: laboratory data, to 2024.\n",
+                          "Source: WHO Global TB database (", who_report_year, " release; laboratory data from the WHO TB data download service).")) +
+    theme_sa(9) + theme(strip.text = element_text(face = "bold", hjust = 0), panel.grid.major.x = element_blank())
+}
+
+
+# Notified vs estimated incidence by age: GBD and WHO -------------------------------
+
+plot_age_estimates <- function(age_gbd_compare, age_who_compare, caption_register) {
+  cols_age <- c("0-14" = pal_sa[["st"]], "15-54" = pal_sa[["who"]], "55+" = pal_sa[["gbd"]])
+  x_max <- max(age_who_compare$year)
+  x_scale <- scale_x_continuous(breaks = seq(2000, x_max, 5), limits = c(2000, x_max + 1.5))
+  y_max <- max(age_gbd_compare$ratio, 2) * 1.1
+  p_gbd <- ggplot(age_gbd_compare, aes(year, ratio, colour = age_broad)) +
     geom_hline(yintercept = 1, colour = "grey40") +
     geom_line(linewidth = 0.7) +
     geom_point_interactive(aes(tooltip = tip(paste0("<b>Aged ", age_broad, ", ", year, "</b>"),
                                              paste0("Notified: ", notified),
                                              paste0("GBD incidence: ", round(gbd), " (", round(gbd_lo), "-", round(gbd_hi), ")"),
                                              paste0("Ratio: ", number(ratio, 0.01))),
-                               data_id = paste(age_broad, year)), size = 1.6) +
-    geom_text(data = ~ filter(.x, year == x_max), aes(label = age_broad), hjust = -0.3, size = 2.8, show.legend = FALSE) +
+                               data_id = paste("gbd", age_broad, year)), size = 1.6) +
+    geom_text(data = ~ filter(.x, year == max(year)), aes(label = age_broad), hjust = -0.3, size = 2.8, show.legend = FALSE) +
     scale_colour_manual(values = cols_age, guide = "none") +
-    scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, 0.05))) +
-    scale_x_continuous(breaks = seq(2000, x_max, 5), limits = c(2000, x_max + 2.5)) +
-    labs(title = "Notified / GBD-estimated incidence, by age", x = NULL, y = "Ratio (1 = notified equals estimate)") +
+    scale_y_continuous(limits = c(0, y_max), expand = expansion(0)) + x_scale +
+    labs(title = "Notified / GBD 2023 estimated incidence", x = NULL, y = "Ratio (1 = notified equals estimate)") +
     theme_sa(9)
-  p_risk <- ggplot(gbd_risks_age, aes(year, val, colour = age)) +
-    geom_ribbon(aes(ymin = lower, ymax = upper, fill = age), alpha = 0.12, colour = NA) +
-    geom_line(linewidth = 0.7) +
-    geom_point_interactive(aes(tooltip = tip(paste0("<b>", rei, ", aged ", age, ", ", year, "</b>"),
-                                             sprintf("%.0f%% (%.0f-%.0f) of TB deaths", val * 100, lower * 100, upper * 100)),
-                               data_id = paste(rei, age, year)), size = 0.6) +
-    facet_wrap(~ rei, nrow = 1) +
-    scale_colour_manual(values = cols_age) + scale_fill_manual(values = cols_age, guide = "none") +
-    scale_y_continuous(labels = label_percent(), limits = c(0, NA)) +
-    labs(title = "GBD: share of TB deaths attributable, by age", x = NULL, y = NULL, colour = "Age") +
-    theme_sa(9) + theme(strip.text = element_text(face = "bold", hjust = 0), legend.title = element_text())
-  (p_ratio | p_risk) + plot_layout(widths = c(1, 1.3)) +
+  p_who <- ggplot(age_who_compare, aes(year, ratio, colour = age_broad)) +
+    geom_hline(yintercept = 1, colour = "grey40") +
+    geom_point_interactive(aes(tooltip = tip(paste0("<b>Aged ", age_broad, ", ", year, "</b> (", round, ")"),
+                                             paste0("Notified: ", notified, " (", notified_source, ")"),
+                                             paste0("WHO incidence: ", who, " (", who_lo, "-", who_hi, ")"),
+                                             paste0("Ratio: ", number(ratio, 0.01))),
+                               data_id = paste("who", age_broad, year)),
+                           size = 2.2, position = position_dodge(width = 0.6)) +
+    annotate("text", x = 2001, y = y_max * 0.85, hjust = 0, size = 2.6, colour = "grey30",
+             label = "WHO publishes age-specific estimates for the latest year of each report round only") +
+    scale_colour_manual(values = cols_age, name = "Age") +
+    scale_y_continuous(limits = c(0, y_max), expand = expansion(0)) + x_scale +
+    labs(title = "Notified / WHO estimated incidence", x = NULL, y = "Ratio (1 = notified equals estimate)") +
+    theme_sa(9) + theme(legend.title = element_text())
+  (p_gbd / p_who) +
     plot_annotation(
-      title = "Notified TB against GBD's incidence estimate by age, and the metabolic risks behind TB deaths",
-      caption = paste0(caption_register, "\nRegister counts are all registered cases by age; GBD 2023 incidence (new and relapse episodes) ",
-                       "is summed to the same broad age groups. GBD 2023 estimates end in 2023.\nSources: NTP TB register (aggregate tables); IHME GBD 2023 Results tool."),
+      title = "Notified TB against estimated incidence, by age: GBD and WHO",
+      caption = paste0(caption_register, "\nNotified: all registered cases by age (register); for years the register does not cover, new and relapse cases by age as reported to WHO.\n",
+                       "GBD 2023 incidence (new and relapse episodes) summed to the same broad age groups; GBD estimates end in 2023.\n",
+                       "Sources: NTP TB register (aggregate tables); IHME GBD 2023 Results tool; WHO Global TB database (2025 and ", who_report_year, " rounds)."),
+      theme = theme_sa() + theme(plot.title = element_text(face = "bold", size = 12))
+    )
+}
+
+
+# Diabetes and TB by age: GBD and WHO ---------------------------------------------
+
+plot_diabetes_age <- function(diabetes_gbd, diabetes_who) {
+  cols_age <- c("20-54" = pal_sa[["who"]], "55+" = pal_sa[["gbd"]])
+  y_max <- max(diabetes_gbd$upper * 100, diabetes_who$pct_hi) * 1.05
+  p_gbd <- ggplot(diabetes_gbd, aes(year, val * 100, colour = age, fill = age)) +
+    geom_ribbon(aes(ymin = lower * 100, ymax = upper * 100), alpha = 0.12, colour = NA) +
+    geom_line(linewidth = 0.7) +
+    geom_point_interactive(aes(tooltip = tip(paste0("<b>Aged ", age, ", ", year, "</b>"),
+                                             sprintf("%.0f%% (%.0f-%.0f) of TB deaths", val * 100, lower * 100, upper * 100)),
+                               data_id = paste(age, year)), size = 0.7) +
+    geom_text(data = ~ filter(.x, year == max(year)), aes(label = age), hjust = -0.3, size = 2.8, show.legend = FALSE) +
+    scale_colour_manual(values = cols_age, guide = "none") + scale_fill_manual(values = cols_age, guide = "none") +
+    scale_x_continuous(limits = c(2000, max(diabetes_gbd$year) + 2.5)) +
+    scale_y_continuous(limits = c(0, y_max), labels = function(x) paste0(x, "%"), expand = expansion(0)) +
+    labs(title = "GBD 2023: % of TB deaths attributable to high fasting glucose, by age",
+         x = NULL, y = NULL) +
+    theme_sa(9)
+  p_who <- ggplot(diabetes_who, aes(paste0(str_remove(round, "WHO "), "\n(", year, ")"), pct)) +
+    geom_pointrange_interactive(aes(ymin = pct_lo, ymax = pct_hi, data_id = round,
+                                    tooltip = tip(paste0("<b>", round, " (", year, ")</b>"),
+                                                  sprintf("%.0f (%.0f-%.0f) cases in adults 18+ attributable to diabetes", attributable, att_lo, att_hi),
+                                                  sprintf("%.0f%% (%.0f-%.0f) of incident TB aged 15+", pct, pct_lo, pct_hi))),
+                                colour = pal_sa[["who"]], size = 0.5, linewidth = 0.7) +
+    scale_y_continuous(limits = c(0, y_max), labels = function(x) paste0(x, "%"), expand = expansion(0)) +
+    labs(title = "WHO: % of adult incident TB\nattributable to diabetes", x = NULL, y = NULL) +
+    theme_sa(9)
+  (p_gbd | p_who) + plot_layout(widths = c(2.2, 1)) +
+    plot_annotation(
+      title = "Diabetes and TB by age: GBD and WHO estimates",
+      caption = paste0("GBD and WHO measure different things: GBD attributes TB deaths, WHO attributes incident cases. GBD reports only two adult age groups.\n",
+                       "WHO gives diabetes-attributable cases for ages 18+ only; the share uses estimated incidence aged 15+ (the nearest published denominator).\n",
+                       "Sources: IHME GBD 2023 Results tool; WHO Global TB database (2025 and ", who_report_year, " rounds)."),
       theme = theme_sa() + theme(plot.title = element_text(face = "bold", size = 12))
     )
 }

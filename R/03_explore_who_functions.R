@@ -609,27 +609,29 @@ build_x_peers <- function(w, years = 2022:2024) {
 }
 
 plot_x_peers <- function(d, years = 2022:2024) {
-  ggplot(d, aes(value, 0)) +
-    geom_hline(yintercept = 0, colour = "grey85") +
-    geom_point_interactive(data = ~ filter(.x, !kir), aes(tooltip = paste0("<b>", country, "</b><br>", label), data_id = paste(iso3, indicator)), colour = "grey55", size = 2.6) +
-    geom_text_repel(data = ~ filter(.x, !kir), aes(label = iso3), size = 2.3, colour = "grey45",
-                    direction = "x", nudge_y = -0.5, segment.colour = NA, seed = 1) +
-    geom_point_interactive(data = ~ filter(.x, kir), aes(tooltip = paste0("<b>", country, "</b><br>", label), data_id = paste(iso3, indicator)), colour = col_flag, size = 4) +
-    geom_text(data = ~ filter(.x, kir), aes(label = label),
-              nudge_y = 0.6, size = 2.8, colour = col_flag, fontface = "bold") +
-    facet_wrap(~ indicator, ncol = 2, scales = "free_x") +
-    scale_y_continuous(limits = c(-1, 1)) +
+  # one bar per country within each indicator, sorted by value
+  d <- d %>%
+    arrange(indicator, value) %>%
+    mutate(row = factor(paste(indicator, iso3, sep = "__"), levels = unique(paste(indicator, iso3, sep = "__"))))
+  ggplot(d, aes(value, row, fill = kir)) +
+    geom_col_interactive(aes(tooltip = paste0("<b>", country, "</b><br>", label), data_id = paste(iso3, indicator)),
+                         width = 0.7) +
+    geom_text(aes(label = label, colour = kir), hjust = -0.15, size = 2.4) +
+    facet_wrap(~ indicator, ncol = 2, scales = "free") +
+    scale_fill_manual(values = c(`TRUE` = col_flag, `FALSE` = "grey65"), guide = "none") +
+    scale_colour_manual(values = c(`TRUE` = col_flag, `FALSE` = "grey35"), guide = "none") +
+    scale_y_discrete(labels = function(x) sub(".*__", "", x)) +
+    scale_x_continuous(expand = expansion(mult = c(0, 0.25))) +
     labs(title = paste0("Kiribati (orange) among Pacific programmes, pooled ", min(years), "-", max(years)),
          subtitle = paste("Child share second only to Marshall Islands; Xpert use and under-5 contact TPT high, second to Vanuatu. HIV status known for about",
                           "\nhalf of patients against 90-100% in Fiji, FSM and Marshall Islands. Deaths on treatment (8%) are among the highest."),
          x = NULL, y = NULL,
          caption = caption_who("notifications, outcomes, contacts and TPT, laboratories",
                                paste0("Outcomes: cohorts ", min(years) - 1, "-", max(years) - 1, ". Countries shown only where they report the variable.\n",
-                                      "FJI Fiji, FSM Micronesia, MHL Marshall Islands, PNG Papua New Guinea, SLB Solomon Islands, VUT Vanuatu."))) +
+                                      "FJI Fiji, FSM Micronesia, KIR Kiribati, MHL Marshall Islands, PNG Papua New Guinea, SLB Solomon Islands, VUT Vanuatu."))) +
     theme_sa(9) +
-    theme(axis.text.y = element_blank(), axis.line.y = element_blank(), axis.ticks.y = element_blank(),
-          panel.grid.major.y = element_blank(), panel.grid.major.x = element_line(colour = "grey94"),
-          strip.text = element_text(face = "bold", hjust = 0))
+    theme(axis.text.x = element_blank(), axis.ticks.x = element_blank(), axis.line.x = element_blank(),
+          panel.grid.major = element_blank(), strip.text = element_text(face = "bold", hjust = 0))
 }
 
 
