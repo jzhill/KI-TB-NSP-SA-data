@@ -319,7 +319,8 @@ sa_tidy <- list(
   age_who_compare   = age_who_compare,
   diabetes_gbd      = diabetes_gbd,
   diabetes_who      = diabetes_who,
-  undernourishment_year = undernourishment_year
+  undernourishment_year = undernourishment_year,
+  who_explore       = sa_inputs$who_explore
 )
 
 qs_save(sa_tidy, here("data-processed", "sa_tidy.qs2"))

@@ -22,22 +22,19 @@ Instructions for AI agents (and a style guide for human contributors) working in
 
 ## Pipeline
 
-Numbered scripts run in order; `04_` scripts are auxiliary helpers, not pipeline steps.
+Three core scripts run in order: 01 load, 02 tidy, 03 run. Keep one `03_run_outputs.R` runner and one `03_output_functions.R` library; don't add more numbered runners. `04_` scripts are optional helpers (auxiliary, feature-based or prompted by data changes), not pipeline steps.
 
 | Script | Does |
 |---|---|
 | `R/functions_all.R` | Constants (WHO release, PEARL ACF dates), download helper, one loader per source (`load_*()`), register path logic |
 | `R/01_load_data.R` | Loads every source and saves the list `data-processed/sa_inputs.qs2` |
 | `R/02_tidy_data.R` | Joins and derives the analysis tables behind each figure; saves `data-processed/sa_tidy.qs2` |
-| `R/03_output_functions.R` | Library of plot/table functions (`plot_*()`, `build_*()`), theme `theme_sa()`, palette `pal_sa`. Functions only, no file I/O |
-| `R/03_run_outputs.R` | Console runner: calls the functions and writes `outputs/figures/` (PNG + PDF), with the data behind each figure as CSV in `outputs/tables/`; overwrites the last run and records the data inputs in `outputs/README.md` |
-| `R/03_explore_who_functions.R` | Exploratory gallery library: `build_x_*()` / `plot_x_*()` pairs for candidate figures X01-X16 from the full WHO Global TB database (Kiribati and Pacific peers). Uses `theme_sa()` and `pal_sa` |
-| `R/03_run_explore_who.R` | Console runner for the gallery: downloads the WHO files (`load_who_explore()`), writes `outputs/explore-who/` (PNG + CSV per figure). Public WHO data only; independent of 01-03 |
-| `R/03_run_package.R` | Renders `quarto/ki_tb_figure_package.qmd` (every figure, in three numbered sections, interactive via ggiraph) to one self-contained HTML in `outputs/package/`. Run after 01, 02 and `03_run_explore_who.R`. Holds register figures: team only, never committed |
+| `R/03_output_functions.R` | Library of plot/table functions (`plot_*()`, `build_*()`), theme `theme_sa()`, palette `pal_sa`, and the WHO data figures (`build_x_*()` / `plot_x_*()` pairs, X01-X16, from the full WHO Global TB database). Functions only, no file I/O |
+| `R/03_run_outputs.R` | Console runner: writes `outputs/figures/` (PNG + PDF) with data as CSV in `outputs/tables/`, the WHO data figures in `outputs/explore-who/`, and renders `quarto/ki_tb_figure_package.qmd` to one self-contained HTML in `outputs/package/` (holds register figures: team only, never committed). Overwrites the last run and records the data inputs in `outputs/README.md` |
 | `R/04_make_dummy_register.R` | Rebuilds the dummy register tables |
 | `R/04_check_register_schema.R` | Run locally: prints the real register tables' structure without numbers |
 
-Exploratory WHO figures keep their data step in a `build_x_*()` function beside the plot function, since they read raw WHO tables directly; promote a figure into `02_`/`03_output_functions.R` if it goes into the SA. New outputs: add the data step to `02_`, a function to `03_output_functions.R`, and one call to `03_run_outputs.R`. Don't write one-off scripts. Superseded scripts go in `R/deprecated/` (reference only; never source or extend them).
+WHO data figures keep their data step in a `build_x_*()` function beside the plot function, since they read raw WHO tables directly; promote a figure into `02_`/`03_output_functions.R` if it goes into the SA. New outputs: add the data step to `02_`, a function to `03_output_functions.R`, and one call to `03_run_outputs.R`. Don't write one-off scripts. Superseded scripts go in `R/deprecated/` (reference only; never source or extend them).
 
 ## Data access routes
 
