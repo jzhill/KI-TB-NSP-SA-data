@@ -2,8 +2,9 @@
 # 03_run_outputs.R
 # Console runner for the SA integrated outputs
 # Purpose: Build every SA figure and table from data-processed/sa_tidy.qs2 and
-#          save them to outputs/<yymmdd>_<register_ref>/, with the data behind
-#          each figure as a companion CSV in tables/
+#          save them to outputs/figures/ (PNG + PDF), with the data behind each
+#          figure as a companion CSV in outputs/tables/. Overwrites the last run;
+#          outputs/README.md records the data inputs
 # Drafted with Claude Code for the Kiribati TB NSP situation analysis
 # Last modified: 2026-12-13
 
@@ -20,11 +21,10 @@ source(here("R", "03_output_functions.R"))
 
 sa_tidy <- qs_read(here("data-processed", "sa_tidy.qs2"))
 
-# the epirev run name already starts with its own date, so drop that here
-dated_ref   <- paste0(format(Sys.Date(), "%y%m%d"), "_", sub("^[0-9]{6}_", "", sa_tidy$register_ref))
-outputs_dir <- here("outputs", dated_ref)
-tables_dir  <- file.path(outputs_dir, "tables")
-unlink(outputs_dir, recursive = TRUE)
+outputs_dir <- here("outputs", "figures")
+tables_dir  <- here("outputs", "tables")
+unlink(c(outputs_dir, tables_dir), recursive = TRUE)
+dir.create(outputs_dir, recursive = TRUE)
 dir.create(tables_dir, recursive = TRUE)
 
 caption_register <- caption_for_register(sa_tidy$register_ref)
@@ -36,7 +36,7 @@ save_plot_png_pdf <- function(p, name, width, height) {
          width = width, height = height, units = "cm")
 }
 
-message(">>> Starting SA outputs for: ", dated_ref)
+message(">>> Starting SA outputs, register tables: ", sa_tidy$register_ref)
 
 # F-a Notified vs estimated incidence ------------------------------
 message("-> F-a incidence")
@@ -107,6 +107,7 @@ writeLines(c(
   paste0("Generated from data-raw/landscape/data_landscape.csv on ", Sys.Date(), "."),
   "",
   kable(build_landscape_table(sa_tidy$landscape), format = "pipe")
-), file.path(outputs_dir, "annex_c_data_landscape.md"))
+), file.path(tables_dir, "annex_c_data_landscape.md"))
 
-message(">>> Done: ", outputs_dir)
+writeLines(build_outputs_note(), here("outputs", "README.md"))
+message(">>> Done: outputs/figures/ and outputs/tables/ (inputs in outputs/README.md)")
