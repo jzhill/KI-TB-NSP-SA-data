@@ -8,7 +8,7 @@
 #          real (local-only) tables. Category labels follow the tables README;
 #          align them with the output of 04_check_register_schema.R.
 # Drafted with Claude Code for the Kiribati TB NSP situation analysis
-# Last modified: 2026-12-12
+# Last modified: 2026-12-13
 
 # Packages --------------------------------------------------------
 library(here)
@@ -44,6 +44,23 @@ geo_island <- islands %>%
     numerator   = rpois(n(), denominator * base_cnr * acf / 1e5)
   )
 
+# South Tarawa villages (register village level, South Tarawa only): split the
+# South Tarawa counts and population by fixed made-up shares
+villages <- c("betio", "bairiki", "nanikai", "teaoraereke", "antebuka", "ambo", "banraeaba",
+              "eita", "tangintebu", "taborio", "abarao", "bikenibeu", "bonriki", "temaiku",
+              "tanaea", "ananau causeway")
+village_wt <- c(0.30, 0.05, 0.03, 0.06, 0.03, 0.04, 0.04, 0.07, 0.02, 0.03, 0.03, 0.12, 0.05, 0.06, 0.02, 0.05)
+
+geo_village <- geo_island %>%
+  filter(geo %in% urban) %>%
+  select(year, numerator, denominator) %>%
+  expand_grid(geo = villages) %>%
+  mutate(wt = village_wt[match(geo, villages)]) %>%
+  group_by(year) %>%
+  mutate(numerator = as.numeric(rmultinom(1, first(numerator), wt)[, 1]),
+         denominator = round(denominator * wt), geo_level = "village") %>%
+  ungroup()
+
 geo_oi_st <- geo_island %>%
   mutate(geo = if_else(geo %in% urban, "st", "oi"), geo_level = "oi_st") %>%
   group_by(year, geo_level, geo) %>%
@@ -51,7 +68,8 @@ geo_oi_st <- geo_island %>%
 
 # by_geography_year --------------------------------------------------
 
-by_geo <- bind_rows(select(geo_island, year, geo_level, geo, numerator, denominator), geo_oi_st) %>%
+by_geo <- bind_rows(select(geo_island, year, geo_level, geo, numerator, denominator),
+                    select(geo_village, year, geo_level, geo, numerator, denominator), geo_oi_st) %>%
   mutate(sex = "total", age_group = "all")
 
 by_geography_year <- bind_rows(
@@ -106,10 +124,47 @@ plot_trend_bc <- geo_oi_st %>%
   transmute(year, geo, n = rbinom(n(), numerator, p_bc), total = numerator) %>%
   add_national()
 
+# by_bact_site_year, case_type_year (national) and plot_trend_monthly --------------
+
+national <- geo_oi_st %>% group_by(year) %>% summarise(n = sum(numerator), .groups = "drop")
+
+long_national <- function(d, ...) {
+  d %>%
+    mutate(geo_level = "national", geo = "kiribati", sex = "total", age_group = "all",
+           measure = "notifications", numerator = NA_real_, denominator = NA_real_, notes = dummy_note, ...)
+}
+
+by_bact_site_year <- national %>%
+  expand_grid(tibble(bact_status = c("bc", "cd", "bc", "cd"), site = c("ptb", "ptb", "eptb", "eptb"),
+                     wt = c(0.45, 0.25, 0.05, 0.25))) %>%
+  group_by(year) %>%
+  mutate(value = as.numeric(rmultinom(1, first(n), wt)[, 1])) %>%
+  ungroup() %>%
+  long_national() %>%
+  select(year, geo_level, geo, sex, age_group, bact_status, site, measure, numerator, denominator, value, notes)
+
+case_type_year <- national %>%
+  expand_grid(tibble(case_type = c("new", "relapse", "ltfu", "other"), wt = c(0.92, 0.04, 0.02, 0.02))) %>%
+  group_by(year) %>%
+  mutate(value = as.numeric(rmultinom(1, first(n), wt)[, 1])) %>%
+  ungroup() %>%
+  long_national() %>%
+  select(year, geo_level, geo, sex, age_group, case_type, measure, numerator, denominator, value, notes)
+
+plot_trend_monthly <- national %>%
+  expand_grid(month = 1:12) %>%
+  group_by(year) %>%
+  mutate(n = as.numeric(rmultinom(1, first(n), rep(1, 12))[, 1])) %>%
+  ungroup() %>%
+  transmute(month_date = as.Date(sprintf("%d-%02d-01", year, month)), n)
+
 # Write --------------------------------------------------------------------
 
 write_csv(by_geography_year, file.path(out_dir, "by_geography_year.csv"), na = "")
 write_csv(by_age_sex_year, file.path(out_dir, "by_age_sex_year.csv"), na = "")
 write_csv(plot_trend_child, file.path(out_dir, "plot_trend_child.csv"), na = "")
 write_csv(plot_trend_bc, file.path(out_dir, "plot_trend_bc.csv"), na = "")
+write_csv(by_bact_site_year, file.path(out_dir, "by_bact_site_year.csv"), na = "")
+write_csv(case_type_year, file.path(out_dir, "case_type_year.csv"), na = "")
+write_csv(plot_trend_monthly, file.path(out_dir, "plot_trend_monthly.csv"), na = "")
 message("Dummy register tables written to data-raw/dummy-register/")
