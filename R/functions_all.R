@@ -102,6 +102,47 @@ load_who_incidence_age <- function() {
 }
 
 
+# WHO Global TB database: exploratory gallery ------------------------------
+
+# Every WHO reported-data file used by the exploratory gallery (R/03_run_explore_who.R).
+# Laboratory and policy data are not in the GitHub release, so they come from
+# the WHO TB data download service (latest data the service holds)
+who_explore_files <- c(
+  notifications  = "reported_data/TB_notifications_2026-08-25.csv",
+  outcomes       = "reported_data/TB_outcomes_2026-08-25.csv",
+  outcomes_age   = "reported_data/TB_outcomes_age_sex_2026-08-25.csv",
+  contact_tpt    = "reported_data/TB_contact_tpt_2026-08-25.csv",
+  dr_surveillance = "reported_data/TB_dr_surveillance_2026-08-25.csv",
+  community      = "reported_data/TB_community_engagement_2026-08-25.csv",
+  budget         = "reported_data/TB_budget_2026-08-25.csv",
+  expenditure    = "reported_data/TB_expenditure_utilisation_2026-08-25.csv",
+  estimates      = "estimates/TB_burden_estimates_countries_2026-08-25.csv",
+  estimates_age  = "estimates/TB_burden_estimates_age_sex_2026-08-25.csv"
+)
+who_download_service <- "https://extranet.who.int/tme/generateCSV.asp?ds="
+who_service_files    <- c(labs = "labs")
+
+# Pacific peers with enough notifications for ratios (Kiribati first)
+pacific_peers <- c(KIR = "Kiribati", FJI = "Fiji", FSM = "Micronesia (Fed. States)",
+                   MHL = "Marshall Islands", PNG = "Papua New Guinea",
+                   SLB = "Solomon Islands", VUT = "Vanuatu")
+
+# Load every gallery file as a named list, rows for the Pacific peers only
+load_who_explore <- function() {
+  gh <- map(who_explore_files, ~ get_cached_file(paste(who_repo_raw, .x, sep = "/"),
+                                                  paste0("who-gtb-", who_report_year)))
+  svc <- map(who_service_files, function(ds) {
+    dest <- file.path(cache_dir, "who-download-service", paste0(ds, ".csv"))
+    dir.create(dirname(dest), recursive = TRUE, showWarnings = FALSE)
+    if (!file.exists(dest)) download.file(paste0(who_download_service, ds), dest, mode = "wb", quiet = TRUE)
+    dest
+  })
+  c(gh, svc) %>%
+    map(~ read_csv(.x, show_col_types = FALSE, guess_max = 1e5) %>%
+          filter(iso3 %in% names(pacific_peers)))
+}
+
+
 # IHME GBD 2023 -----------------------------------------------------------
 
 # Read a GBD extract straight from its committed zip, tidy column names

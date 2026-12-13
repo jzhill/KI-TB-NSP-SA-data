@@ -31,10 +31,12 @@ Numbered scripts run in order; `04_` scripts are auxiliary helpers, not pipeline
 | `R/02_tidy_data.R` | Joins and derives the analysis tables behind each figure; saves `data-processed/sa_tidy.qs2` |
 | `R/03_output_functions.R` | Library of plot/table functions (`plot_*()`, `build_*()`), theme `theme_sa()`, palette `pal_sa`. Functions only, no file I/O |
 | `R/03_run_outputs.R` | Console runner: calls the functions and writes `outputs/<yymmdd>_<register_ref>/` (PNG + PDF), with the data behind each figure as CSV in `tables/` |
+| `R/03_explore_who_functions.R` | Exploratory gallery library: `build_x_*()` / `plot_x_*()` pairs for candidate figures X01-X16 from the full WHO Global TB database (Kiribati and Pacific peers). Uses `theme_sa()` and `pal_sa` |
+| `R/03_run_explore_who.R` | Console runner for the gallery: downloads the WHO files (`load_who_explore()`), writes `outputs/<yymmdd>_who-explore/` (PNG + CSV per figure). Public WHO data only; independent of 01-03 |
 | `R/04_make_dummy_register.R` | Rebuilds the dummy register tables |
 | `R/04_check_register_schema.R` | Run locally: prints the real register tables' structure without numbers |
 
-New outputs: add the data step to `02_`, a function to `03_output_functions.R`, and one call to `03_run_outputs.R`. Don't write one-off scripts. Superseded scripts go in `R/deprecated/` (reference only; never source or extend them).
+Exploratory WHO figures keep their data step in a `build_x_*()` function beside the plot function, since they read raw WHO tables directly; promote a figure into `02_`/`03_output_functions.R` if it goes into the SA. New outputs: add the data step to `02_`, a function to `03_output_functions.R`, and one call to `03_run_outputs.R`. Don't write one-off scripts. Superseded scripts go in `R/deprecated/` (reference only; never source or extend them).
 
 ## Data access routes
 

@@ -41,6 +41,8 @@ R/
   02_tidy_data.R               build the analysis tables
   03_output_functions.R        plot and table functions, theme
   03_run_outputs.R             console runner: writes all outputs
+  03_explore_who_functions.R   exploratory WHO gallery: build_x_*/plot_x_* functions
+  03_run_explore_who.R         console runner: exploratory gallery -> outputs/<yymmdd>_who-explore/
   04_make_dummy_register.R     auxiliary: rebuild dummy register tables
   04_check_register_schema.R   auxiliary, local only: print real table structure (no numbers)
 data-raw/                      committed public inputs (see data-raw/README.md)
@@ -56,6 +58,10 @@ data-processed/, outputs/, figures/, reports/   generated, gitignored
 | F-c | 5 | STEPS 2015-16 risk factor prevalence beside WHO (% of incident TB) and GBD 2023 (% of TB deaths) attributable fractions | STEPS, GBD, WHO | Done; STEPS values to verify against the full report |
 | F-d | 5, 9 | Child share (0-9 by South Tarawa and outer islands; national 0-14 vs WHO expected child share) and bacteriological confirmation | Register (plot_trend_child, plot_trend_bc, by_age_sex_year), WHO | Code aligned to real tables |
 | Annex C | Annex | Data landscape table | `data-raw/landscape/data_landscape.csv` | First draft |
+
+## Exploratory WHO gallery
+
+`source("R/03_run_explore_who.R")` downloads the WHO Global TB database files (2026 release from GitHub; laboratory data from the WHO TB data download service, which the GitHub release lacks), and writes 16 candidate figures (X01-X16) with their data to `outputs/<yymmdd>_who-explore/`. They use variables Kiribati reports every year that rarely reach WHO reports (Xpert tests, rifampicin testing, contacts and TPT, screening yield, relapse basis, outcomes, HIV testing, budget and spending, lab capacity) plus a Pacific peer comparison, and each subtitle says whether the pattern looks like a reporting artefact, a signal, a gap or a strength. They are candidates to choose from, not SA figures. Public WHO data only.
 
 ## Related
 
