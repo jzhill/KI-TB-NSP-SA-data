@@ -15,8 +15,9 @@ Contributors and AI agents: read [AGENTS.md](AGENTS.md) for coding standards and
    ```r
    source("R/01_load_data.R")    # load all sources -> data-processed/sa_inputs.qs2
    source("R/02_tidy_data.R")    # analysis tables  -> data-processed/sa_tidy.qs2
-   source("R/03_run_outputs.R")  # figures, tables -> outputs/figures/ and outputs/tables/
+   source("R/03_run_outputs.R")  # every output -> outputs/ (figures, tables, explore-who, package)
    ```
+4. After a pull you can usually run just 02 and 03. Run 01 again when the pull changes `R/01_load_data.R` or the loaders in `R/functions_all.R`, when your register tables change, or to refresh the WHO downloads (delete `data-processed/cache/` first; downloads are cached). The `04_` scripts are optional helpers, run only when needed.
 
 ## Data rules
 
@@ -39,11 +40,8 @@ R/
   functions_all.R              constants, loaders for every source
   01_load_data.R               load all sources
   02_tidy_data.R               build the analysis tables
-  03_output_functions.R        plot and table functions, theme
-  03_run_outputs.R             console runner: writes all outputs
-  03_explore_who_functions.R   exploratory WHO gallery: build_x_*/plot_x_* functions
-  03_run_explore_who.R         console runner: exploratory gallery -> outputs/explore-who/
-  03_run_package.R             renders the interactive figure package (Quarto) -> outputs/package/
+  03_output_functions.R        plot and table functions, theme (incl. WHO data figures build_x_*/plot_x_*)
+  03_run_outputs.R             console runner: writes all outputs, including the figure package
   04_make_dummy_register.R     auxiliary: rebuild dummy register tables
   04_check_register_schema.R   auxiliary, local only: print real table structure (no numbers)
 quarto/                        figure package source (ki_tb_figure_package.qmd)
@@ -66,22 +64,15 @@ data-processed/, outputs/, figures/, reports/   generated, gitignored
 | Diabetes by age | 8 | GBD % of TB deaths attributable to high fasting glucose by age, beside WHO % of adult incident TB attributable to diabetes | GBD, WHO | Exploratory |
 | Annex C | Annex | Data landscape table | `data-raw/landscape/data_landscape.csv` | First draft |
 
-## Exploratory WHO gallery
+## WHO data figures
 
-`source("R/03_run_explore_who.R")` downloads the WHO Global TB database files (2026 release from GitHub; laboratory data from the WHO TB data download service, which the GitHub release lacks), and writes 16 candidate figures (X01-X16) with their data to `outputs/explore-who/`. They use variables Kiribati reports every year that rarely reach WHO reports (Xpert tests, rifampicin testing, contacts and TPT, screening yield, relapse basis, outcomes, HIV testing, budget and spending, lab capacity) plus a Pacific peer comparison, and each subtitle says whether the pattern looks like a reporting artefact, a signal, a gap or a strength. They are candidates to choose from, not SA figures. Public WHO data only.
+`01_load_data.R` downloads the WHO Global TB database files (2026 release from GitHub; laboratory data from the WHO TB data download service, which the GitHub release lacks), and `03_run_outputs.R` writes 16 candidate figures (X01-X16) with their data to `outputs/explore-who/`. They use variables Kiribati reports every year that rarely reach WHO reports (Xpert tests, rifampicin testing, contacts and TPT, screening yield, relapse basis, outcomes, HIV testing, budget and spending, lab capacity) plus a Pacific peer comparison, and each subtitle says whether the pattern looks like a reporting artefact, a signal, a gap or a strength. They are candidates to choose from, not SA figures. Public WHO data only.
 
 ## Interactive figure package
 
 One self-contained HTML file with every figure, in three numbered sections (1 main figures, 2 WHO Global TB data, 3 additional exploration), with hover tooltips, highlighting and save-as-PNG (ggiraph), sections and short notes. It opens offline in any browser. It contains register-based figures, so it is rendered locally and shared only with the team covered by MHMS data access agreements; never commit or publish it.
 
-```r
-source("R/01_load_data.R")
-source("R/02_tidy_data.R")
-source("R/03_run_explore_who.R")
-source("R/03_run_package.R")   # -> outputs/package/ki_tb_figure_package.html
-```
-
-Needs Quarto (bundled with recent RStudio; otherwise https://quarto.org) and the ggiraph package (`renv::install("ggiraph")`, then `renv::snapshot()`).
+`03_run_outputs.R` renders it last, to `outputs/package/ki_tb_figure_package.html`. Needs Quarto (bundled with recent RStudio; otherwise https://quarto.org) and the ggiraph package (`renv::install("ggiraph")`, then `renv::snapshot()`).
 
 ## Related
 

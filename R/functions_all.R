@@ -143,7 +143,7 @@ load_undernourishment <- function() {
 
 # WHO Global TB database: exploratory gallery ------------------------------
 
-# Every WHO reported-data file used by the exploratory gallery (R/03_run_explore_who.R).
+# Every WHO reported-data file used by the WHO data figures (build_x_*() in R/03_output_functions.R).
 # Laboratory and policy data are not in the GitHub release, so they come from
 # the WHO TB data download service (latest data the service holds)
 who_explore_files <- c(

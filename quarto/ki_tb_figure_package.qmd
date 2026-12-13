@@ -25,7 +25,7 @@ execute:
 # ki_tb_figure_package.qmd
 # Purpose: One self-contained HTML file with every repository figure, made
 #          interactive with ggiraph (hover tooltips, highlight, save as PNG).
-#          Rendered locally by R/03_run_package.R; never committed (it can hold
+#          Rendered locally at the end of R/03_run_outputs.R; never committed (it can hold
 #          register-based figures)
 # Drafted with Claude Code for the Kiribati TB NSP situation analysis
 # Last modified: 2026-12-13
@@ -37,10 +37,9 @@ library(ggiraph)
 
 source(here("R", "functions_all.R"))
 source(here("R", "03_output_functions.R"))
-source(here("R", "03_explore_who_functions.R"))
 
 sa_tidy     <- qs_read(here("data-processed", "sa_tidy.qs2"))
-who_explore <- qs_read(here("data-processed", "who_explore.qs2"))
+who_explore <- sa_tidy$who_explore
 caption_register <- caption_for_register(sa_tidy$register_ref)
 is_dummy <- sa_tidy$register_ref == "dummy-register"
 
