@@ -1,0 +1,26 @@
+dataset,variable,area,label
+budget,budget_tot,Budget,Total budget
+budget,cf_tot_domestic,Budget,Domestic funding committed
+budget,budget_cpp_dstb,Budget,Drug cost per patient (DS-TB)
+budget,budget_cpp_mdr,Budget,Drug cost per patient (MDR-TB)
+budget,budget_staff,Budget,Staff budget line
+budget,tx_dstb,Budget,DS-TB patients to treat
+budget,tx_mdr,Budget,MDR-TB patients to treat
+expenditure,exp_tot,Spending,Total expenditure
+expenditure,rcvd_tot_domestic,Spending,Domestic funds received
+expenditure,exp_cpp_dstb,Spending,Drug cost per patient (DS-TB)
+expenditure,exp_cpp_mdr,Spending,Drug cost per patient (MDR-TB)
+expenditure,hcfvisit_dstb,Utilisation,Facility visits per DS-TB patient
+expenditure,hospd_prct_dstb,Utilisation,% DS-TB patients hospitalised
+expenditure,hospd_dur_dstb,Utilisation,Days in hospital (DS-TB)
+expenditure,hospd_dur_mdr,Utilisation,Days in hospital (MDR-TB)
+expenditure,hosp_type_mdr,Utilisation,Hospital type (MDR-TB)
+labs,m_wrd_tests_performed,Laboratory,Xpert tests performed
+labs,m_wrd_tests_positive,Laboratory,Xpert tests positive
+labs,smear,Laboratory,Smear microscopy sites
+contact_tpt,newinc_con,Contacts and TPT,Contacts identified
+contact_tpt,newinc_con_screen,Contacts and TPT,Contacts screened
+contact_tpt,newinc_con_prevtx,Contacts and TPT,Contacts started TPT
+contact_tpt,newinc_con04_prevtx,Contacts and TPT,Under-5 contacts started TPT
+contact_tpt,newinc_con_prevtx_cmplt,Contacts and TPT,Contacts completed TPT
+contact_tpt,newinc_from_screen,Contacts and TPT,Cases found by screening
