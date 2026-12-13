@@ -3,7 +3,7 @@
 # Console runner for the exploratory WHO gallery
 # Purpose: Download the WHO Global TB database files (Kiribati and Pacific
 #          peers), build the candidate figures X01-X16 and save them to
-#          outputs/<yymmdd>_who-explore/ with a companion CSV for each in tables/.
+#          outputs/explore-who/ (overwritten each run) with a companion CSV for each in tables/.
 #          WHO public data only (no register data), independent of 01-03
 # Drafted with Claude Code for the Kiribati TB NSP situation analysis
 # Last modified: 2026-12-13
@@ -22,7 +22,7 @@ source(here("R", "03_explore_who_functions.R"))
 who_explore <- load_who_explore()
 qs_save(who_explore, here("data-processed", "who_explore.qs2"))
 
-outputs_dir <- here("outputs", paste0(format(Sys.Date(), "%y%m%d"), "_who-explore"))
+outputs_dir <- here("outputs", "explore-who")
 tables_dir  <- file.path(outputs_dir, "tables")
 unlink(outputs_dir, recursive = TRUE)
 dir.create(tables_dir, recursive = TRUE)
@@ -55,4 +55,5 @@ save_explore("x14_funding",              build_x_funding,      plot_x_funding,  
 save_explore("x15_pacific_peers",        build_x_peers,        plot_x_peers,        24, 20)
 save_explore("x16_lab_capacity",         build_x_lab_capacity, plot_x_lab_capacity, 24, 11)
 
+writeLines(build_outputs_note(), here("outputs", "README.md"))
 message(">>> Done: ", outputs_dir)

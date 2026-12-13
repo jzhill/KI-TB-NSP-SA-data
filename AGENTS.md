@@ -30,10 +30,10 @@ Numbered scripts run in order; `04_` scripts are auxiliary helpers, not pipeline
 | `R/01_load_data.R` | Loads every source and saves the list `data-processed/sa_inputs.qs2` |
 | `R/02_tidy_data.R` | Joins and derives the analysis tables behind each figure; saves `data-processed/sa_tidy.qs2` |
 | `R/03_output_functions.R` | Library of plot/table functions (`plot_*()`, `build_*()`), theme `theme_sa()`, palette `pal_sa`. Functions only, no file I/O |
-| `R/03_run_outputs.R` | Console runner: calls the functions and writes `outputs/<yymmdd>_<register_ref>/` (PNG + PDF), with the data behind each figure as CSV in `tables/` |
+| `R/03_run_outputs.R` | Console runner: calls the functions and writes `outputs/figures/` (PNG + PDF), with the data behind each figure as CSV in `outputs/tables/`; overwrites the last run and records the data inputs in `outputs/README.md` |
 | `R/03_explore_who_functions.R` | Exploratory gallery library: `build_x_*()` / `plot_x_*()` pairs for candidate figures X01-X16 from the full WHO Global TB database (Kiribati and Pacific peers). Uses `theme_sa()` and `pal_sa` |
-| `R/03_run_explore_who.R` | Console runner for the gallery: downloads the WHO files (`load_who_explore()`), writes `outputs/<yymmdd>_who-explore/` (PNG + CSV per figure). Public WHO data only; independent of 01-03 |
-| `R/03_run_package.R` | Renders `quarto/ki_tb_figure_package.qmd` (every figure, in three numbered sections, interactive via ggiraph) to one self-contained HTML in `outputs/<yymmdd>_<register_ref>_figure-package/`. Run after 01, 02 and `03_run_explore_who.R`. Holds register figures: team only, never committed |
+| `R/03_run_explore_who.R` | Console runner for the gallery: downloads the WHO files (`load_who_explore()`), writes `outputs/explore-who/` (PNG + CSV per figure). Public WHO data only; independent of 01-03 |
+| `R/03_run_package.R` | Renders `quarto/ki_tb_figure_package.qmd` (every figure, in three numbered sections, interactive via ggiraph) to one self-contained HTML in `outputs/package/`. Run after 01, 02 and `03_run_explore_who.R`. Holds register figures: team only, never committed |
 | `R/04_make_dummy_register.R` | Rebuilds the dummy register tables |
 | `R/04_check_register_schema.R` | Run locally: prints the real register tables' structure without numbers |
 
