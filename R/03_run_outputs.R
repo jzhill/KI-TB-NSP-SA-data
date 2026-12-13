@@ -51,14 +51,14 @@ message("-> F-b subnational CNR (register: ", sa_tidy$register_ref, ")")
 
 save_plot_png_pdf(plot_subnational(sa_tidy$island_cnr, sa_tidy$division_cnr, sa_tidy$cnr_years,
                                    sa_tidy$min_island_pop, caption_register),
-                  "fig_b_subnational_cnr_crowding_expenditure", width = 26, height = 12)
+                  "fig_b_subnational_cnr_crowding_expenditure", width = 34, height = 13)
 write_csv(sa_tidy$island_cnr, file.path(tables_dir, "fig_b_island_cnr.csv"), na = "")
 write_csv(sa_tidy$division_cnr, file.path(tables_dir, "fig_b_division_cnr.csv"), na = "")
 
 # F-c Risk factors -------------------------------------------------------
 message("-> F-c risk factors")
 
-save_plot_png_pdf(plot_risk_factors(sa_tidy$risk_prevalence, sa_tidy$risk_attributable),
+save_plot_png_pdf(plot_risk_factors(sa_tidy$risk_prevalence, sa_tidy$risk_attributable, sa_tidy$undernourishment_year),
                   "fig_c_risk_factors", width = 24, height = 11)
 write_csv(sa_tidy$risk_prevalence, file.path(tables_dir, "fig_c_risk_prevalence.csv"), na = "")
 write_csv(sa_tidy$risk_attributable %>% mutate(across(starts_with("pct"), ~ round(.x, 1))),
@@ -73,26 +73,30 @@ save_plot_png_pdf(plot_child_bact(sa_tidy$child_share, sa_tidy$bact_share,
 write_csv(sa_tidy$child_share, file.path(tables_dir, "fig_d_child_share.csv"))
 write_csv(sa_tidy$bact_share, file.path(tables_dir, "fig_d_bact_share.csv"))
 
-# I1-I4 Integration figures -------------------------------------------------
-message("-> I1-I4 integration figures")
-
-save_plot_png_pdf(plot_acf_change(sa_tidy$acf_change, sa_tidy$acf_years, caption_register),
-                  "fig_i1_acf_change_islands_villages", width = 28, height = 18)
-write_csv(sa_tidy$acf_change, file.path(tables_dir, "fig_i1_acf_change.csv"), na = "")
+# Figures that combine sources ---------------------------------------------
+message("-> Figures combining sources")
 
 save_plot_png_pdf(plot_reg_who(sa_tidy$reg_who_compare, caption_register),
-                  "fig_i2_register_vs_who", width = 30, height = 10)
-write_csv(sa_tidy$reg_who_compare, file.path(tables_dir, "fig_i2_register_vs_who.csv"), na = "")
+                  "fig_register_vs_who", width = 30, height = 10)
+write_csv(sa_tidy$reg_who_compare, file.path(tables_dir, "fig_register_vs_who.csv"), na = "")
 
-save_plot_png_pdf(plot_acf_timeline(sa_tidy$acf_monthly, sa_tidy$acf_programme, caption_register),
-                  "fig_i3_acf_timeline", width = 26, height = 18)
-write_csv(sa_tidy$acf_monthly, file.path(tables_dir, "fig_i3_monthly.csv"), na = "")
-write_csv(sa_tidy$acf_programme, file.path(tables_dir, "fig_i3_programme.csv"), na = "")
+save_plot_png_pdf(plot_age_estimates(sa_tidy$age_gbd_compare, sa_tidy$age_who_compare, caption_register),
+                  "fig_age_notified_vs_estimates", width = 20, height = 18)
+write_csv(sa_tidy$age_gbd_compare, file.path(tables_dir, "fig_age_notified_vs_gbd.csv"), na = "")
+write_csv(sa_tidy$age_who_compare, file.path(tables_dir, "fig_age_notified_vs_who.csv"), na = "")
 
-save_plot_png_pdf(plot_age_gbd(sa_tidy$age_gbd_compare, sa_tidy$gbd_risks_age, caption_register),
-                  "fig_i4_age_gbd_risks", width = 30, height = 12)
-write_csv(sa_tidy$age_gbd_compare, file.path(tables_dir, "fig_i4_age_gbd.csv"), na = "")
-write_csv(sa_tidy$gbd_risks_age, file.path(tables_dir, "fig_i4_gbd_risks_age.csv"), na = "")
+save_plot_png_pdf(plot_who_programme(sa_tidy$who_programme),
+                  "fig_who_programme_counts", width = 26, height = 14)
+write_csv(sa_tidy$who_programme, file.path(tables_dir, "fig_who_programme_counts.csv"), na = "")
+
+save_plot_png_pdf(plot_monthly_register(sa_tidy$reg_monthly, caption_register),
+                  "fig_monthly_register", width = 26, height = 20)
+write_csv(sa_tidy$reg_monthly, file.path(tables_dir, "fig_monthly_register.csv"), na = "")
+
+save_plot_png_pdf(plot_diabetes_age(sa_tidy$diabetes_gbd, sa_tidy$diabetes_who),
+                  "fig_diabetes_age_gbd_who", width = 26, height = 11)
+write_csv(sa_tidy$diabetes_gbd, file.path(tables_dir, "fig_diabetes_age_gbd.csv"), na = "")
+write_csv(sa_tidy$diabetes_who, file.path(tables_dir, "fig_diabetes_who.csv"), na = "")
 
 # Annex C Data landscape -----------------------------------------------------
 message("-> Annex C data landscape")

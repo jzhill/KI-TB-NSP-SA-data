@@ -56,13 +56,14 @@ data-processed/, outputs/, figures/, reports/   generated, gitignored
 | ID | SA section | Output | Data | Status |
 |---|---|---|---|---|
 | F-a | 5 | Notified TB vs WHO (2026 and 2025 rounds) and GBD 2023 estimated incidence, 95% UI; Nanikai pilot (Q4 2022) and PEARL ACF (from April 2023) marked | WHO, GBD | Done |
-| F-b | 5 | Island CNR vs census crowding; division CNR vs HIES median expenditure | Register, census, HIES | Code aligned to real tables (register "south tarawa" includes Betio, so census Betio is merged into it) |
-| F-c | 5 | STEPS 2015-16 risk factor prevalence beside WHO (% of incident TB) and GBD 2023 (% of TB deaths) attributable fractions | STEPS, GBD, WHO | Done; STEPS values to verify against the full report |
+| F-b | 5 | Island CNR vs census crowding and population density; division CNR vs HIES median expenditure | Register, census, HIES | Code aligned to real tables (register "south tarawa" includes Betio, so census Betio is merged into it) |
+| F-c | 5 | STEPS 2015-16 risk factor prevalence (FAO undernourishment for undernutrition) beside WHO (% of incident TB) and GBD 2023 (% of TB deaths) attributable fractions | STEPS, GBD, WHO | Done; STEPS values to verify against the full report |
 | F-d | 5, 9 | Child share (0-9 by South Tarawa and outer islands; national 0-14 vs WHO expected child share) and bacteriological confirmation | Register (plot_trend_child, plot_trend_bc, by_age_sex_year), WHO | Code aligned to real tables |
-| I1 | 5, 7 | Island and South Tarawa village CNR, 2019-22 vs 2023-24 (ACF), against distance from South Tarawa | Register (by_geography_year), census, island coordinates | Done |
-| I2 | 12 | Register against WHO for the same counts (new and relapse, relapses, bacteriologically confirmed, extrapulmonary, children) | Register (case_type_year, by_bact_site_year, by_age_sex_year), WHO | Done |
-| I3 | 7 | Monthly registrations (12-month average) with ACF periods, lined up with annual WHO screening, contact, TPT and Xpert counts | Register (plot_trend_monthly), WHO | Done |
-| I4 | 5, 8 | Notified / GBD 2023 incidence ratio by broad age; GBD share of TB deaths from diabetes and high BMI by age | Register (by_age_sex_year), GBD | Done |
+| Register vs WHO | 12 | Register against WHO for the same counts (new and relapse, relapses, bacteriologically confirmed, extrapulmonary, children) | Register (case_type_year, by_bact_site_year, by_age_sex_year), WHO | Done |
+| Age vs estimates | 5 | Notified / estimated incidence by broad age: GBD 2023 (every year) and WHO (latest year of the 2025 and 2026 rounds) | Register (by_age_sex_year), GBD, WHO | Done |
+| WHO programme counts | 7 | Screening yield, contacts evaluated, short TPT and Xpert tests reported to WHO, with the year WHO began collecting each and years not reported | WHO | Done |
+| Monthly registrations | 7 | Monthly registrations with 12-month average and a month-by-year seasonality grid | Register (plot_trend_monthly) | Exploratory |
+| Diabetes by age | 8 | GBD % of TB deaths attributable to high fasting glucose by age, beside WHO % of adult incident TB attributable to diabetes | GBD, WHO | Exploratory |
 | Annex C | Annex | Data landscape table | `data-raw/landscape/data_landscape.csv` | First draft |
 
 ## Exploratory WHO gallery
@@ -71,7 +72,7 @@ data-processed/, outputs/, figures/, reports/   generated, gitignored
 
 ## Interactive figure package
 
-One self-contained HTML file with every figure (F-a to F-d, integration figures I1-I4 and X01-X16), with hover tooltips, highlighting and save-as-PNG (ggiraph), sections and short notes. It opens offline in any browser. It contains register-based figures, so it is rendered locally and shared only with the team covered by MHMS data access agreements; never commit or publish it.
+One self-contained HTML file with every figure, in three numbered sections (1 main figures, 2 WHO Global TB data, 3 additional exploration), with hover tooltips, highlighting and save-as-PNG (ggiraph), sections and short notes. It opens offline in any browser. It contains register-based figures, so it is rendered locally and shared only with the team covered by MHMS data access agreements; never commit or publish it.
 
 ```r
 source("R/01_load_data.R")

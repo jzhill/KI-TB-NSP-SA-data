@@ -46,12 +46,17 @@ incidence_compare <- bind_rows(
 
 # Risk factors (F-c) -----------------------------------------------------------
 
+undernourishment_year <- max(sa_inputs$undernourishment$year)
+
 risk_prevalence <- sa_inputs$steps %>%
-  filter(indicator %in% c("current_smoking", "raised_glucose", "obese",
-                          "current_drinking", "heavy_episodic_drinking")) %>%
+  filter(indicator %in% c("current_smoking", "raised_glucose", "obese", "current_drinking")) %>%
   # suppress error bars where the printed CI is implausible (see data-raw/steps/PROVENANCE.md)
   mutate(lower = if_else(is.na(source_note), lower, NA_real_),
-         upper = if_else(is.na(source_note), upper, NA_real_))
+         upper = if_else(is.na(source_note), upper, NA_real_)) %>%
+  # FAO undernourishment (whole population) stands in for undernutrition: STEPS has no underweight measure
+  bind_rows(sa_inputs$undernourishment %>%
+              filter(year == undernourishment_year) %>%
+              transmute(indicator = "undernourishment", sex = "both", value))
 
 who_att <- sa_inputs$who_incidence_age %>%
   filter(sex == "a", risk_factor != "all")
@@ -154,47 +159,10 @@ who_child_share <- sa_inputs$who_incidence_age %>%
   filter(sex == "a", risk_factor == "all", age_group %in% c("0-14", "15plus")) %>%
   summarise(year = first(year), pct = best[age_group == "0-14"] / sum(best) * 100)
 
-# Integration figures (I1-I4) ------------------------------------------------------
+# Integration figures ------------------------------------------------------------
 # Register tables carry all registered cases (every case type) unless stated
 
-acf_pre_years <- 2019:2022   # before continuous PEARL ACF
-acf_on_years  <- 2023:2024   # ACF years with complete register data
-
-## I1 Island and village CNR before and during ACF, and distance ----
-
-# Great-circle distance (km) from South Tarawa
-dist_km <- function(lat, lon, lat0, lon0) {
-  rad <- pi / 180
-  6371 * acos(pmin(1, sin(lat * rad) * sin(lat0 * rad) +
-                     cos(lat * rad) * cos(lat0 * rad) * cos((lon - lon0) * rad)))
-}
-st_coord <- filter(sa_inputs$island_coords, island == "South Tarawa")
-
-island_distance <- sa_inputs$island_coords %>%
-  mutate(distance_km = dist_km(lat, lon, st_coord$lat, st_coord$lon)) %>%
-  select(island, distance_km)
-
-acf_change <- sa_inputs$reg_geography %>%
-  filter(geo_level %in% c("island", "village"), sex == "total", measure == "cnr_per_100k",
-         year %in% c(acf_pre_years, acf_on_years)) %>%
-  mutate(period = if_else(year %in% acf_on_years, "acf", "pre")) %>%
-  group_by(geo_level, geo, period) %>%
-  summarise(n = sum(numerator), pop = mean(denominator), py = sum(denominator), .groups = "drop") %>%
-  mutate(cnr = n / py * 1e5) %>%
-  pivot_wider(names_from = period, values_from = c(n, pop, py, cnr)) %>%
-  left_join(island_lookup %>% select(name_variant, island), by = c("geo" = "name_variant")) %>%
-  mutate(island = if_else(geo_level == "village", NA_character_, island),
-         name = if_else(geo_level == "village", str_to_title(geo), island)) %>%
-  left_join(island_divisions %>% select(island, division_hies), by = "island") %>%
-  mutate(group = case_when(geo_level == "village" ~ "South Tarawa villages",
-                           island == "South Tarawa" ~ "South Tarawa villages",
-                           TRUE ~ paste0(str_to_title(division_hies), " (outer islands)")),
-         name = if_else(island %in% "South Tarawa", "South Tarawa (all)", name),
-         ratio = cnr_acf / cnr_pre) %>%
-  left_join(island_distance, by = "island") %>%
-  filter(pop_pre >= min_island_pop)
-
-## I2 Register vs WHO: the same quantities from two sources ----
+## Register vs WHO: the same quantities from two sources ----
 
 reg_nat <- function(d, ...) d %>% filter(sex == "total", measure == "notifications", ...)
 
@@ -226,45 +194,57 @@ reg_who_compare <- bind_rows(
                                          "Extrapulmonary", "Relapse")),
          diff_pct = (register - who) / who * 100)
 
-## I3 ACF timeline: monthly register counts and WHO programme counts ----
+## Monthly registrations ----
 
 # Months after the last register entry are zero-filled in the source table
 last_month <- max(sa_inputs$reg_monthly$month_date[sa_inputs$reg_monthly$n > 0])
 
-acf_monthly <- sa_inputs$reg_monthly %>%
-  filter(month_date >= as.Date("2018-01-01"), month_date <= last_month) %>%
+reg_monthly <- sa_inputs$reg_monthly %>%
+  filter(month_date >= as.Date("2016-01-01"), month_date <= last_month) %>%
   arrange(month_date) %>%
-  mutate(roll12 = slider_mean(n, 12))
+  mutate(roll12 = slider_mean(n, 12),
+         year = as.integer(format(month_date, "%Y")),
+         month = factor(month.abb[as.integer(format(month_date, "%m"))], month.abb))
 
-acf_programme <- full_join(
-  sa_inputs$who_explore$contact_tpt %>%
-    filter(iso3 == "KIR") %>%
-    select(year, `Cases found by screening` = newinc_from_screen,
-           `Household contacts screened` = newinc_con_screen,
-           `People started on short TPT` = prevtx_short_rifamycin),
-  sa_inputs$who_explore$labs %>%
-    filter(iso3 == "KIR") %>%
-    select(year, `Xpert tests performed` = m_wrd_tests_performed),
-  by = "year"
-) %>%
-  filter(year >= 2018) %>%
-  pivot_longer(-year, names_to = "indicator", values_to = "value") %>%
-  filter(!is.na(value)) %>%
-  mutate(date = as.Date(paste0(year, "-07-01")))
+## WHO programme counts, with the year WHO began collecting each ----
+# first_year_collected: first year any country reported the variable in the
+# global files (2026 round, checked 2026-12-13)
 
-## I4 Notified vs GBD-estimated incidence by age, and risks by age ----
+who_programme_vars <- tribble(
+  ~indicator,                                     ~dataset,      ~variable,                ~first_year_collected,
+  "Cases found through screening",                "contact_tpt", "newinc_from_screen",     2023,
+  "Household contacts evaluated",                 "contact_tpt", "newinc_con_screen",      2019,
+  "People started on short (rifamycin) TPT",      "contact_tpt", "prevtx_short_rifamycin", 2018,
+  "Rapid molecular (Xpert) tests performed",      "labs",        "m_wrd_tests_performed",  2021
+)
+
+who_programme <- who_programme_vars %>%
+  pmap_dfr(function(indicator, dataset, variable, first_year_collected) {
+    d <- sa_inputs$who_explore[[dataset]]
+    tibble(year = seq(2018, max(d$year))) %>%
+      left_join(d %>% filter(iso3 == "KIR") %>% select(year, value = all_of(variable)), by = "year") %>%
+      mutate(indicator = indicator, first_year_collected = first_year_collected,
+             status = case_when(year < first_year_collected ~ "Not collected by WHO",
+                                is.na(value) ~ "Not reported",
+                                TRUE ~ "Reported"))
+  }) %>%
+  mutate(indicator = factor(indicator, who_programme_vars$indicator))
+
+## Notified vs estimated incidence by age: GBD and WHO ----
 
 age_broad <- tibble(
-  age = c("0-4", "5-14", "15-24", "25-34", "35-44", "45-54", "55-64", "65+",
+  age = c("0-4", "5-14", "15-24", "25-34", "35-44", "45-54", "55-64", "65+", "65plus",
           "<5 years", "5-9 years", "10-14 years", "15-19 years", "20-54 years", "55+ years"),
-  age_broad = c("0-14", "0-14", "15-54", "15-54", "15-54", "15-54", "55+", "55+",
+  age_broad = c("0-14", "0-14", "15-54", "15-54", "15-54", "15-54", "55+", "55+", "55+",
                 "0-14", "0-14", "0-14", "15-54", "15-54", "55+")
 )
 
-age_gbd_compare <- reg_nat(sa_inputs$reg_age_sex) %>%
+reg_age_broad <- reg_nat(sa_inputs$reg_age_sex) %>%
   inner_join(age_broad, by = c("age_group" = "age")) %>%
   group_by(year, age_broad) %>%
-  summarise(notified = sum(value), .groups = "drop") %>%
+  summarise(notified = sum(value), .groups = "drop")
+
+age_gbd_compare <- reg_age_broad %>%
   inner_join(sa_inputs$gbd_incidence_age %>%
                inner_join(age_broad, by = "age") %>%
                group_by(year, age_broad) %>%
@@ -272,11 +252,43 @@ age_gbd_compare <- reg_nat(sa_inputs$reg_age_sex) %>%
              by = c("year", "age_broad")) %>%
   mutate(ratio = notified / gbd)
 
-gbd_risks_age <- sa_inputs$gbd_risks_age %>%
-  filter(rei %in% c("High fasting plasma glucose", "High body-mass index")) %>%
-  mutate(rei = recode(rei, "High fasting plasma glucose" = "Diabetes (high fasting glucose)",
-                      "High body-mass index" = "High BMI"),
-         age = str_remove(age, " years"))
+# WHO publishes age-specific estimates for the latest year of each round only.
+# Notified: register where it covers the year, otherwise as reported to WHO
+who_notified_age <- sa_inputs$who_notified %>%
+  transmute(year,
+            `0-14` = coalesce(newrel_m014, newrel_m04 + newrel_m514) + coalesce(newrel_f014, newrel_f04 + newrel_f514),
+            `15-54` = newrel_m1524 + newrel_m2534 + newrel_m3544 + newrel_m4554 +
+              newrel_f1524 + newrel_f2534 + newrel_f3544 + newrel_f4554,
+            `55+` = newrel_m5564 + newrel_m65 + newrel_f5564 + newrel_f65) %>%
+  pivot_longer(-year, names_to = "age_broad", values_to = "who_reported")
+
+age_who_compare <- bind_rows(sa_inputs$who_incidence_age_2025 %>% mutate(round = "WHO 2025 report"),
+                             sa_inputs$who_incidence_age %>% mutate(round = paste("WHO", who_report_year, "report"))) %>%
+  filter(sex == "a", risk_factor == "all") %>%
+  inner_join(age_broad, by = c("age_group" = "age")) %>%
+  group_by(round, year, age_broad) %>%
+  summarise(who = sum(best), who_lo = sum(lo), who_hi = sum(hi), .groups = "drop") %>%
+  left_join(reg_age_broad %>% rename(register = notified), by = c("year", "age_broad")) %>%
+  left_join(who_notified_age, by = c("year", "age_broad")) %>%
+  mutate(notified = coalesce(register, who_reported),
+         notified_source = if_else(is.na(register), "as reported to WHO", "NTP register"),
+         ratio = notified / who)
+
+## Diabetes and TB by age: GBD against WHO ----
+
+diabetes_gbd <- sa_inputs$gbd_risks_age %>%
+  filter(rei == "High fasting plasma glucose", year >= 2000) %>%
+  mutate(age = str_remove(age, " years"))
+
+# WHO diabetes-attributable cases are for ages 18+; the nearest published
+# incidence denominator is 15+
+diabetes_who <- bind_rows(sa_inputs$who_incidence_age_2025 %>% mutate(round = "WHO 2025 report"),
+                          sa_inputs$who_incidence_age %>% mutate(round = paste("WHO", who_report_year, "report"))) %>%
+  filter(sex == "a", (risk_factor == "dia" & age_group == "18plus") | (risk_factor == "all" & age_group == "15plus")) %>%
+  group_by(round, year) %>%
+  summarise(attributable = best[risk_factor == "dia"], att_lo = lo[risk_factor == "dia"], att_hi = hi[risk_factor == "dia"],
+            inc_15plus = best[risk_factor == "all"], .groups = "drop") %>%
+  mutate(pct = attributable / inc_15plus * 100, pct_lo = att_lo / inc_15plus * 100, pct_hi = att_hi / inc_15plus * 100)
 
 # Save ---------------------------------------------------------------------------------
 
@@ -293,13 +305,14 @@ sa_tidy <- list(
   bact_share        = bact_share,
   who_child_share   = who_child_share,
   landscape         = sa_inputs$landscape,
-  acf_change        = acf_change,
-  acf_years         = list(pre = acf_pre_years, acf = acf_on_years),
   reg_who_compare   = reg_who_compare,
-  acf_monthly       = acf_monthly,
-  acf_programme     = acf_programme,
+  reg_monthly       = reg_monthly,
+  who_programme     = who_programme,
   age_gbd_compare   = age_gbd_compare,
-  gbd_risks_age     = gbd_risks_age
+  age_who_compare   = age_who_compare,
+  diabetes_gbd      = diabetes_gbd,
+  diabetes_who      = diabetes_who,
+  undernourishment_year = undernourishment_year
 )
 
 qs_save(sa_tidy, here("data-processed", "sa_tidy.qs2"))

@@ -5,11 +5,11 @@ Small, public files that can only be downloaded by hand, committed exactly as re
 | Folder | Register | What |
 |---|---|---|
 | `ihme-gbd/` | D353 | IHME GBD 2023 TB estimates and risk-attributable burden (zips) |
-| `who-gtb-2025round/` | D102 | WHO burden estimates from the 2025 report round, for comparison with the current round |
+| `who-gtb-2025round/` | D102 | WHO burden estimates from the 2025 report round (all years, and Kiribati age-sex estimates for 2024), for comparison with the current round |
 | `nso-census/` | D301 | 2020 census island profile table |
 | `steps/` | D114 | STEPS 2015-16 fact sheet values, transcribed (TB-relevant indicators) |
 | `hies/` | D349 | HIES 2019-20 expenditure by stratum (Table 63), transcribed |
-| `lookup/` | | Island name variants, island-to-division mapping, census row labels, WHO reporting-grid variables, approximate island centroids (`island_coords.csv`: hand-entered to about 0.05 degrees, for distance from South Tarawa only) |
+| `lookup/` | | Island name variants, island-to-division mapping, census row labels, WHO reporting-grid variables |
 | `landscape/` | | `data_landscape.csv`, the source for SA Annex C |
 | `dummy-register/` | | DUMMY register tables (made-up values), built by `R/04_make_dummy_register.R` |
 
