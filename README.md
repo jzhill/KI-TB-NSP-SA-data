@@ -43,8 +43,10 @@ R/
   03_run_outputs.R             console runner: writes all outputs
   03_explore_who_functions.R   exploratory WHO gallery: build_x_*/plot_x_* functions
   03_run_explore_who.R         console runner: exploratory gallery -> outputs/<yymmdd>_who-explore/
+  03_run_package.R             renders the interactive figure package (Quarto) -> outputs/<yymmdd>_<ref>_figure-package/
   04_make_dummy_register.R     auxiliary: rebuild dummy register tables
   04_check_register_schema.R   auxiliary, local only: print real table structure (no numbers)
+quarto/                        figure package source (ki_tb_figure_package.qmd)
 data-raw/                      committed public inputs (see data-raw/README.md)
 data-processed/, outputs/, figures/, reports/   generated, gitignored
 ```
@@ -62,6 +64,19 @@ data-processed/, outputs/, figures/, reports/   generated, gitignored
 ## Exploratory WHO gallery
 
 `source("R/03_run_explore_who.R")` downloads the WHO Global TB database files (2026 release from GitHub; laboratory data from the WHO TB data download service, which the GitHub release lacks), and writes 16 candidate figures (X01-X16) with their data to `outputs/<yymmdd>_who-explore/`. They use variables Kiribati reports every year that rarely reach WHO reports (Xpert tests, rifampicin testing, contacts and TPT, screening yield, relapse basis, outcomes, HIV testing, budget and spending, lab capacity) plus a Pacific peer comparison, and each subtitle says whether the pattern looks like a reporting artefact, a signal, a gap or a strength. They are candidates to choose from, not SA figures. Public WHO data only.
+
+## Interactive figure package
+
+One self-contained HTML file with every figure (F-a to F-d and X01-X16), with hover tooltips, highlighting and save-as-PNG (ggiraph), sections and short notes. It opens offline in any browser. It contains register-based figures, so it is rendered locally and shared only with the team covered by MHMS data access agreements; never commit or publish it.
+
+```r
+source("R/01_load_data.R")
+source("R/02_tidy_data.R")
+source("R/03_run_explore_who.R")
+source("R/03_run_package.R")   # -> outputs/<yymmdd>_<register_ref>_figure-package/ki_tb_figure_package.html
+```
+
+Needs Quarto (bundled with recent RStudio; otherwise https://quarto.org) and the ggiraph package (`renv::install("ggiraph")`, then `renv::snapshot()`).
 
 ## Related
 

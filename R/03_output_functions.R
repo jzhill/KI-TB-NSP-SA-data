@@ -16,6 +16,7 @@ library(tidyverse)
 library(scales)
 library(patchwork)
 library(ggrepel)
+library(ggiraph)
 library(knitr)
 
 # Themes and Styling ---------------------------------------------------
@@ -49,6 +50,11 @@ theme_sa <- function(base_size = 10) {
     )
 }
 
+# Interactive tooltips: the *_interactive geoms (ggiraph) draw exactly like the
+# plain ggplot geoms in PNG/PDF, and add hover tooltips in the HTML package.
+# tip() joins tooltip lines
+tip <- function(...) paste(..., sep = "<br>")
+
 # PEARL ACF marking for annual time series: pilot year line, then shading
 # from the first full ACF year to the end of the axis
 geom_acf_period <- function(x_max, label_y) {
@@ -80,6 +86,12 @@ plot_incidence_compare <- function(incidence_compare) {
                 aes(ymin = inc_100k_lo, ymax = inc_100k_hi), alpha = 0.15, colour = NA) +
     geom_line(aes(linetype = source), linewidth = 0.7) +
     geom_point(data = filter(incidence_compare, source == "Notified (new and relapse)"), size = 1.4) +
+    geom_point_interactive(aes(tooltip = tip(paste0("<b>", source, ", ", year, "</b>"),
+                                             if_else(is.na(inc_100k_lo), sprintf("%.0f per 100,000", inc_100k),
+                                                     sprintf("%.0f (%.0f-%.0f) per 100,000", inc_100k, inc_100k_lo, inc_100k_hi)),
+                                             if_else(is.na(inc_num), "", paste0(comma(inc_num), " cases"))),
+                               data_id = paste(source, year)),
+                           size = 3, alpha = 0.01, show.legend = FALSE) +
     scale_colour_manual(values = cols) +
     scale_fill_manual(values = cols, guide = "none") +
     scale_linetype_manual(values = ltys) +
@@ -122,7 +134,14 @@ plot_subnational <- function(island_cnr, division_cnr, cnr_years, min_island_pop
   yr_lab <- paste0(min(cnr_years), "-", max(cnr_years))
 
   p_island <- ggplot(island_cnr, aes(persons_per_household, cnr)) +
-    geom_point(aes(size = population, colour = oi_st, shape = census_flag), stroke = 0.8, alpha = 0.85) +
+    geom_point_interactive(aes(size = population, colour = oi_st, shape = census_flag, data_id = island,
+                               tooltip = tip(paste0("<b>", island, "</b> (", division_hies, ")"),
+                                             paste0("CNR ", round(cnr), " per 100,000"),
+                                             paste0(notifications, " notifications, ", yr_lab),
+                                             paste0(round(persons_per_household, 1), " persons per household"),
+                                             paste0("Population 2020: ", comma(population)),
+                                             census_flag)),
+                           stroke = 0.8, alpha = 0.85) +
     geom_text_repel(aes(label = island), size = 2.4, colour = "grey25", seed = 1,
                     min.segment.length = 0.2, segment.colour = "grey70", max.overlaps = Inf) +
     scale_colour_manual(values = c("South Tarawa" = pal_sa[["st"]], "Outer Islands" = pal_sa[["oi"]])) +
@@ -138,7 +157,11 @@ plot_subnational <- function(island_cnr, division_cnr, cnr_years, min_island_pop
            size = guide_legend(order = 3, title.position = "top"))
 
   p_division <- ggplot(division_cnr, aes(median_monthly_pc_expenditure_aud, cnr)) +
-    geom_point(aes(size = population_2019_est), colour = pal_sa[["who"]], alpha = 0.85) +
+    geom_point_interactive(aes(size = population_2019_est, data_id = division_hies,
+                               tooltip = tip(paste0("<b>", division_hies, "</b>"),
+                                             paste0("CNR ", round(cnr), " per 100,000"),
+                                             paste0("Median expenditure A$", round(median_monthly_pc_expenditure_aud), " per person per month"))),
+                           colour = pal_sa[["who"]], alpha = 0.85) +
     geom_text_repel(aes(label = division_hies), size = 2.6, colour = "grey25", seed = 1,
                     nudge_y = 30, point.padding = 0.8, min.segment.length = Inf) +
     scale_size_area(max_size = 9, guide = "none") +
@@ -188,7 +211,11 @@ plot_risk_factors <- function(risk_prevalence, risk_attributable) {
                         c(str_subset(unique(att$source), "^WHO"), str_subset(unique(att$source), "^GBD")))
 
   p_prev <- ggplot(prev, aes(value, label, fill = sex)) +
-    geom_col(position = position_dodge(width = 0.8), width = 0.75) +
+    geom_col_interactive(aes(tooltip = tip(paste0("<b>", str_replace_all(label, "\n", " "), "</b>"),
+                                           paste0(sex, ": ", round(value, 1), "%",
+                                                  if_else(is.na(lower), "", sprintf(" (%.1f-%.1f)", lower, upper)))),
+                             data_id = paste(label, sex)),
+                         position = position_dodge(width = 0.8), width = 0.75) +
     geom_errorbar(aes(xmin = lower, xmax = upper), orientation = "y",
                   position = position_dodge(width = 0.8), width = 0.25,
                   colour = "grey25", linewidth = 0.3, na.rm = TRUE) +
@@ -202,7 +229,9 @@ plot_risk_factors <- function(risk_prevalence, risk_attributable) {
     theme(panel.grid.major.x = element_line(colour = "grey92"))
 
   p_att <- ggplot(att, aes(pct, risk, colour = source)) +
-    geom_pointrange(aes(xmin = pct_lo, xmax = pct_hi),
+    geom_pointrange_interactive(aes(xmin = pct_lo, xmax = pct_hi, data_id = paste(risk, source),
+                                    tooltip = tip(paste0("<b>", risk, "</b>"), source,
+                                                  sprintf("%.1f%% (%.1f-%.1f)", pct, pct_lo, pct_hi))),
                     position = position_dodge(width = 0.6), size = 0.3, linewidth = 0.5) +
     scale_colour_manual(values = att_cols) +
     scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, 0.05)),
@@ -245,7 +274,10 @@ plot_child_bact <- function(child_share, bact_share, who_child_share, caption_re
              label = sprintf("Blue line: WHO estimated child share of incidence, %d (%.0f%%)",
                              who_child_share$year, who_child_share$pct)) +
     geom_line(linewidth = 0.7) +
-    geom_point(size = 1.1) +
+    geom_point_interactive(aes(tooltip = tip(paste0("<b>", geo, ", ", year, "</b>"),
+                                             paste0("Aged ", age, ": ", round(pct, 1), "%"),
+                                             paste0(numerator, " of ", denominator, " notifications")),
+                               data_id = paste(geo, age, year)), size = 1.1) +
     scale_colour_manual(values = cols) +
     scale_linetype_manual(values = c("0-9" = "solid", "0-14" = "42"), guide = "none") +
     geom_text(data = child_share %>% filter(age == "0-14", year == max(year)),
@@ -261,7 +293,9 @@ plot_child_bact <- function(child_share, bact_share, who_child_share, caption_re
   p_bact <- ggplot(bact_share, aes(year, pct, colour = geo)) +
     geom_acf_period(x_max, 100) +
     geom_line(linewidth = 0.7) +
-    geom_point(size = 1.1) +
+    geom_point_interactive(aes(tooltip = tip(paste0("<b>", geo, ", ", year, "</b>"),
+                                             paste0(round(pct, 1), "% bacteriologically confirmed")),
+                               data_id = paste(geo, year)), size = 1.1) +
     scale_colour_manual(values = cols) +
     scale_y_continuous(limits = c(0, 100), labels = function(x) paste0(x, "%"),
                        expand = expansion(mult = c(0, 0.02))) +

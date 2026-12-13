@@ -18,6 +18,7 @@ library(tidyverse)
 library(scales)
 library(patchwork)
 library(ggrepel)
+library(ggiraph)
 
 # Helpers ------------------------------------------------------------
 
@@ -50,7 +51,7 @@ build_x_xpert <- function(w) {
 
 plot_x_xpert <- function(d) {
   p1 <- ggplot(d, aes(factor(year), tests, fill = flag)) +
-    geom_col(width = 0.6) +
+    geom_col_interactive(aes(tooltip = tip(paste0("<b>", year, "</b>"), paste0(comma(tests), " Xpert tests"), paste0(positive, " positive (", percent(positivity, 1), ")"), paste0(number(tests_per_case, 0.1), " tests per notified case")), data_id = year), width = 0.6) +
     geom_text(aes(label = comma(tests)), vjust = -0.4, size = 3) +
     scale_fill_manual(values = c(`FALSE` = pal_sa[["who"]], `TRUE` = col_flag), guide = "none") +
     scale_y_continuous(labels = label_comma(), expand = expansion(mult = c(0, 0.12))) +
@@ -60,14 +61,14 @@ plot_x_xpert <- function(d) {
     select(year, `Xpert positive` = positive, `Bact-confirmed pulmonary\n(new + relapse)` = pulm_bc, flag) %>%
     pivot_longer(-c(year, flag)) %>%
     ggplot(aes(year, value, colour = name)) +
-    geom_line(linewidth = 0.7) + geom_point(size = 2) +
+    geom_line(linewidth = 0.7) + geom_point_interactive(aes(tooltip = tip(paste0("<b>", year, "</b>"), paste0(str_replace_all(name, "\n", " "), ": ", value)), data_id = paste(name, year)), size = 2) +
     scale_colour_manual(values = c(pal_sa[["who"]], pal_sa[["grey"]])) +
     scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, 0.1))) +
     labs(title = "Positives vs confirmed cases", x = NULL, y = "Number") +
     theme_sa(9) + theme(legend.position = "bottom")
   p3 <- ggplot(d, aes(year, positivity)) +
     geom_line(colour = pal_sa[["grey"]], linewidth = 0.7) +
-    geom_point(aes(colour = flag), size = 2.5) +
+    geom_point_interactive(aes(colour = flag, tooltip = tip(paste0("<b>", year, "</b>"), paste0(percent(positivity, 0.1), " positive"), paste0(positive, " of ", comma(tests), " tests")), data_id = year), size = 2.5) +
     geom_text(aes(label = percent(positivity, 1)), vjust = -1, size = 3) +
     scale_colour_manual(values = c(`FALSE` = pal_sa[["who"]], `TRUE` = col_flag), guide = "none") +
     scale_y_continuous(labels = label_percent(), limits = c(0, 0.75)) +
@@ -98,7 +99,7 @@ plot_x_rr_testing <- function(d) {
   ggplot(d, aes(year, coverage)) +
     annotate("rect", xmin = -Inf, xmax = Inf, ymin = 0.9, ymax = 1.05, fill = "grey92") +
     geom_line(colour = pal_sa[["grey"]], linewidth = 0.7) +
-    geom_point(aes(colour = flag), size = 3) +
+    geom_point_interactive(aes(colour = flag, tooltip = tip(paste0("<b>", year, "</b>"), paste0(rr_tested, " of ", pulm_bc, " tested (", percent(coverage, 1), ")"), paste0(rr_found, " rifampicin resistant")), data_id = year), size = 3) +
     geom_text(aes(label = paste0(rr_tested, "/", pulm_bc)), vjust = -1.1, size = 2.8, colour = "grey25") +
     scale_colour_manual(values = c(`FALSE` = pal_sa[["who"]], `TRUE` = col_flag), guide = "none") +
     scale_x_continuous(breaks = d$year) +
@@ -137,7 +138,7 @@ plot_x_contacts <- function(d) {
     mutate(year_lab = if_else(source == "record review", paste0(year, "*"), as.character(year)),
            flag = step == "Contacts screened" & pct < 0.5) %>%
     ggplot(aes(n, fct_rev(step))) +
-    geom_col(aes(fill = flag), width = 0.65, na.rm = TRUE) +
+    geom_col_interactive(aes(fill = flag, tooltip = tip(paste0("<b>", year_lab, ": ", step, "</b>"), if_else(is.na(n), "not reported", paste0(comma(n), " (", percent(pct, 1), " of contacts identified)")), if_else(source == "record review", "WHO record review value", "")), data_id = paste(year, step)), width = 0.65, na.rm = TRUE) +
     geom_text(aes(x = coalesce(n, 0),
                   label = if_else(is.na(n), "not reported",
                                   if_else(step == "Contacts identified", comma(n), paste0(comma(n), " (", percent(pct, 1), ")")))),
@@ -173,7 +174,7 @@ build_x_screen_yield <- function(w) {
 
 plot_x_screen_yield <- function(d) {
   ggplot(d, aes(factor(year), n, fill = route)) +
-    geom_col(width = 0.55, colour = "white", linewidth = 0.6) +
+    geom_col_interactive(aes(tooltip = tip(paste0("<b>", year, ": ", route, "</b>"), paste0(n, " cases (", percent(pct, 0.1), " of ", notified, " notified)")), data_id = paste(year, route)), width = 0.55, colour = "white", linewidth = 0.6) +
     geom_text(aes(label = if_else(n >= 60, paste0(comma(n), " (", percent(pct, 1), ")"), "")),
               position = position_stack(vjust = 0.5), size = 3,
               colour = if_else(d$route == "Not from screening", "grey20", "white")) +
@@ -213,7 +214,7 @@ plot_x_tpt <- function(d) {
             "Short rifamycin TPT, all groups" = pal_sa[["gbd"]], "Budgeted TPT target" = "grey50")
   ggplot(d, aes(year, n, colour = name)) +
     geom_line(data = ~ filter(.x, name != "Budgeted TPT target"), linewidth = 0.7) +
-    geom_point(aes(shape = name == "Budgeted TPT target"), size = 2.2) +
+    geom_point_interactive(aes(shape = name == "Budgeted TPT target", tooltip = tip(paste0("<b>", year, "</b>"), paste0(name, ": ", comma(n))), data_id = paste(name, year)), size = 2.2) +
     geom_text_repel(data = ~ group_by(.x, name) %>% slice_max(year, n = 1), aes(label = name),
                     hjust = 0, nudge_x = 0.3, direction = "y", size = 2.8, segment.colour = NA, seed = 1) +
     scale_shape_manual(values = c(`FALSE` = 16, `TRUE` = 4), guide = "none") +
@@ -252,7 +253,7 @@ plot_x_child <- function(d) {
     mutate(age = factor(age, c("0-14 (no split)", "5-14", "0-4")))
   p1 <- ggplot(bars, aes(year, n, fill = age)) +
     geom_acf_period(x_max, max(d$`0-14`) * 1.3) +
-    geom_col(width = 0.7, colour = "white", linewidth = 0.4, na.rm = TRUE) +
+    geom_col_interactive(aes(tooltip = tip(paste0("<b>", year, "</b>"), paste0("Aged ", age, ": ", n)), data_id = paste(age, year)), width = 0.7, colour = "white", linewidth = 0.4, na.rm = TRUE) +
     scale_fill_manual(values = c("0-4" = pal_sa[["st"]], "5-14" = pal_sa[["who"]], "0-14 (no split)" = "grey60")) +
     scale_x_continuous(breaks = seq(2013, x_max, 2)) +
     scale_y_continuous(expand = expansion(mult = c(0, 0.05))) +
@@ -263,7 +264,7 @@ plot_x_child <- function(d) {
     geom_hline(aes(yintercept = est_share), linetype = "22", colour = pal_sa[["who"]]) +
     annotate("text", x = 2016.5, y = d$est_share[1], vjust = 1.6, hjust = 0, size = 2.6, colour = pal_sa[["who"]],
              label = paste0("WHO estimated child share, ", who_report_year - 1, ": ", percent(d$est_share[1], 1), "\n(mirrors notifications)")) +
-    geom_line(linewidth = 0.7) + geom_point(size = 1.8) +
+    geom_line(linewidth = 0.7) + geom_point_interactive(aes(tooltip = tip(paste0("<b>", year, "</b>"), paste0("Children 0-14: ", `0-14`, " of ", notified, " (", percent(share, 0.1), ")")), data_id = year), size = 1.8) +
     scale_x_continuous(breaks = seq(2013, x_max, 2)) +
     scale_y_continuous(labels = label_percent(), limits = c(0, 0.4)) +
     labs(title = "Children (0-14) as share of notifications", x = NULL, y = NULL) +
@@ -300,7 +301,7 @@ plot_x_age_gap <- function(d) {
   d2 <- d %>% mutate(sgn = if_else(sex == "Male", -1, 1))
   ggplot(d2, aes(y = age_group)) +
     geom_col(aes(x = sgn * est), fill = NA, colour = "grey40", width = 0.75, linewidth = 0.4) +
-    geom_col(aes(x = sgn * notified, fill = sex), width = 0.5) +
+    geom_col_interactive(aes(x = sgn * notified, fill = sex, tooltip = tip(paste0("<b>", sex, " ", age_group, "</b>"), paste0("Notified: ", notified), paste0("WHO estimate: ", est, " (", lo, "-", hi, ")")), data_id = paste(sex, age_group)), width = 0.5) +
     geom_text(aes(x = sgn * pmax(est, notified) + sgn * 12, label = percent(ratio, 1),
                   colour = ratio > 1), size = 2.7, hjust = if_else(d2$sgn < 0, 1, 0)) +
     geom_vline(xintercept = 0, colour = "grey40") +
@@ -339,6 +340,7 @@ plot_x_dx_basis <- function(d) {
     mutate(y = 1 - (cumsum(pct) - pct / 2))
   ggplot(d, aes(year, pct, fill = basis)) +
     geom_area(colour = "white", linewidth = 0.4) +
+    geom_point_interactive(aes(y = 1 - (cum - pct / 2), tooltip = tip(paste0("<b>", year, "</b>"), paste0(basis, ": ", n, " (", percent(pct, 1), ")")), data_id = paste(basis, year)), data = ~ arrange(.x, year, basis) %>% group_by(year) %>% mutate(cum = cumsum(pct)) %>% ungroup(), size = 3, alpha = 0.01, show.legend = FALSE) +
     geom_vline(xintercept = 2012.5, colour = "grey30", linetype = "22") +
     annotate("text", x = 2012.3, y = 0.98, hjust = 1, vjust = 1, size = 2.6, label = "Smear-based\ndefinitions") +
     annotate("text", x = 2012.7, y = 0.98, hjust = 0, vjust = 1, size = 2.6, label = "2013 definitions\n(lab-confirmed)") +
@@ -375,7 +377,7 @@ plot_x_relapse <- function(d) {
   x_max <- max(d$year)
   ggplot(d, aes(year, n, colour = basis)) +
     geom_acf_period(x_max, max(d$n) * 1.1) +
-    geom_line(linewidth = 0.7) + geom_point(size = 1.8) +
+    geom_line(linewidth = 0.7) + geom_point_interactive(aes(tooltip = tip(paste0("<b>", year, "</b>"), paste0(basis, " relapses: ", n), paste0("of ", notified, " notified")), data_id = paste(basis, year)), size = 1.8) +
     geom_text(data = ~ group_by(.x, basis) %>% slice_max(year, n = 1), aes(label = basis), hjust = 0, nudge_x = 0.3, size = 2.8) +
     scale_colour_manual(values = c("Bact-confirmed" = pal_sa[["who"]], "Clinically diagnosed" = col_flag,
                                    "Extrapulmonary" = pal_sa[["oi"]]), guide = "none") +
@@ -410,7 +412,7 @@ plot_x_outcomes <- function(d) {
     mutate(pct = n / coh, outcome = factor(outcome, c("Success", "Failed", "Not evaluated", "Lost to follow-up", "Died")))
   p1 <- long %>% filter(outcome != "Success") %>%
     ggplot(aes(factor(year), pct, fill = outcome)) +
-    geom_col(width = 0.7, colour = "white", linewidth = 0.3) +
+    geom_col_interactive(aes(tooltip = tip(paste0("<b>", year, " cohort: ", outcome, "</b>"), paste0(n, " of ", coh, " (", percent(pct, 0.1), ")")), data_id = paste(outcome, year)), width = 0.7, colour = "white", linewidth = 0.3) +
     scale_fill_manual(values = c(Died = "grey20", `Lost to follow-up` = col_flag, `Not evaluated` = pal_sa[["oi"]],
                                  Failed = pal_sa[["who_prev"]])) +
     scale_y_continuous(labels = label_percent(), expand = expansion(mult = c(0, 0.05))) +
@@ -420,7 +422,7 @@ plot_x_outcomes <- function(d) {
     geom_ribbon(aes(ymin = e_mort_num_lo, ymax = e_mort_num_hi), fill = pal_sa[["who"]], alpha = 0.15) +
     geom_line(aes(y = e_mort_num, colour = "WHO estimated TB deaths"), linewidth = 0.7) +
     geom_line(aes(y = died, colour = "Deaths during treatment (cohort)"), linewidth = 0.7) +
-    geom_point(aes(y = died, colour = "Deaths during treatment (cohort)"), size = 1.8) +
+    geom_point_interactive(aes(y = died, colour = "Deaths during treatment (cohort)", tooltip = tip(paste0("<b>", year, "</b>"), paste0("Died on treatment: ", died, " of ", coh), paste0("WHO estimated TB deaths: ", e_mort_num, " (", e_mort_num_lo, "-", e_mort_num_hi, ")")), data_id = year), size = 1.8) +
     scale_colour_manual(values = c("WHO estimated TB deaths" = pal_sa[["who"]], "Deaths during treatment (cohort)" = "grey20")) +
     scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, 0.1))) +
     scale_x_continuous(breaks = seq(2012, max(d$year), 2)) +
@@ -449,7 +451,7 @@ plot_x_cdr <- function(d) {
   p1 <- ggplot(d, aes(year)) +
     geom_ribbon(aes(ymin = c_cdr_lo / 100, ymax = c_cdr_hi / 100), fill = pal_sa[["who"]], alpha = 0.15) +
     geom_line(aes(y = c_cdr / 100), colour = pal_sa[["who"]], linewidth = 0.8) +
-    geom_point(aes(y = c_cdr / 100), colour = pal_sa[["who"]], size = 1.8) +
+    geom_point_interactive(aes(y = c_cdr / 100, tooltip = tip(paste0("<b>", year, "</b>"), paste0("CDR ", c_cdr, "% (", c_cdr_lo, "-", c_cdr_hi, ")"), paste0("Notified ", c_newinc, ", estimated ", comma(e_inc_num))), data_id = year), colour = pal_sa[["who"]], size = 1.8) +
     scale_y_continuous(labels = label_percent(), limits = c(0, 1)) +
     labs(title = "WHO treatment coverage (CDR) estimate", x = NULL, y = NULL) +
     theme_sa(9)
@@ -483,7 +485,7 @@ build_x_hiv <- function(w) {
 plot_x_hiv <- function(d) {
   ggplot(d, aes(year, coverage)) +
     annotate("rect", xmin = -Inf, xmax = Inf, ymin = 0.9, ymax = 1, fill = "grey92") +
-    geom_col(fill = pal_sa[["who"]], width = 0.6) +
+    geom_col_interactive(aes(tooltip = tip(paste0("<b>", year, "</b>"), paste0(tested, " of ", notified, " with HIV result (", percent(coverage, 1), ")"), paste0(positive, " HIV positive")), data_id = year), fill = pal_sa[["who"]], width = 0.6) +
     geom_text(aes(label = percent(coverage, 1)), vjust = -0.4, size = 2.7) +
     scale_x_continuous(breaks = d$year) +
     scale_y_continuous(labels = label_percent(), limits = c(0, 1.05), expand = expansion(0)) +
@@ -520,7 +522,7 @@ build_x_reporting <- function(w) {
 
 plot_x_reporting <- function(d) {
   ggplot(d, aes(year, fct_rev(fct_inorder(label)), fill = status)) +
-    geom_tile(colour = "white", linewidth = 0.8) +
+    geom_tile_interactive(aes(tooltip = tip(paste0("<b>", label, ", ", year, "</b>"), status, if_else(is.na(value), "", paste0("Value: ", comma(value)))), data_id = paste(variable, year)), colour = "white", linewidth = 0.8) +
     facet_grid(area ~ ., scales = "free_y", space = "free_y", switch = "y") +
     scale_fill_manual(values = c(Reported = pal_sa[["who_prev"]], `Same as previous year` = col_flag,
                                  Zero = "grey70", `Not reported` = "grey94")) +
@@ -555,8 +557,8 @@ plot_x_funding <- function(d) {
     pivot_longer(-year, names_to = "source", values_to = "usd") %>%
     mutate(source = factor(source, c("Other grants", "Global Fund", "Domestic")))
   ggplot(long, aes(year, usd / 1000)) +
-    geom_col(aes(fill = source), width = 0.6, colour = "white", linewidth = 0.3, na.rm = TRUE) +
-    geom_point(data = d, aes(y = budget / 1000, shape = "Budget (planned)"), size = 3, colour = "grey20", na.rm = TRUE) +
+    geom_col_interactive(aes(fill = source, tooltip = tip(paste0("<b>", year, ": ", source, "</b>"), paste0("US$", comma(usd))), data_id = paste(source, year)), width = 0.6, colour = "white", linewidth = 0.3, na.rm = TRUE) +
+    geom_point_interactive(data = d, aes(y = budget / 1000, shape = "Budget (planned)", tooltip = tip(paste0("<b>", year, "</b>"), paste0("Budget US$", comma(budget)), paste0("Spent US$", comma(spent))), data_id = paste("budget", year)), size = 3, colour = "grey20", na.rm = TRUE) +
     geom_text(data = filter(d, coalesce(budget, 0) == 0 | (is.na(spent) & year < who_report_year)), aes(y = 30, label = "gap"),
               size = 2.6, colour = col_flag) +
     scale_fill_manual(values = c(Domestic = pal_sa[["st"]], `Global Fund` = pal_sa[["who"]], `Other grants` = pal_sa[["oi"]])) +
@@ -609,10 +611,10 @@ build_x_peers <- function(w, years = 2022:2024) {
 plot_x_peers <- function(d, years = 2022:2024) {
   ggplot(d, aes(value, 0)) +
     geom_hline(yintercept = 0, colour = "grey85") +
-    geom_point(data = ~ filter(.x, !kir), colour = "grey55", size = 2.6) +
+    geom_point_interactive(data = ~ filter(.x, !kir), aes(tooltip = paste0("<b>", country, "</b><br>", label), data_id = paste(iso3, indicator)), colour = "grey55", size = 2.6) +
     geom_text_repel(data = ~ filter(.x, !kir), aes(label = iso3), size = 2.3, colour = "grey45",
                     direction = "x", nudge_y = -0.5, segment.colour = NA, seed = 1) +
-    geom_point(data = ~ filter(.x, kir), colour = col_flag, size = 4) +
+    geom_point_interactive(data = ~ filter(.x, kir), aes(tooltip = paste0("<b>", country, "</b><br>", label), data_id = paste(iso3, indicator)), colour = col_flag, size = 4) +
     geom_text(data = ~ filter(.x, kir), aes(label = label),
               nudge_y = 0.6, size = 2.8, colour = col_flag, fontface = "bold") +
     facet_wrap(~ indicator, ncol = 2, scales = "free_x") +
@@ -652,7 +654,7 @@ build_x_lab_capacity <- function(w) {
 
 plot_x_lab_capacity <- function(d) {
   ggplot(d, aes(year, fct_rev(indicator))) +
-    geom_point(data = ~ filter(.x, value > 0), aes(size = value), colour = pal_sa[["who"]]) +
+    geom_point_interactive(data = ~ filter(.x, value > 0), aes(size = value, tooltip = paste0("<b>", indicator, ", ", year, "</b><br>", value), data_id = paste(indicator, year)), colour = pal_sa[["who"]]) +
     geom_point(data = ~ filter(.x, value == 0), colour = "grey75", size = 2) +
     geom_text(aes(label = value), size = 2.5, colour = "white", data = ~ filter(.x, value > 0)) +
     geom_point(data = ~ filter(.x, is.na(value)), shape = 4, colour = "grey75", size = 1.5) +

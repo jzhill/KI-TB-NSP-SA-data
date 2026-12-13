@@ -1,0 +1,261 @@
+---
+title: "Kiribati TB: figure package"
+subtitle: "Integrated and exploratory figures from the KI-TB-NSP-SA-data repository"
+date: today
+date-format: "D MMMM YYYY"
+lang: en-AU
+format:
+  html:
+    embed-resources: true
+    toc: true
+    toc-location: left
+    toc-depth: 2
+    toc-title: "Sections"
+    theme: cosmo
+    fontsize: 1rem
+    page-layout: full
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r setup}
+# Title and Description ----
+# ki_tb_figure_package.qmd
+# Purpose: One self-contained HTML file with every repository figure, made
+#          interactive with ggiraph (hover tooltips, highlight, save as PNG).
+#          Rendered locally by R/03_run_package.R; never committed (it can hold
+#          register-based figures)
+# Drafted with Claude Code for the Kiribati TB NSP situation analysis
+# Last modified: 2026-12-13
+
+library(here)
+library(tidyverse)
+library(qs2)
+library(ggiraph)
+
+source(here("R", "functions_all.R"))
+source(here("R", "03_output_functions.R"))
+source(here("R", "03_explore_who_functions.R"))
+
+sa_tidy     <- qs_read(here("data-processed", "sa_tidy.qs2"))
+who_explore <- qs_read(here("data-processed", "who_explore.qs2"))
+caption_register <- caption_for_register(sa_tidy$register_ref)
+is_dummy <- sa_tidy$register_ref == "dummy-register"
+
+# Show a ggplot (or patchwork) as an interactive SVG; sizes in cm as in the runners
+show_fig <- function(p, width = 24, height = 12) {
+  girafe(
+    ggobj = p, width_svg = width / 2.54, height_svg = height / 2.54,
+    options = list(
+      opts_tooltip(css = "background:#10131a;color:#fff;padding:6px 9px;border-radius:4px;font:13px/1.4 system-ui,sans-serif;",
+                   opacity = 0.95, use_fill = FALSE),
+      opts_hover(css = "stroke:#10131a;stroke-width:1.5px;"),
+      opts_hover_inv(css = "opacity:0.35;"),
+      opts_toolbar(saveaspng = TRUE, position = "topright"),
+      opts_sizing(rescale = TRUE)
+    )
+  )
+}
+
+# Each figure is built from the same functions as the PNG runners
+fig_x <- function(build_fn, plot_fn, ...) show_fig(plot_fn(build_fn(who_explore)), ...)
+```
+
+```{r register-note, results = "asis"}
+if (is_dummy) {
+  cat("::: {.callout-warning}\n**Register figures in this copy use DUMMY data** (made-up values). Render locally with `KI_TB_REGISTER_TABLES` set to use the real register tables.\n:::\n")
+} else {
+  cat("::: {.callout-note}\nRegister figures use the NTP TB register aggregate tables, run `", sa_tidy$register_ref,
+      "`. **Not for public release**: share within the TB programme team only.\n:::\n", sep = "")
+}
+```
+
+```{css}
+.girafe_container_std { max-width: 1150px; }
+```
+
+## How to read this package
+
+Hover over any point, bar or cell to see its values; similar marks fade so the one under the cursor stands out. The toolbar at the top right of each figure saves it as a PNG. Figures marked **F** are the integrated figures behind the situation analysis; figures marked **X** are exploratory candidates from the full WHO Global TB database, each with a note on whether the pattern looks like a **reporting artefact**, a **signal** to check, a **gap** or a **strength**. Notes are working interpretations, not findings.
+
+Sources: WHO Global TB database (`r who_report_year` release; laboratory data from the WHO TB data download service), IHME GBD 2023, KNSO 2020 census, HIES 2019-20, STEPS 2015-16 and the NTP TB register (aggregate tables).
+
+## Burden and estimates
+
+### F-a Notified TB and estimated incidence
+
+```{r fa}
+show_fig(plot_incidence_compare(sa_tidy$incidence_compare), 17 * 1.3, 11 * 1.3)
+```
+
+Notification rates against WHO (two report rounds) and GBD estimates, with the Nanikai pilot and PEARL ACF marked.
+
+### X11 WHO incidence is anchored to notifications
+
+```{r x11}
+fig_x(build_x_cdr, plot_x_cdr, 24, 10)
+```
+
+**Method artefact.** WHO holds treatment coverage at about 50% in almost every year, so estimated incidence is about twice notifications, and the ACF rise in notifications reappears as a rise in "incidence".
+
+### X07 Notified versus estimated incidence by age and sex
+
+```{r x07}
+fig_x(build_x_age_gap, plot_x_age_gap, 22, 13)
+```
+
+**Method artefact.** Every age-sex band is exactly 50% notified: WHO splits incidence in proportion to notifications, so the age-sex estimates cannot show where cases are missed.
+
+## Where TB is, and who is at risk
+
+### F-b Notified TB by island and division
+
+```{r fb}
+show_fig(plot_subnational(sa_tidy$island_cnr, sa_tidy$division_cnr, sa_tidy$cnr_years,
+                          sa_tidy$min_island_pop, caption_register), 26, 12)
+```
+
+Island case notification rates against census household crowding, and division rates against HIES household expenditure.
+
+### F-c Risk factors and attributable fractions
+
+```{r fc}
+show_fig(plot_risk_factors(sa_tidy$risk_prevalence, sa_tidy$risk_attributable), 24, 11)
+```
+
+STEPS risk factor prevalence beside the WHO and GBD shares of TB attributable to each risk.
+
+## Child TB
+
+### F-d Child TB and bacteriological confirmation
+
+```{r fd}
+show_fig(plot_child_bact(sa_tidy$child_share, sa_tidy$bact_share, sa_tidy$who_child_share,
+                         caption_register), 24, 11)
+```
+
+Child share and bacteriological confirmation, South Tarawa against outer islands, from the register.
+
+### X06 Child TB by age band
+
+```{r x06}
+fig_x(build_x_child, plot_x_child, 26, 11)
+```
+
+**Signal to check.** Child share was 23-34% (2013-16), 14-19% (2017-22) and 30-32% (2023-24). The 2017 drop is unexplained, and 2024 was reported only as 0-14, so the under-5 group is lost for that year.
+
+## Diagnosis and laboratory
+
+### X01 Xpert testing volume and positivity
+
+```{r x01}
+fig_x(build_x_xpert, plot_x_xpert, 26, 11)
+```
+
+**Likely artefact.** 2023 shows 395 tests at 64% positivity against 1,700-2,200 tests at 9-12% in other years, while positives track confirmed cases.
+
+### X02 Rifampicin resistance testing
+
+```{r x02}
+fig_x(build_x_rr_testing, plot_x_rr_testing, 22, 11)
+```
+
+**Likely artefact.** Near-complete in 2018-23, then 2 of 246 in 2024 despite about 2,000 Xpert tests.
+
+### X08 New cases by diagnostic basis
+
+```{r x08}
+fig_x(build_x_dx_basis, plot_x_dx_basis, 24, 12)
+```
+
+**Signal.** Extrapulmonary TB has been 15-50% of new cases for 25 years; pulmonary confirmation fell from about 80% (2020-21) to 55-58% (2024-25).
+
+### X16 Laboratory capacity reported to WHO
+
+```{r x16}
+fig_x(build_x_lab_capacity, plot_x_lab_capacity, 24, 11)
+```
+
+**Gap.** No culture, no Xpert site passing EQA since 2019, no electronic results or LMIS; isoniazid and fluoroquinolone testing first reported in 2024.
+
+## Case finding, contacts and TPT
+
+### X03 Household contact cascade
+
+```{r x03}
+fig_x(build_x_contacts, plot_x_contacts, 28, 14)
+```
+
+**Artefact and signal.** Screening coverage jumps from 1-2% to 91-100%, which looks like a definition change; only 16-24 contacts with TB a year, and TPT reaches 14-30% of contacts.
+
+### X04 Cases found through screening
+
+```{r x04}
+fig_x(build_x_screen_yield, plot_x_screen_yield, 22, 9)
+```
+
+**Signal to check.** 120 cases (21%) from screening in 2023 but 37 (6%) in 2024, a year of continuous ACF.
+
+### X05 TPT: household contacts versus everyone
+
+```{r x05}
+fig_x(build_x_tpt, plot_x_tpt, 22, 12)
+```
+
+**Strength.** 1,337 people started short rifamycin TPT in 2024, of whom only 338 were household contacts.
+
+### X09 Relapses by diagnostic basis
+
+```{r x09}
+fig_x(build_x_relapse, plot_x_relapse, 22, 11)
+```
+
+**Signal to check.** Clinically diagnosed relapses rose from 0-3 a year to 12 (2023) and 20 (2024), then 3 in 2025.
+
+## Treatment outcomes and HIV
+
+### X10 Outcomes and deaths on treatment
+
+```{r x10}
+fig_x(build_x_outcomes, plot_x_outcomes, 26, 12)
+```
+
+**Signal.** Deaths on treatment swing between about 4% and 9% of the cohort; in 2020-23 they sat close to WHO's estimate of all TB deaths.
+
+### X12 HIV test coverage
+
+```{r x12}
+fig_x(build_x_hiv, plot_x_hiv, 22, 11)
+```
+
+**Gap.** HIV status known for about 35-80% of notified patients since 2009, with no gain from ACF.
+
+## Programme, funding and data quality
+
+### X13 What Kiribati reports to WHO, and how
+
+```{r x13}
+fig_x(build_x_reporting, plot_x_reporting, 22, 18)
+```
+
+**Data quality.** Cost, hospital-stay and many budget values are carried forward unchanged; budget and spending have gap years.
+
+### X14 Funding received and budget
+
+```{r x14}
+fig_x(build_x_funding, plot_x_funding, 22, 12)
+```
+
+**Gap.** Domestic funding appears only from 2021; budget is missing or zero for 2017, 2023 and 2026, and spending for 2019, 2022 and 2025.
+
+## Pacific comparison
+
+### X15 Kiribati among Pacific programmes
+
+```{r x15}
+fig_x(build_x_peers, plot_x_peers, 24, 20)
+```
+
+**Comparison.** Child share second only to Marshall Islands; Xpert use and under-5 contact TPT high but behind Vanuatu; HIV status known for about half of patients.
